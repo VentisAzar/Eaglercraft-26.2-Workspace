@@ -1,0 +1,14 @@
+
+modLoader = 'javafml'
+loaderVersion = '[1,)'
+license = 'GNU Lesser General Public License v3.0'
+showAsResourcePack = false
+mods = [
+	{ modId = 'mes', version = '2.1.1', displayName = "MoogsEndStructures", description = 'Lots of vanilla style structures to bring your end dimension to life! With plenty of mobs and great loot', logoFile = 'assets/mes/icon.png', credits = 'Built by Phantax', authors = 'FinnDog', displayURL = 'https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures' },
+]
+[[dependencies.mes]]
+modId = "moogs_structures"
+mandatory = true
+versionRange = "[1.1.0,)"
+ordering = "NONE"
+side = "BOTH"

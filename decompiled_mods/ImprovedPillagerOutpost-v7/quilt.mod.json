@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "quilt_loader": {
+    "group": "net.sashiro",
+    "id": "ipo",
+    "version": "7",
+    "metadata": {
+      "name": "ImprovedPillagerOutpost",
+      "description": "ImprovedPillagerOutpost by sashiro",
+      "contributors": {
+        "sashiro": "Owner"
+      },
+      "contact": {
+        "homepage": "https://www.curseforge.com/minecraft/mc-mods/improved-pillager-outpost"
+      }
+    },
+    "intermediate_mappings": "net.fabricmc:intermediary",
+    "depends": [
+      {
+        "id": "quilt_resource_loader",
+        "versions": "*",
+        "unless": "fabric-resource-loader-v0"
+      }
+    ]
+  }
+}

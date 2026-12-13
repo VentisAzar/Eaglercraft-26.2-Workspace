@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "q": "cinderscapes:smoky_quartz"
+  },
+  "pattern": [
+    "qq",
+    "qq"
+  ],
+  "result": {
+    "id": "cinderscapes:smoky_quartz_block"
+  }
+}

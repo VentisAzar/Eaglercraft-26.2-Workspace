@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "experience": 1.0,
+  "ingredient": "biomesoplenty:tiny_cactus",
+  "result": {
+    "id": "minecraft:green_dye"
+  }
+}

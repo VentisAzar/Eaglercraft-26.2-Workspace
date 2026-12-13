@@ -1,0 +1,25 @@
+{
+	"required": true,
+	"package": "com.anthonyhilyard.iceberg.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"PlayerAdvancementsMixin",
+		"ItemMixin"
+	],
+	"client": [
+		"AbstractContainerScreenAccessor",
+		"ClientBundleTooltipMixin",
+		"ScreenMixin",
+		"ClientPacketListenerMixin",
+		"GameRendererAccessor",
+		"TextColorMixin",
+		"MinecraftMixin",
+		"TooltipRenderUtilMixin",
+		"GuiGraphicsMixin",
+		"LayerRenderStateMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"minVersion": "0.8.5"
+}

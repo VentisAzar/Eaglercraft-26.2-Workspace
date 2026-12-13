@@ -1,0 +1,73 @@
+{
+  "debug.warning.option.disabled": "Ez a hibakeresési beállítás ki van kapcsolva.",
+  "debug.game_time_overlay": "%s st, %s gt",
+
+  "noxesium.options.screen.noxesium": "Noxesium Beállítások",
+  "noxesium.options.header.gui_options": "GUI Beállítások",
+  "noxesium.options.header.developer_options": "Fejlesztői Beállítások",
+
+  "noxesium.options.game_time_overlay.name": "Játékidő Átfedés",
+  "noxesium.options.game_time_overlay.tooltip": "Hozzáad egy kis átfedést, amely megmutatja az aktuális játékidőt.\n\n§cShader fejlesztésre szánva.",
+  "noxesium.options.reset_toggle_keys.name": "Bekapcsolt Billentyűk Visszaállítása Halálkor",
+  "noxesium.options.reset_toggle_keys.tooltip": "Újraéledéskor vissza legyenek-e állítva a bekapcsolt billentyűk (futás/lopakodás). Alapértelmezetten engedélyezve.",
+  "noxesium.options.render_maps_as_ui.name": "Térképek Kezelőfelületen Megjelenítése",
+  "noxesium.options.render_maps_as_ui.tooltip": "Ha be van kapcsolva, akkor a kézben tartott térképek a képernyő bal/jobb felső sarkában fognak megjelenni a kéz pozíciója helyett.\n\nHa \"Szerver megkérdezése\" van beállítva, a szerver, amin játszol, engedélyezheti vagy letilthatja ezt a funkciót.",
+
+  "noxesium.options.ui_map_location.name": "Térkép Kezelőfelületi Helye",
+  "noxesium.options.ui_map_location.tooltip": "Irányítja a térkép helyét a \"Térképek Kezelőfelületen Megjelenítése\" beállításhoz, a térképet tartó kézhez viszonyítva.",
+
+  "noxesium.options.dump_incoming_packets.name": "Bejövő Csomagok Kiírása",
+  "noxesium.options.dump_incoming_packets.tooltip": "Engedélyezi a Noxesium által kezelt bejövő csomagok naplózását a kliensen.\n\n§cNoxesium integrációkon dolgozó szerverfejlesztőknek szánva.",
+  "noxesium.options.dump_outgoing_packets.name": "Kimenő Csomagok Kiírása",
+  "noxesium.options.dump_outgoing_packets.tooltip": "Engedélyezi a Noxesium által a szervernek küldött csomagok naplózását.\n\n§cNoxesium integrációkon dolgozó szerverfejlesztőknek szánva.",
+  "noxesium.options.qib_debug_visuals.name": "Qib Rendszer Hibakeresése",
+  "noxesium.options.qib_debug_visuals.tooltip": "Engedélyezi a qib rendszer hibakeresési képernyőelemeit.\n\n§cNoxesium integrációkon dolgozó szerverfejlesztőknek szánva.",
+  "noxesium.options.extended_packet_logging.name": "Kibővített Hibanaplózás",
+  "noxesium.options.extended_packet_logging.tooltip": "További hibanaplókat ad hozzá a különféle érvénytelen csomagkivételtípusokhoz.\n\n§cSzerverfejlesztőknek szánva.",
+  "noxesium.options.debug_scoreboard_teams.name": "Eredménytábla Csapatok Hibakeresése",
+  "noxesium.options.debug_scoreboard_teams.tooltip": "Kinyomtatja a kliensnaplókba az eredménytábla csapatokkal kapcsolatos további hibakeresési információkat. Ez segíthet a szervereknek a protokollhibák hibakeresésében.\n\n§cSzerverfejlesztők hibakeresésében való segítségre szánva.",
+  "noxesium.options.show_culling_boxes.name": "Entitások Eltűnését Határoló Téglatesteinek Mutatása",
+  "noxesium.options.show_culling_boxes.tooltip": "Lecseréli az F3+B billentyűkombinációval megjelenített határoló téglatesteket az eltűnést határoló téglatestekkel, amelyek azt irányítják, hogy az entitások megjelenítve maradjanak-e. Ez megmutatja a konfigurált szélességét és magasságát a megjelenítő entitásoknak.\n\n§cEntitások eltűnését hibakereső szerverfejlesztőknek szánva.",
+
+  "noxesium.options.boss_bar_position.name": "Főellenség-Jelzőcsík X Pozíciója",
+  "noxesium.options.boss_bar_position.tooltip": "Irányítja a vízszintes pozícióját a főellenség-jelzőcsíknak a képernyő felső közepéhez képest.",
+  "noxesium.options.scoreboard_position.name": "Eredménytábla Y Pozíciója",
+  "noxesium.options.scoreboard_position.tooltip": "Irányítja a függőleges pozícióját az eredménytáblának a képernyő jobb közepéhez képest.",
+  "noxesium.options.map_position.name": "Térkép Y Pozíciója",
+  "noxesium.options.map_position.tooltip": "Irányítja a függőleges pozícióját a térképnek a \"Térképek Kezelőfelületen Megjelenítése\" beállításhoz a képernyő közepéhez képest.",
+
+  "noxesium.options.boss_bar_scale.name": "Főellenség-Jelzőcsík Mérete",
+  "noxesium.options.boss_bar_scale.tooltip": "Megváltoztatja a főellenség-jelzőcsík méretét a GUI méretéhez képest.",
+  "noxesium.options.scoreboard_scale.name": "Eredménytábla Mérete",
+  "noxesium.options.scoreboard_scale.tooltip": "Megváltoztatja az eredménytábla méretét a GUI méretéhez képest.",
+  "noxesium.options.tab_list_scale.name": "Tab Lista Mérete",
+  "noxesium.options.tab_list_scale.tooltip": "Megváltoztatja a TAB lista méretét a GUI méretéhez képest.",
+  "noxesium.options.action_bar_scale.name": "Gyorstár-Felirat Mérete",
+  "noxesium.options.action_bar_scale.tooltip": "Megváltoztatja a gyorstár-felirat méretét a GUI méretéhez képest.",
+  "noxesium.options.title_scale.name": "Cím Mérete",
+  "noxesium.options.title_scale.tooltip": "Megváltoztatja a címszövegek méretét a GUI méretéhez képest.",
+  "noxesium.options.chat_scale.name": "Chat Mérete",
+  "noxesium.options.chat_scale.tooltip": "Megváltoztatja a chat méretét a GUI méretéhez képest.",
+  "noxesium.options.subtitles_scale.name": "Feliratok Mérete",
+  "noxesium.options.subtitles_scale.tooltip": "Megváltoztatja a feliratok méretét a GUI méretéhez képest.",
+  "noxesium.options.active_effects_scale.name": "Bájital-Hatások Mérete",
+  "noxesium.options.active_effects_scale.tooltip": "Megváltoztatja a jobb felül elhelyezkedő bájital-hatásjelző méretét a GUI méretéhez képest.",
+  "noxesium.options.map_scale.name": "Térkép Mérete",
+  "noxesium.options.map_scale.tooltip": "Irányítja a térkép méretét a \"Térképek Kezelőfelületen Megjelenítése\" beállításhoz.",
+  "noxesium.options.hotbar_scale.name": "Gyorstár Mérete",
+  "noxesium.options.hotbar_scale.tooltip": "Megváltoztatja a gyorstár méretét a GUI méretéhez képest.",
+
+  "noxesium.options.reset_scales": "Minden Méret Visszaállítása",
+  "noxesium.options.reset_positions": "Minden Pozíció Visszaállítása",
+
+  "noxesium.options.enum.default": "Szerver megkérdezése",
+  "noxesium.options.enum.true": "Mindig",
+  "noxesium.options.enum.false": "Soha",
+
+  "noxesium.options.enum.top": "Általános",
+  "noxesium.options.enum.top_flipped": "Fordított",
+
+  "noxesium.options.simple_value": "%s: %s",
+
+  "itemGroup.noxesium.server_items": "Egyedi Blokkok"
+}

@@ -1,0 +1,6 @@
+Manifest-Version: 1.0
+FMLCorePlugin: ru.vidtu.ksyxis.platform.KCore
+FMLCorePluginContainsFMLMod: true
+ForceLoadAsMod: true
+MixinConfigs: ksyxis.mixins.json
+

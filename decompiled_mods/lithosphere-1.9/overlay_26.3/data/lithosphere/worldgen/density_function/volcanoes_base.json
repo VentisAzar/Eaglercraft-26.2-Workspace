@@ -1,0 +1,42 @@
+
+{
+  "type": "cache",
+  "input": {
+	  "type": "mul",
+	  "left": {
+	    "type": "add",
+	    "left": 1.0,
+	    "right": {
+	      "type": "mul",
+	      "left": -0.05,
+	      "right": {
+		    "type": "noise",
+		    "noise": "lithosphere:volcano_height",
+		    "xz_scale": 1.1,
+		    "y_scale": 0
+		  }
+		}
+	  },
+	  "right": {
+		  "type": "mul",
+		  "left": 0.003,
+		  "right": {
+			"type": "lithostitched:cellular",
+			"smear_scale_multiplier": 4,
+			"xz_factor": 80,
+			"xz_scale": 0.25,
+			"condition": {
+			  "function": "lithosphere:volcanoes_placement",
+			  "range": [0.5, 2],
+			  "fallback_value": 4000
+			},
+			"grid_dimensions": {
+			  "horizontal": 1900
+			},
+			"jitter": 0.7,
+			"return_type": "distance_1",
+			"salt": 23784927
+		  }
+	  }
+  }
+}

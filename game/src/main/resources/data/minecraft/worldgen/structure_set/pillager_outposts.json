@@ -14,6 +14,30 @@
   "structures": [
     {
       "structure": "minecraft:pillager_outpost",
+      "weight": 3
+    },
+    {
+      "structure": "minecraft:pillager_outpost_dark_forest",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:pillager_outpost_forest",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:pillager_outpost_mangrove",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:pillager_outpost_swamp",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/medium/desert_outpost",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/medium/jungle_outpost",
       "weight": 1
     }
   ]

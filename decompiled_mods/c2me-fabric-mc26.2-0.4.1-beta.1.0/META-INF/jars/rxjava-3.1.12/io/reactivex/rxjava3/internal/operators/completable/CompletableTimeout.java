@@ -1,0 +1,117 @@
+package io.reactivex.rxjava3.internal.operators.completable;
+
+import io.reactivex.rxjava3.core.Completable;
+import io.reactivex.rxjava3.core.CompletableObserver;
+import io.reactivex.rxjava3.core.CompletableSource;
+import io.reactivex.rxjava3.core.Scheduler;
+import io.reactivex.rxjava3.disposables.CompositeDisposable;
+import io.reactivex.rxjava3.disposables.Disposable;
+import io.reactivex.rxjava3.internal.util.ExceptionHelper;
+import io.reactivex.rxjava3.plugins.RxJavaPlugins;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+public final class CompletableTimeout extends Completable {
+   final CompletableSource source;
+   final long timeout;
+   final TimeUnit unit;
+   final Scheduler scheduler;
+   final CompletableSource other;
+
+   public CompletableTimeout(CompletableSource source, long timeout, TimeUnit unit, Scheduler scheduler, CompletableSource other) {
+      this.source = source;
+      this.timeout = timeout;
+      this.unit = unit;
+      this.scheduler = scheduler;
+      this.other = other;
+   }
+
+   @Override
+   public void subscribeActual(final CompletableObserver observer) {
+      CompositeDisposable set = new CompositeDisposable();
+      observer.onSubscribe(set);
+      AtomicBoolean once = new AtomicBoolean();
+      Disposable timer = this.scheduler.scheduleDirect(new CompletableTimeout.DisposeTask(once, set, observer), this.timeout, this.unit);
+      set.add(timer);
+      this.source.subscribe(new CompletableTimeout.TimeOutObserver(set, once, observer));
+   }
+
+   final class DisposeTask implements Runnable {
+      private final AtomicBoolean once;
+      final CompositeDisposable set;
+      final CompletableObserver downstream;
+
+      DisposeTask(AtomicBoolean once, CompositeDisposable set, CompletableObserver observer) {
+         this.once = once;
+         this.set = set;
+         this.downstream = observer;
+      }
+
+      @Override
+      public void run() {
+         if (this.once.compareAndSet(false, true)) {
+            this.set.clear();
+            if (CompletableTimeout.this.other == null) {
+               this.downstream.onError(new TimeoutException(ExceptionHelper.timeoutMessage(CompletableTimeout.this.timeout, CompletableTimeout.this.unit)));
+            } else {
+               CompletableTimeout.this.other.subscribe(new CompletableTimeout.DisposeTask.DisposeObserver());
+            }
+         }
+      }
+
+      final class DisposeObserver implements CompletableObserver {
+         @Override
+         public void onSubscribe(Disposable d) {
+            DisposeTask.this.set.add(d);
+         }
+
+         @Override
+         public void onError(Throwable e) {
+            DisposeTask.this.set.dispose();
+            DisposeTask.this.downstream.onError(e);
+         }
+
+         @Override
+         public void onComplete() {
+            DisposeTask.this.set.dispose();
+            DisposeTask.this.downstream.onComplete();
+         }
+      }
+   }
+
+   static final class TimeOutObserver implements CompletableObserver {
+      private final CompositeDisposable set;
+      private final AtomicBoolean once;
+      private final CompletableObserver downstream;
+
+      TimeOutObserver(CompositeDisposable set, AtomicBoolean once, CompletableObserver observer) {
+         this.set = set;
+         this.once = once;
+         this.downstream = observer;
+      }
+
+      @Override
+      public void onSubscribe(Disposable d) {
+         this.set.add(d);
+      }
+
+      @Override
+      public void onError(Throwable e) {
+         if (this.once.compareAndSet(false, true)) {
+            this.set.dispose();
+            this.downstream.onError(e);
+         } else {
+            RxJavaPlugins.onError(e);
+         }
+      }
+
+      @Override
+      public void onComplete() {
+         if (this.once.compareAndSet(false, true)) {
+            this.set.dispose();
+            this.downstream.onComplete();
+         }
+      }
+   }
+}

@@ -1,0 +1,60 @@
+
+{
+  "type": "cache",
+  "input": {
+      "type": "add",
+      "left": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "lithosphere:volcanic_islands", 
+          "points": [
+            {
+              "location": 0.6,
+              "value": 0,
+              "derivative": 0
+            },
+            {
+              "location": 0.601,
+              "value": -3,
+              "derivative": 0
+            }
+          ]
+        }
+      },
+      "right": {
+        "type": "range_choice",
+        "min_inclusive": 0.1,
+        "max_exclusive": 1000,
+        "input": "lithosphere:continents", 
+        "when_in_range": 0.4, 
+        "when_out_of_range": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "lithosphere:topography_final", 
+            "points": [
+              {
+                "location": -0.8,
+                "value": -0.47,
+                "derivative": 0
+              },
+              {
+                "location": -0.54,
+                "value": -0.191,
+                "derivative": 0
+              },
+              {
+                "location": -0.47,
+                "value": -0.1,
+                "derivative": 0
+              },
+              {
+                "location": 0.05,
+                "value": 0.31,
+                "derivative": 0
+              }
+            ]
+          }
+        }
+      }
+  }
+}

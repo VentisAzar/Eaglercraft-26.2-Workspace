@@ -1,0 +1,17 @@
+
+{
+  "type": "cache",
+  "input": {
+      "type": "abs",
+      "input": {
+        "type": "mul",
+        "left": {
+          "type": "noise",
+          "noise": "minecraft:erosion",
+          "xz_scale": 2.1,
+          "y_scale": 0
+        },
+        "right": 0.1 
+      }
+  }
+}

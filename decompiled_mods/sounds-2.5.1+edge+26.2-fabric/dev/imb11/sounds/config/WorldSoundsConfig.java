@@ -1,0 +1,147 @@
+package dev.imb11.sounds.config;
+
+import dev.imb11.mru.yacl.EntryType;
+import dev.imb11.sounds.api.config.ConfiguredSound;
+import dev.imb11.sounds.api.config.DynamicConfiguredSound;
+import dev.imb11.sounds.config.utils.ConfigGroup;
+import dev.imb11.sounds.sound.CustomSounds;
+import dev.imb11.sounds.sound.context.ItemStackSoundContext;
+import dev.imb11.sounds.sound.context.RepeaterSoundContext;
+import dev.isxander.yacl3.api.ButtonOption;
+import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.LabelOption;
+import dev.isxander.yacl3.api.ListOption;
+import dev.isxander.yacl3.api.OptionDescription;
+import dev.isxander.yacl3.api.YetAnotherConfigLib;
+import dev.isxander.yacl3.api.YetAnotherConfigLib.Builder;
+import dev.isxander.yacl3.api.YetAnotherConfigLib.ConfigBackedBuilder;
+import dev.isxander.yacl3.api.controller.DropdownStringControllerBuilder;
+import dev.isxander.yacl3.config.v2.api.SerialEntry;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Util;
+import net.minecraft.world.item.ItemStack;
+
+public class WorldSoundsConfig extends ConfigGroup<WorldSoundsConfig> implements ConfigBackedBuilder<WorldSoundsConfig> {
+   @SerialEntry
+   public DynamicConfiguredSound<Integer, RepeaterSoundContext> repeaterUseSoundEffect = new DynamicConfiguredSound<>(
+      "repeaterUse", CustomSounds.REPEATER_CLICK, true, 0.95F, 0.3F, true
+   );
+   @SerialEntry
+   public ConfiguredSound jukeboxUseSoundEffect = new ConfiguredSound("jukeboxUse", SoundEvents.NOTE_BLOCK_BASEDRUM, true, 0.8F, 0.75F);
+   @SerialEntry
+   public ConfiguredSound daylightDetectorUseSoundEffect = new ConfiguredSound("daylightDetectorUse", CustomSounds.DAYLIGHT_DETECTOR_USE, true, 0.8F, 0.45F);
+   @SerialEntry
+   public ConfiguredSound furnaceMinecartFuelSoundEffect = new ConfiguredSound("furnaceMinecartFuel", CustomSounds.FURNACE_MINECART_USE, true, 1.9F, 0.2F);
+   @SerialEntry
+   public ConfiguredSound swordSwooshSoundEffect = new ConfiguredSound("swordSwoosh", CustomSounds.ITEM_SWORD_SWOOSH, true, 1.3F, 0.3F);
+   @SerialEntry
+   public ConfiguredSound frostWalkerSoundEffect = new ConfiguredSound("frostWalker", SoundEvents.POWDER_SNOW_FALL, true, 2.0F, 0.5F);
+   @SerialEntry
+   public ConfiguredSound leadSnappingSoundEffect = new ConfiguredSound("leadSnapping", SoundEvents.LEAD_BREAK, true, 1.0F, 0.5F);
+   @SerialEntry
+   public ConfiguredSound bowPullSoundEffect = new ConfiguredSound("bowPull", SoundEvents.CROSSBOW_LOADING_MIDDLE, true, 1.0F, 0.25F);
+   @SerialEntry
+   public DynamicConfiguredSound<ItemStack, ItemStackSoundContext> plantPotFillSoundEffect = new DynamicConfiguredSound<>(
+      "plantPotFill", SoundEvents.GRASS_PLACE, true, 1.1F, 0.4F, true
+   );
+   @SerialEntry
+   public ConfiguredSound cakeEatSoundEffect = new ConfiguredSound("cakeEat", SoundEvents.GENERIC_EAT, true, 1.2F, 0.7F);
+   @SerialEntry
+   public boolean enableEnderpearlVariety = true;
+   @SerialEntry
+   public boolean disableBlocksEntirely = false;
+   @SerialEntry
+   public List<String> ignoredBlocks = new ArrayList<>();
+
+   public WorldSoundsConfig() {
+      super(WorldSoundsConfig.class);
+   }
+
+   @Override
+   public YetAnotherConfigLib getYACL() {
+      return YetAnotherConfigLib.create(this.getHandler(), this);
+   }
+
+   @Override
+   public Identifier getIcon() {
+      return Identifier.fromNamespaceAndPath("sounds", "textures/gui/world_sounds.png");
+   }
+
+   @Override
+   public Component getName() {
+      return Component.translatable("sounds.config.world");
+   }
+
+   @Override
+   public String getID() {
+      return "world";
+   }
+
+   public Builder build(WorldSoundsConfig defaults, WorldSoundsConfig config, Builder builder) {
+      builder.title(Component.literal("World Sounds"));
+      builder.category(
+         ConfigCategory.createBuilder()
+            .name(Component.translatable("sounds.config.world.mechanics"))
+            .group(config.repeaterUseSoundEffect.getOptionGroup(defaults.repeaterUseSoundEffect))
+            .group(config.jukeboxUseSoundEffect.getOptionGroup(defaults.jukeboxUseSoundEffect))
+            .group(config.daylightDetectorUseSoundEffect.getOptionGroup(defaults.daylightDetectorUseSoundEffect))
+            .group(config.furnaceMinecartFuelSoundEffect.getOptionGroup(defaults.furnaceMinecartFuelSoundEffect))
+            .build()
+      );
+      builder.category(
+         ConfigCategory.createBuilder()
+            .name(Component.translatable("sounds.config.world.blocks"))
+            .option(
+               SoundsConfig.HELPER
+                  .get("disableBlocksEntirely", defaults.disableBlocksEntirely, () -> config.disableBlocksEntirely, v1 -> config.disableBlocksEntirely = v1)
+            )
+            .option(LabelOption.create(Component.translatable("sounds.config.world.blocks.description")))
+            .option(
+               ButtonOption.createBuilder()
+                  .name(Component.literal("Open Wiki"))
+                  .description(OptionDescription.EMPTY)
+                  .action((screen, option) -> Util.getPlatform().openUri("https://docs.imb11.dev/sounds/data/custom-block-sounds"))
+                  .build()
+            )
+            .option(LabelOption.create(Component.empty()))
+            .option(
+               ListOption.createBuilder()
+                  .name(SoundsConfig.HELPER.getText(EntryType.OPTION_NAME, "ignoredBlocks"))
+                  .description(OptionDescription.of(new Component[]{SoundsConfig.HELPER.getText(EntryType.OPTION_DESCRIPTION, "ignoredBlocks")}))
+                  .binding(defaults.ignoredBlocks, () -> config.ignoredBlocks, val -> config.ignoredBlocks = val)
+                  .controller(
+                     opt -> DropdownStringControllerBuilder.create(opt)
+                        .allowEmptyValue(false)
+                        .values(BuiltInRegistries.BLOCK.registryKeySet().stream().map(ResourceKey::identifier).map(Identifier::toString).toList())
+                  )
+                  .initial("minecraft:grass_block")
+                  .build()
+            )
+            .build()
+      );
+      builder.category(
+         ConfigCategory.createBuilder()
+            .name(Component.translatable("sounds.config.world.actions"))
+            .option(
+               SoundsConfig.HELPER
+                  .get(
+                     "enableEnderpearlVariety", defaults.enableEnderpearlVariety, () -> config.enableEnderpearlVariety, v -> config.enableEnderpearlVariety = v
+                  )
+            )
+            .group(config.swordSwooshSoundEffect.getOptionGroup(defaults.swordSwooshSoundEffect))
+            .group(config.frostWalkerSoundEffect.getOptionGroup(defaults.frostWalkerSoundEffect))
+            .group(config.leadSnappingSoundEffect.getOptionGroup(defaults.leadSnappingSoundEffect))
+            .group(config.bowPullSoundEffect.getOptionGroup(defaults.bowPullSoundEffect))
+            .group(config.plantPotFillSoundEffect.getOptionGroup(defaults.plantPotFillSoundEffect))
+            .group(config.cakeEatSoundEffect.getOptionGroup(defaults.cakeEatSoundEffect))
+            .build()
+      );
+      return builder;
+   }
+}

@@ -1,0 +1,22 @@
+package dev.isxander.controlify.bindings;
+
+import dev.isxander.controlify.api.bind.InputBinding;
+import dev.isxander.controlify.api.bind.InputBindingSupplier;
+import dev.isxander.controlify.controller.ControllerEntity;
+import dev.isxander.controlify.font.BindingFontHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import org.jetbrains.annotations.Nullable;
+
+public record InputBindingSupplierImpl(Identifier bindId) implements InputBindingSupplier {
+   @Nullable
+   @Override
+   public InputBinding onOrNull(ControllerEntity controller) {
+      return controller.input().map(c -> c.getBinding(this.bindId)).orElse(null);
+   }
+
+   @Override
+   public Component inputGlyph() {
+      return BindingFontHelper.binding(this.bindId());
+   }
+}

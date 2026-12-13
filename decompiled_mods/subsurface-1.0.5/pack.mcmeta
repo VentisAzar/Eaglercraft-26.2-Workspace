@@ -1,0 +1,8 @@
+{
+    "pack": {
+        "description": "By §aEMD§r\nUpdated by §6Antoha256M",
+        "pack_format" : 107,
+        "min_format": [ 101, 1 ],
+        "max_format": [ 107, 1 ]
+    }
+}

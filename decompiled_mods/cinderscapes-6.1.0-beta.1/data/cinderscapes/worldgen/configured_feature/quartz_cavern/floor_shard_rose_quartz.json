@@ -1,0 +1,38 @@
+{
+  "type": "cinderscapes:crystal_shard",
+  "config": {
+    "direction": "up",
+    "state": {
+      "Name": "cinderscapes:crystalline_rose_quartz"
+    },
+    "whitelist": [
+      {
+        "Name": "minecraft:air"
+      },
+      {
+        "Name": "minecraft:gravel"
+      },
+      {
+        "Name": "minecraft:netherrack"
+      },
+      {
+        "Name": "minecraft:soul_sand"
+      },
+      {
+        "Name": "minecraft:nether_quartz_ore"
+      },
+      {
+        "Name": "cinderscapes:rose_quartz_ore"
+      },
+      {
+        "Name": "cinderscapes:smoky_quartz_ore"
+      },
+      {
+        "Name": "cinderscapes:sulfur_quartz_ore"
+      },
+      {
+        "Name": "cinderscapes:sulfur_ore"
+      }
+    ]
+  }
+}

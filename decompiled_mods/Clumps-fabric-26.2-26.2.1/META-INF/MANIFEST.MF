@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Implementation-Title: fabric
+Specification-Title: Clumps
+Specification-Version: 26.2.1
+Implementation-Version: 26.2.1
+Built-On-Java: 25.0.1+8-LTS (Eclipse Adoptium)
+Specification-Vendor: Jaredlll08
+Implementation-Vendor: Jaredlll08
+Built-On-Minecraft: 26.2
+Fabric-Mapping-Namespace: official
+Fabric-Gradle-Version: 9.5.0
+Fabric-Loom-Version: 1.16.3
+Fabric-Mixin-Compile-Extensions-Version: 0.6.0
+Fabric-Minecraft-Version: 26.2
+Fabric-Tiny-Remapper-Version: 0.13.0
+Fabric-Loader-Version: 0.19.3
+Fabric-Mixin-Version: 0.17.3+mixin.0.8.7
+Fabric-Mixin-Group: net.fabricmc
+

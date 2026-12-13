@@ -2,6 +2,10 @@
   "values": [
     "minecraft:netherrack",
     "minecraft:basalt",
-    "minecraft:blackstone"
+    "minecraft:blackstone",
+    "minecraft:polished_basalt",
+    "minecraft:quartz_block",
+    "minecraft:smooth_quartz",
+    "minecraft:red_sandstone"
   ]
 }

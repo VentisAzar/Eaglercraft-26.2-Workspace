@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#cinderscapes:umbral_stems"
+  ],
+  "result": {
+    "count": 4,
+    "id": "cinderscapes:umbral_planks"
+  }
+}

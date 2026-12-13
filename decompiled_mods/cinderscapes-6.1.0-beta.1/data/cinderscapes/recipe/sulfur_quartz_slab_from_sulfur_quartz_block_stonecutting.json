@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cinderscapes:sulfur_quartz_block",
+  "result": {
+    "count": 2,
+    "id": "cinderscapes:sulfur_quartz_slab"
+  }
+}

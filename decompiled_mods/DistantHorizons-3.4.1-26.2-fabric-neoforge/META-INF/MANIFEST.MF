@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Fabric-Minecraft-Version: 26.2
+Fabric-Loader-Version: 0.19.5
+Implementation-Title: DistantHorizons
+Implementation-Version: 3.4.1
+Multi-Release: true
+Main-Class: com.seibel.distanthorizons.core.jar.JarMain
+Fabric-Loom-Mixin-Remap-Type: mixin
+JvmDowngrader-Version: 1.3.6
+Forgix-Version: 2.0.0
+Forgix-Mappings: META-INF/forgix/DistantHorizons-fabric-3.4.1-26.2.fabric.tiny;META-INF/forgix/DistantHorizons-neoforge-3.4.1-26.2.neoforge.tiny

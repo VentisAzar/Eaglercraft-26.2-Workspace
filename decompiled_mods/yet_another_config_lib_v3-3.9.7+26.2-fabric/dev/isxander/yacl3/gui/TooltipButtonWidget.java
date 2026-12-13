@@ -1,0 +1,19 @@
+package dev.isxander.yacl3.gui;
+
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.Button.OnPress;
+import net.minecraft.client.gui.components.Button.Plain;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+public class TooltipButtonWidget extends Plain {
+   protected final Screen screen;
+
+   public TooltipButtonWidget(Screen screen, int x, int y, int width, int height, Component message, Component tooltip, OnPress onPress) {
+      super(x, y, width, height, message, onPress, DEFAULT_NARRATION);
+      this.screen = screen;
+      if (tooltip != null) {
+         this.setTooltip(Tooltip.create(tooltip));
+      }
+   }
+}

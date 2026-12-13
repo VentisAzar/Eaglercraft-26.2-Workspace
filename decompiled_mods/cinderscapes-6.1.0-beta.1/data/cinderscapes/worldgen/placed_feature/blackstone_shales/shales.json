@@ -1,0 +1,42 @@
+{
+  "feature": "cinderscapes:blackstone_shales/shale",
+  "placement": [
+    {
+      "type": "minecraft:count_on_every_layer",
+      "count": 16
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:trapezoid",
+        "max_inclusive": {
+          "below_top": 20
+        },
+        "min_inclusive": {
+          "above_bottom": 12
+        }
+      }
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "minecraft:blackstone",
+          "minecraft:crimson_roots",
+          "minecraft:netherrack",
+          "minecraft:soul_sand",
+          "minecraft:soul_soil"
+        ],
+        "offset": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

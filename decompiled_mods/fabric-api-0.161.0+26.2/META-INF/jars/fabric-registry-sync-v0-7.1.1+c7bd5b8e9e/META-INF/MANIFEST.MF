@@ -1,0 +1,22 @@
+Manifest-Version: 1.0
+Fabric-Loom-Client-Only-Entries: net/fabricmc/fabric/impl/client/registr
+ y/sync/FabricRegistryClientInit.class;net/fabricmc/fabric/impl/client/r
+ egistry/sync/ClientRegistrySyncHandler.class;net/fabricmc/fabric/impl/c
+ lient/registry/sync/package-info.class;net/fabricmc/fabric/mixin/regist
+ ry/sync/client/MinecraftMixin.class;net/fabricmc/fabric/mixin/registry/
+ sync/client/RegistryDataCollectorMixin.class;net/fabricmc/fabric/mixin/
+ registry/sync/client/package-info.class;net/fabricmc/fabric/mixin/regis
+ try/sync/client/ParticleResourcesMixin.class;net/fabricmc/fabric/mixin/
+ registry/sync/client/RegistryDataCollectorContentsCollectorAccessor.cla
+ ss;fabric-registry-sync-v0.client.mixins.json
+Fabric-Loom-Split-Environment: true
+Fabric-Mapping-Namespace: official
+Fabric-Gradle-Version: 9.5.1
+Fabric-Loom-Version: 1.16.2
+Fabric-Mixin-Compile-Extensions-Version: 0.6.0
+Fabric-Minecraft-Version: 26.2
+Fabric-Tiny-Remapper-Version: 0.13.0
+Fabric-Loader-Version: 0.18.4
+Fabric-Mixin-Version: 0.17.0+mixin.0.8.7
+Fabric-Mixin-Group: net.fabricmc
+

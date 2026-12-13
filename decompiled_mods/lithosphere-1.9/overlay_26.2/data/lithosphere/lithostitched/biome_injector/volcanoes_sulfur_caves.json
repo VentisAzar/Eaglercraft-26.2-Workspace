@@ -1,0 +1,11 @@
+{
+  "type": "lithostitched:force_placement",
+  "dimension": "minecraft:overworld",
+  "parameters": {
+    "depth": [0.1, 0.6],
+    "lithosphere:volcanoes_mask": {
+      "max_inclusive": 0.99
+    }
+  },
+  "biome": "minecraft:sulfur_caves"
+}

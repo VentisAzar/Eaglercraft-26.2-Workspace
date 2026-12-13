@@ -1,0 +1,20 @@
+
+{
+  "type": "flat_cache",
+  "argument": {
+    "type": "cache_2d",
+    "argument": {
+	  "type": "mul",
+	  "argument1": 1.5,
+	  "argument2": {
+        "type": "abs",
+        "argument": {
+          "type": "noise",
+          "noise": "lithosphere:rivers",
+          "xz_scale": 0.5,
+          "y_scale": 0
+        }
+	  }
+    }
+  }
+}

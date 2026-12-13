@@ -1,0 +1,28 @@
+
+{
+  "type": "flat_cache",
+  "argument": {
+    "type": "cache_2d",
+    "argument": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": {
+			"type": "abs",
+			"argument": "lithosphere:orogeny_base"
+		  },
+          "points": [
+            {
+              "location": 0.0,
+              "value": 0.0,
+              "derivative": 0.0
+            },
+            {
+              "location": 0.15,
+              "value": 0.1,
+              "derivative": 1
+            }
+          ]
+        }
+    }
+  }
+}

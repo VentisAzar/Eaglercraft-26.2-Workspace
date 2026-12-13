@@ -1,0 +1,18 @@
+package glitchcore.fabric.mixin.impl;
+
+import glitchcore.util.BlockHelper;
+import java.util.function.Predicate;
+import net.fabricmc.fabric.api.registry.TillableBlockRegistry;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
+
+@Mixin(value = BlockHelper.class, remap = false)
+public class MixinBlockHelper {
+   @Overwrite
+   public static void registerTillable(Block input, Predicate<UseOnContext> usePredicate, BlockState tilled) {
+      TillableBlockRegistry.register(input, usePredicate, tilled);
+   }
+}

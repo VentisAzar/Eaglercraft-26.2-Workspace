@@ -1,0 +1,7 @@
+package net.fabricmc.fabric.impl.blockgetter.client;
+
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+
+public interface RenderDataMapConsumer {
+   void fabric_acceptRenderDataMap(Long2ObjectMap<Object> var1);
+}

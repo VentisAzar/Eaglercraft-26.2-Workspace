@@ -1,0 +1,30 @@
+{
+  "feature": "cinderscapes:ashy_shoals/dead_tree",
+  "placement": [
+    {
+      "type": "minecraft:count_on_every_layer",
+      "count": 12
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "cinderscapes:ash",
+          "minecraft:gravel",
+          "minecraft:netherrack",
+          "minecraft:soul_sand",
+          "minecraft:soul_soil"
+        ],
+        "offset": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "experience": 0.1,
+  "ingredient": "biomesoplenty:white_sandstone",
+  "result": {
+    "id": "biomesoplenty:smooth_white_sandstone"
+  }
+}

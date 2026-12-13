@@ -1,0 +1,53 @@
+package bl4ckscor3.mod.snowundertrees;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos.MutableBlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.Heightmap.Types;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+
+public class SnowUnderTreesFeature extends Feature<NoneFeatureConfiguration> {
+   public SnowUnderTreesFeature(Codec<NoneFeatureConfiguration> codec) {
+      super(codec);
+   }
+
+   public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
+      BlockPos pos = ctx.origin();
+      WorldGenLevel level = ctx.level();
+      MutableBlockPos mPos = new MutableBlockPos();
+
+      for (int xi = 0; xi < 16; xi++) {
+         for (int zi = 0; zi < 16; zi++) {
+            int x = pos.getX() + xi;
+            int z = pos.getZ() + zi;
+            mPos.set(x, level.getHeight(Types.MOTION_BLOCKING, x, z) - 1, z);
+            if (level.getBlockState(mPos).is(BlockTags.LEAVES)) {
+               mPos.set(x, level.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+               if (SnowUnderTrees.isDynamicTreesLoaded()) {
+                  BlockPos groundPos = DynamicTreesHandler.findGround(level, mPos);
+                  if (groundPos == null) {
+                     return false;
+                  }
+               }
+
+               if (SnowUnderTrees.placeSnow(level, mPos)) {
+                  mPos.move(Direction.DOWN);
+                  BlockState stateBelow = level.getBlockState(mPos);
+                  if (stateBelow.hasProperty(BlockStateProperties.SNOWY)) {
+                     level.setBlock(mPos, (BlockState)stateBelow.setValue(BlockStateProperties.SNOWY, true), 2);
+                  }
+               }
+            }
+         }
+      }
+
+      return true;
+   }
+}

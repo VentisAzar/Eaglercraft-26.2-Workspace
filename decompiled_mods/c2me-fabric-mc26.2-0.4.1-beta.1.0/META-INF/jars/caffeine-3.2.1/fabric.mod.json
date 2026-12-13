@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "com_github_ben-manes_caffeine_caffeine",
+  "version": "3.2.1",
+  "name": "caffeine",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

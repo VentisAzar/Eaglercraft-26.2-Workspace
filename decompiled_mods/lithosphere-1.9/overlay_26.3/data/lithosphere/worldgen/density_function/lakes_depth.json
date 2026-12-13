@@ -1,0 +1,67 @@
+
+{
+  "type": "cache",
+  "input": {
+    "type": "mul",
+    "left": {
+      "type": "mul",
+      "left": -1, 
+      "right": {
+        "type": "add",
+        "left": -1, 
+        "right": "lithosphere:lakes_placement" 
+      }
+    },
+    "right": {
+      "type": "add",
+      "left": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": {
+            "type": "add",
+            "left": {
+              "type": "add",
+              "left": {
+                "type": "noise",
+                "noise": "minecraft:erosion",
+                "xz_scale": 3,
+                "y_scale": 0
+              },
+              "right": -0.2 
+            },
+            "right": {
+              "type": "mul",
+              "left": {
+                "type": "add",
+                "left": {
+                  "type": "abs",
+                  "input": {
+                    "type": "noise",
+                    "noise": "lithosphere:rivers_detail",
+                    "xz_scale": 5.9,
+                    "y_scale": 0
+                  }
+                },
+                "right": -0.4 
+              },
+              "right": 0.5 
+            }
+          },
+          "points": [
+            {
+              "location": 0.5,
+              "value": -0.26,
+              "derivative": 0.07
+            },
+            {
+              "location": 1,
+              "value": -0.24,
+              "derivative": 0
+            }
+          ]
+        }
+      },
+      "right": -0.3 
+    }
+  }
+}

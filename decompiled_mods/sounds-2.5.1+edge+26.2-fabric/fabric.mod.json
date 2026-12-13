@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "sounds",
+  "version": "2.5.1+edge",
+  "name": "Sounds",
+  "description": "A highly configurable sound overhaul mod that adds new sound effects while improving vanilla sounds too.",
+  "authors": [
+    "IMB11",
+    "cassiancc"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/sound",
+    "repo": "https://github.com/IMB11-Mods/Sounds",
+    "issues": "https://github.com/IMB11-Mods/Sounds/issues",
+    "sources": "https://github.com/IMB11-Mods/Sounds"
+  },
+  "license": "ARR",
+  "icon": "assets/sounds/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.imb11.sounds.loaders.fabric.SoundsFabric",
+      "dev.imb11.sounds.SoundsClient"
+    ],
+    "modmenu": [
+      "dev.imb11.sounds.loaders.fabric.ModMenuCompat"
+    ],
+    "fabric-datagen": [
+      "dev.imb11.sounds.loaders.fabric.datagen.SoundsDatagenEntrypoint"
+    ],
+    "main": [
+      "dev.imb11.sounds.SoundsClient"
+    ]
+  },
+  "mixins": [
+    "sounds.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "yet_another_config_lib_v3": "*",
+    "fabric-api": "*",
+    "mru": "*",
+    "minecraft": ">26.1.2 <26.3"
+  },
+  "recommends": {
+    "rsls": "*"
+  }
+}

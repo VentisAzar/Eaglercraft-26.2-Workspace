@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "package": "net.countered.terrainslabs.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+  ],
+  "mixins": [
+    "blocks.SpreadingSnowyDirtBlockMixin",
+    "generation.MixinDiskFeature",
+    "generation.MixinOreFeature",
+    "generation.WorldGenRegionMixin",
+    "ontop.place.CropBlockMixin",
+    "ontop.place.SaplingBlockMixin",
+    "ontop.place.SeagrassBlockMixin",
+    "ontop.place.SnowLayerMixin",
+    "ontop.place.VegetationBlockMixin",
+    "ontop.render.MixinBlockStateBase",
+    "ontop.render.target.MixinRaytrace"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

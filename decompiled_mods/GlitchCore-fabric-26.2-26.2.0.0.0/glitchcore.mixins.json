@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "glitchcore.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "glitchcore.refmap.json",
+  "mixins": [
+    "MixinItemStack",
+    "MixinServerConfigurationPacketListenerImpl",
+    "MixinServerLevel"
+  ],
+  "client": [
+    "client.MixinKeyboardHandler",
+    "client.MixinMinecraft"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.4"
+}

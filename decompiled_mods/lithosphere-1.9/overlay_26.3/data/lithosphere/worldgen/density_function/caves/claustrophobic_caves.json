@@ -1,0 +1,43 @@
+
+{
+    "type": "add",
+    "left": {
+      "type": "add",
+      "left": {
+        "type": "mul",
+        "left": 0.6, 
+        "right": {
+          "type": "add",
+          "left": 0.15, 
+          "right": {
+            "type": "noise",
+            "noise": "minecraft:erosion",
+            "xz_scale": 8.3,
+            "y_scale": 13.8
+          }
+        }
+      },
+      "right": {
+        "type": "abs",
+        "input": {
+          "type": "noise",
+          "noise": "minecraft:erosion",
+          "xz_scale": 3.1,
+          "y_scale": 5.9
+        }
+      }
+    },
+    "right": {
+      "type": "mul",
+      "left": {
+        "type": "abs",
+        "input": {
+          "type": "noise",
+          "noise": "minecraft:pillar",
+          "xz_scale": 7.7,
+          "y_scale": 0
+        }
+      },
+      "right": 0.4 
+    }
+}

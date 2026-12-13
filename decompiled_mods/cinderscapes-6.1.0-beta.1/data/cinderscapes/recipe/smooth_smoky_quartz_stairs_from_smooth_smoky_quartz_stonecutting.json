@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cinderscapes:smooth_smoky_quartz",
+  "result": {
+    "id": "cinderscapes:smooth_smoky_quartz_stairs"
+  }
+}

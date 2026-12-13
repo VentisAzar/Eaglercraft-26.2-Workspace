@@ -1,0 +1,83 @@
+package io.reactivex.rxjava3.internal.operators.observable;
+
+import io.reactivex.rxjava3.core.ObservableSource;
+import io.reactivex.rxjava3.core.Observer;
+import io.reactivex.rxjava3.disposables.Disposable;
+import io.reactivex.rxjava3.exceptions.CompositeException;
+import io.reactivex.rxjava3.exceptions.Exceptions;
+import io.reactivex.rxjava3.functions.Function;
+import io.reactivex.rxjava3.internal.disposables.DisposableHelper;
+
+public final class ObservableOnErrorReturn<T> extends AbstractObservableWithUpstream<T, T> {
+   final Function<? super Throwable, ? extends T> valueSupplier;
+
+   public ObservableOnErrorReturn(ObservableSource<T> source, Function<? super Throwable, ? extends T> valueSupplier) {
+      super(source);
+      this.valueSupplier = valueSupplier;
+   }
+
+   @Override
+   public void subscribeActual(Observer<? super T> t) {
+      this.source.subscribe(new ObservableOnErrorReturn.OnErrorReturnObserver<>(t, this.valueSupplier));
+   }
+
+   static final class OnErrorReturnObserver<T> implements Observer<T>, Disposable {
+      final Observer<? super T> downstream;
+      final Function<? super Throwable, ? extends T> valueSupplier;
+      Disposable upstream;
+
+      OnErrorReturnObserver(Observer<? super T> actual, Function<? super Throwable, ? extends T> valueSupplier) {
+         this.downstream = actual;
+         this.valueSupplier = valueSupplier;
+      }
+
+      @Override
+      public void onSubscribe(Disposable d) {
+         if (DisposableHelper.validate(this.upstream, d)) {
+            this.upstream = d;
+            this.downstream.onSubscribe(this);
+         }
+      }
+
+      @Override
+      public void dispose() {
+         this.upstream.dispose();
+      }
+
+      @Override
+      public boolean isDisposed() {
+         return this.upstream.isDisposed();
+      }
+
+      @Override
+      public void onNext(T t) {
+         this.downstream.onNext(t);
+      }
+
+      @Override
+      public void onError(Throwable t) {
+         T v;
+         try {
+            v = (T)this.valueSupplier.apply(t);
+         } catch (Throwable e) {
+            Exceptions.throwIfFatal(e);
+            this.downstream.onError(new CompositeException(t, e));
+            return;
+         }
+
+         if (v == null) {
+            NullPointerException e = new NullPointerException("The supplied value is null");
+            e.initCause(t);
+            this.downstream.onError(e);
+         } else {
+            this.downstream.onNext(v);
+            this.downstream.onComplete();
+         }
+      }
+
+      @Override
+      public void onComplete() {
+         this.downstream.onComplete();
+      }
+   }
+}

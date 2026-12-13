@@ -1,0 +1,25 @@
+package dev.imb11.sounds.api.context;
+
+import dev.imb11.mru.LoaderUtils;
+import dev.imb11.sounds.SoundsClient;
+import dev.imb11.sounds.api.config.ConfiguredSimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance.Attenuation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.Vec3;
+
+public interface DynamicSoundContext<T> {
+   ConfiguredSimpleSoundInstance handleContext(T var1, Identifier var2, float var3, float var4);
+
+   default ConfiguredSimpleSoundInstance createSoundInstance(Identifier event, float pitch, float volume, boolean captions) {
+      Vec3 pos = Vec3.ZERO;
+      Attenuation attenuation = Attenuation.LINEAR;
+      if (LoaderUtils.isModInstalled("sound_physics_perfected")) {
+         attenuation = Attenuation.NONE;
+      }
+
+      return new ConfiguredSimpleSoundInstance(
+         event, SoundSource.UI, volume, pitch, SoundsClient.RANDOM, false, 0, attenuation, pos.x, pos.y, pos.z, true, captions
+      );
+   }
+}

@@ -1,0 +1,77 @@
+package io.reactivex.rxjava3.internal.operators.observable;
+
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.core.Observer;
+import io.reactivex.rxjava3.core.SingleObserver;
+import io.reactivex.rxjava3.core.SingleSource;
+import io.reactivex.rxjava3.disposables.Disposable;
+import io.reactivex.rxjava3.internal.disposables.DisposableHelper;
+import java.util.concurrent.atomic.AtomicReference;
+
+public final class ObservableConcatWithSingle<T> extends AbstractObservableWithUpstream<T, T> {
+   final SingleSource<? extends T> other;
+
+   public ObservableConcatWithSingle(Observable<T> source, SingleSource<? extends T> other) {
+      super(source);
+      this.other = other;
+   }
+
+   @Override
+   protected void subscribeActual(Observer<? super T> observer) {
+      this.source.subscribe(new ObservableConcatWithSingle.ConcatWithObserver<>(observer, this.other));
+   }
+
+   static final class ConcatWithObserver<T> extends AtomicReference<Disposable> implements Observer<T>, SingleObserver<T>, Disposable {
+      private static final long serialVersionUID = -1953724749712440952L;
+      final Observer<? super T> downstream;
+      SingleSource<? extends T> other;
+      boolean inSingle;
+
+      ConcatWithObserver(Observer<? super T> actual, SingleSource<? extends T> other) {
+         this.downstream = actual;
+         this.other = other;
+      }
+
+      @Override
+      public void onSubscribe(Disposable d) {
+         if (DisposableHelper.setOnce(this, d) && !this.inSingle) {
+            this.downstream.onSubscribe(this);
+         }
+      }
+
+      @Override
+      public void onNext(T t) {
+         this.downstream.onNext(t);
+      }
+
+      @Override
+      public void onSuccess(T t) {
+         this.downstream.onNext(t);
+         this.downstream.onComplete();
+      }
+
+      @Override
+      public void onError(Throwable e) {
+         this.downstream.onError(e);
+      }
+
+      @Override
+      public void onComplete() {
+         this.inSingle = true;
+         DisposableHelper.replace(this, null);
+         SingleSource<? extends T> ss = this.other;
+         this.other = null;
+         ss.subscribe(this);
+      }
+
+      @Override
+      public void dispose() {
+         DisposableHelper.dispose(this);
+      }
+
+      @Override
+      public boolean isDisposed() {
+         return DisposableHelper.isDisposed(this.get());
+      }
+   }
+}

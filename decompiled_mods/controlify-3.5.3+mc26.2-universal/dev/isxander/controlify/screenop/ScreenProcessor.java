@@ -1,0 +1,375 @@
+package dev.isxander.controlify.screenop;
+
+import dev.isxander.controlify.Controlify;
+import dev.isxander.controlify.InputMode;
+import dev.isxander.controlify.api.bind.InputBinding;
+import dev.isxander.controlify.bindings.ControlifyBindings;
+import dev.isxander.controlify.controller.ControllerEntity;
+import dev.isxander.controlify.controller.haptic.HapticEffects;
+import dev.isxander.controlify.controller.input.ControllerStateView;
+import dev.isxander.controlify.controller.input.GamepadInputs;
+import dev.isxander.controlify.controller.input.InputComponent;
+import dev.isxander.controlify.mixins.feature.screenop.ScreenAccessor;
+import dev.isxander.controlify.mixins.feature.screenop.impl.outofgame.TabNavigationBarAccessor;
+import dev.isxander.controlify.screenop.keyboard.ComponentKeyboardBehaviour;
+import dev.isxander.controlify.screenop.keyboard.InputTarget;
+import dev.isxander.controlify.screenop.keyboard.KeyboardLayoutWithId;
+import dev.isxander.controlify.screenop.keyboard.KeyboardOverlayScreen;
+import dev.isxander.controlify.sound.ControlifyClientSounds;
+import dev.isxander.controlify.utils.HoldRepeatHelper;
+import dev.isxander.controlify.utils.MinecraftUtil;
+import dev.isxander.controlify.virtualmouse.VirtualMouseBehaviour;
+import dev.isxander.controlify.virtualmouse.VirtualMouseHandler;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.Queue;
+import java.util.function.Supplier;
+import net.minecraft.client.InputType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ComponentPath;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.tabs.Tab;
+import net.minecraft.client.gui.components.tabs.TabNavigationBar;
+import net.minecraft.client.gui.navigation.ScreenDirection;
+import net.minecraft.client.gui.navigation.FocusNavigationEvent.ArrowNavigation;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import org.jetbrains.annotations.Nullable;
+
+public class ScreenProcessor<T extends Screen> {
+   public final T screen;
+   protected final HoldRepeatHelper holdRepeatHelper;
+   protected static final Minecraft minecraft = Minecraft.getInstance();
+   private final List<ScreenControllerEventListener> eventListeners = new ArrayList<>();
+
+   public ScreenProcessor(T screen) {
+      this.screen = screen;
+      if (screen instanceof ScreenControllerEventListener eventListener) {
+         this.eventListeners.add(eventListener);
+      }
+
+      this.holdRepeatHelper = this.createHoldRepeatHelper();
+   }
+
+   public void onControllerUpdate(ControllerEntity controller) {
+      Controlify.instance().virtualMouseHandler().handleControllerInput(controller);
+      if (!Controlify.instance().virtualMouseHandler().isVirtualMouseEnabled()) {
+         if (!this.handleComponentNavOverride(controller)) {
+            this.handleComponentNavigation(controller);
+         }
+
+         if (!this.handleComponentButtonOverride(controller)) {
+            this.handleButtons(controller);
+         }
+      } else {
+         this.handleScreenVMouse(controller, Controlify.instance().virtualMouseHandler());
+      }
+
+      this.handleTabNavigation(controller);
+      this.eventListeners.forEach(listener -> listener.onControllerInput(controller));
+   }
+
+   public void render(ControllerEntity controller, GuiGraphicsExtractor graphics, float tickDelta) {
+      VirtualMouseHandler vmouse = Controlify.instance().virtualMouseHandler();
+      this.render(controller, graphics, tickDelta, vmouse.isVirtualMouseEnabled() ? Optional.of(vmouse) : Optional.empty());
+   }
+
+   public void onInputModeChanged(InputMode mode) {
+      switch (mode) {
+         case KEYBOARD_MOUSE:
+            boolean shouldKeepFocus = this.getFocusTree()
+               .stream()
+               .anyMatch(component -> ComponentProcessorProvider.provide(component).shouldKeepFocusOnKeyboardMode(this));
+            if (!shouldKeepFocus) {
+               ((ScreenAccessor)this.screen).controlify$invokeClearFocus();
+            }
+            break;
+         case CONTROLLER:
+         case MIXED:
+            if (!Controlify.instance().virtualMouseHandler().isVirtualMouseEnabled()) {
+               ((ScreenAccessor)this.screen).invokeSetInitialFocus();
+            }
+      }
+   }
+
+   protected void handleComponentNavigation(ControllerEntity controller) {
+      if (this.screen.getFocused() == null) {
+         ((ScreenAccessor)this.screen).invokeSetInitialFocus();
+      }
+
+      List<GuiEventListener> focuses = List.copyOf(this.getFocusTree());
+      boolean repeatEventAvailable = this.holdRepeatHelper.canNavigate();
+      InputComponent input = controller.input().orElseThrow();
+      ControllerStateView state = input.stateNow();
+      ControllerStateView prevState = input.stateThen();
+      InputBinding guiNaviRight = ControlifyBindings.GUI_NAVI_RIGHT.on(controller);
+      InputBinding guiNaviLeft = ControlifyBindings.GUI_NAVI_LEFT.on(controller);
+      InputBinding guiNaviUp = ControlifyBindings.GUI_NAVI_UP.on(controller);
+      InputBinding guiNaviDown = ControlifyBindings.GUI_NAVI_DOWN.on(controller);
+      Supplier<Boolean> navigationFunc = null;
+      if (!guiNaviRight.digitalNow() || !repeatEventAvailable && guiNaviRight.digitalPrev()) {
+         if (!guiNaviLeft.digitalNow() || !repeatEventAvailable && guiNaviLeft.digitalPrev()) {
+            if (!guiNaviUp.digitalNow() || !repeatEventAvailable && guiNaviUp.digitalPrev()) {
+               if (!guiNaviDown.digitalNow() || !repeatEventAvailable && guiNaviDown.digitalPrev()) {
+                  if (!state.isButtonDown(GamepadInputs.DPAD_RIGHT_BUTTON) || !repeatEventAvailable && prevState.isButtonDown(GamepadInputs.DPAD_RIGHT_BUTTON)) {
+                     if (!state.isButtonDown(GamepadInputs.DPAD_LEFT_BUTTON) || !repeatEventAvailable && prevState.isButtonDown(GamepadInputs.DPAD_LEFT_BUTTON)
+                        )
+                      {
+                        if (!state.isButtonDown(GamepadInputs.DPAD_UP_BUTTON) || !repeatEventAvailable && prevState.isButtonDown(GamepadInputs.DPAD_UP_BUTTON)) {
+                           if (state.isButtonDown(GamepadInputs.DPAD_DOWN_BUTTON)
+                              && (repeatEventAvailable || !prevState.isButtonDown(GamepadInputs.DPAD_DOWN_BUTTON))) {
+                              navigationFunc = this.createScreenNavigationFunc(ScreenDirection.DOWN);
+                              if (!prevState.isButtonDown(GamepadInputs.DPAD_DOWN_BUTTON)) {
+                                 this.holdRepeatHelper.reset();
+                              }
+                           }
+                        } else {
+                           navigationFunc = this.createScreenNavigationFunc(ScreenDirection.UP);
+                           if (!prevState.isButtonDown(GamepadInputs.DPAD_UP_BUTTON)) {
+                              this.holdRepeatHelper.reset();
+                           }
+                        }
+                     } else {
+                        navigationFunc = this.createScreenNavigationFunc(ScreenDirection.LEFT);
+                        if (!prevState.isButtonDown(GamepadInputs.DPAD_LEFT_BUTTON)) {
+                           this.holdRepeatHelper.reset();
+                        }
+                     }
+                  } else {
+                     navigationFunc = this.createScreenNavigationFunc(ScreenDirection.RIGHT);
+                     if (!prevState.isButtonDown(GamepadInputs.DPAD_RIGHT_BUTTON)) {
+                        this.holdRepeatHelper.reset();
+                     }
+                  }
+               } else {
+                  navigationFunc = this.createScreenNavigationFunc(ScreenDirection.DOWN);
+                  if (!guiNaviDown.digitalPrev()) {
+                     this.holdRepeatHelper.reset();
+                  }
+               }
+            } else {
+               navigationFunc = this.createScreenNavigationFunc(ScreenDirection.UP);
+               if (!guiNaviUp.digitalPrev()) {
+                  this.holdRepeatHelper.reset();
+               }
+            }
+         } else {
+            navigationFunc = this.createScreenNavigationFunc(ScreenDirection.LEFT);
+            if (!guiNaviLeft.digitalPrev()) {
+               this.holdRepeatHelper.reset();
+            }
+         }
+      } else {
+         navigationFunc = this.createScreenNavigationFunc(ScreenDirection.RIGHT);
+         if (!guiNaviRight.digitalPrev()) {
+            this.holdRepeatHelper.reset();
+         }
+      }
+
+      if (navigationFunc != null) {
+         minecraft.setLastInputType(InputType.KEYBOARD_ARROW);
+         if (navigationFunc.get()) {
+            this.holdRepeatHelper.onNavigate();
+            controller.input().ifPresent(InputComponent::notifyGuiPressOutputsOfNavigate);
+            if (Controlify.instance().config().getSettings().globalSettings().extraUiSounds) {
+               playFocusChangeSound();
+            }
+
+            controller.hdHaptics().ifPresent(haptics -> haptics.playHaptic(HapticEffects.NAVIGATE));
+            Queue<GuiEventListener> newFocusTree = this.getFocusTree();
+
+            while (!newFocusTree.isEmpty() && !focuses.contains(newFocusTree.peek())) {
+               ComponentProcessorProvider.provide(newFocusTree.poll()).onFocusGained(this, controller);
+            }
+         }
+      }
+   }
+
+   @Nullable
+   protected Supplier<Boolean> createScreenNavigationFunc(ScreenDirection direction) {
+      ArrowNavigation event = new ArrowNavigation(direction);
+      ComponentPath path = this.screen.nextFocusPath(event);
+      return path == null ? null : () -> {
+         ((ScreenAccessor)this.screen).controlify$invokeChangeFocus(path);
+         return true;
+      };
+   }
+
+   protected void handleButtons(ControllerEntity controller) {
+      boolean vmouseEnabled = Controlify.instance().virtualMouseHandler().isVirtualMouseEnabled();
+      InputComponent input = controller.input().orElseThrow();
+      boolean touchpadPressed = input.stateNow().isButtonDown(GamepadInputs.TOUCHPAD_1_BUTTON);
+      boolean prevTouchpadPressed = input.stateThen().isButtonDown(GamepadInputs.TOUCHPAD_1_BUTTON);
+      if ((ControlifyBindings.GUI_PRESS.on(controller).guiPressed().get() || vmouseEnabled && touchpadPressed && !prevTouchpadPressed)
+         && !this.tryOpenKeyboard(controller, this.screen.getFocused())) {
+         this.screen.keyPressed(new KeyEvent(257, 0, 0));
+      }
+
+      if (this.screen.shouldCloseOnEsc() && ControlifyBindings.GUI_BACK.on(controller).guiPressed().get()) {
+         playClackSound();
+         this.screen.onClose();
+      }
+   }
+
+   protected void handleScreenVMouse(ControllerEntity controller, VirtualMouseHandler vmouse) {
+      Minecraft.getInstance().setLastInputType(InputType.MOUSE);
+   }
+
+   protected boolean handleComponentButtonOverride(ControllerEntity controller) {
+      Queue<GuiEventListener> focusTree = this.getFocusTree();
+
+      while (!focusTree.isEmpty()) {
+         GuiEventListener focused = focusTree.poll();
+         ComponentProcessor processor = ComponentProcessorProvider.provide(focused);
+         if (processor.overrideControllerButtons(this, controller)) {
+            return true;
+         }
+      }
+
+      return false;
+   }
+
+   protected boolean handleComponentNavOverride(ControllerEntity controller) {
+      Queue<GuiEventListener> focusTree = this.getFocusTree();
+
+      while (!focusTree.isEmpty()) {
+         GuiEventListener focused = focusTree.poll();
+         ComponentProcessor processor = ComponentProcessorProvider.provide(focused);
+         if (processor.overrideControllerNavigation(this, controller)) {
+            return true;
+         }
+      }
+
+      return false;
+   }
+
+   protected void handleTabNavigation(ControllerEntity controller) {
+      boolean nextTab = ControlifyBindings.GUI_NEXT_TAB.on(controller).justPressed();
+      boolean prevTab = ControlifyBindings.GUI_PREV_TAB.on(controller).justPressed();
+      if (nextTab || prevTab) {
+         this.screen.children().stream().filter(child -> child instanceof TabNavigationBar).map(TabNavigationBar.class::cast).findAny().ifPresent(navBar -> {
+            TabNavigationBarAccessor accessor = (TabNavigationBarAccessor)navBar;
+            List<Tab> tabs = accessor.controlify$getTabs();
+            int currentIndex = tabs.indexOf(accessor.controlify$getTabManager().getCurrentTab());
+            int newIndex = currentIndex + (prevTab ? -1 : 1);
+            if (newIndex < 0) {
+               newIndex = tabs.size() - 1;
+            }
+
+            if (newIndex >= tabs.size()) {
+               newIndex = 0;
+            }
+
+            navBar.selectTab(newIndex, true);
+            this.onTabChanged(controller);
+         });
+      }
+   }
+
+   protected void onTabChanged(ControllerEntity controller) {
+   }
+
+   public void onWidgetRebuild() {
+      if (Controlify.instance().currentInputMode().isController() && !Controlify.instance().virtualMouseHandler().isVirtualMouseEnabled()) {
+         minecraft.setLastInputType(InputType.KEYBOARD_ARROW);
+      }
+   }
+
+   public void onVirtualMouseToggled(boolean enabled) {
+      if (enabled) {
+         ((ScreenAccessor)this.screen).controlify$invokeClearFocus();
+      } else {
+         ((ScreenAccessor)this.screen).invokeSetInitialFocus();
+      }
+   }
+
+   protected void render(ControllerEntity controller, GuiGraphicsExtractor graphics, float tickDelta, Optional<VirtualMouseHandler> vmouse) {
+   }
+
+   public VirtualMouseBehaviour virtualMouseBehaviour() {
+      return VirtualMouseBehaviour.DEFAULT;
+   }
+
+   public void addEventListener(ScreenControllerEventListener listener) {
+      this.eventListeners.add(listener);
+   }
+
+   public boolean tryOpenKeyboard(ControllerEntity controller, @Nullable GuiEventListener element) {
+      ComponentProcessor componentProcessor = ComponentProcessorProvider.provide(element);
+      ComponentKeyboardBehaviour behaviour = componentProcessor.getKeyboardBehaviour(this, controller);
+      switch (behaviour) {
+         case ComponentKeyboardBehaviour.DoNothing var7:
+            return true;
+         case ComponentKeyboardBehaviour.Undefined var8:
+            return false;
+         case ComponentKeyboardBehaviour.Handled(KeyboardLayoutWithId layout, InputTarget inputTarget, KeyboardOverlayScreen.KeyboardPositioner positioner):
+            if (controller.settings().generic.keyboard.showOnScreenKeyboard) {
+               MinecraftUtil.setScreen(new KeyboardOverlayScreen(this.screen, layout, inputTarget, positioner));
+            }
+
+            return true;
+         default:
+            throw new MatchException(null, null);
+      }
+   }
+
+   protected HoldRepeatHelper createHoldRepeatHelper() {
+      return new HoldRepeatHelper(10, 3);
+   }
+
+   protected Queue<GuiEventListener> getFocusTree() {
+      if (this.screen.getFocused() == null) {
+         return new ArrayDeque<>();
+      }
+
+      ArrayDeque<GuiEventListener> tree = new ArrayDeque<>();
+      GuiEventListener focused = this.screen.getFocused();
+      tree.add(focused);
+
+      while (focused instanceof CustomFocus) {
+         CustomFocus customFocus = (CustomFocus)focused;
+         focused = customFocus.getCustomFocus();
+         if (focused != null) {
+            tree.addFirst(focused);
+         }
+      }
+
+      return tree;
+   }
+
+   protected final Optional<AbstractWidget> getWidget(Component message) {
+      return this.screen
+         .children()
+         .stream()
+         .filter(child -> child instanceof AbstractWidget)
+         .map(AbstractWidget.class::cast)
+         .filter(widget -> widget.getMessage().equals(message))
+         .findAny();
+   }
+
+   protected final Optional<AbstractWidget> getWidget(String translationKey) {
+      String translatedName = Component.translatable(translationKey).getString();
+      return this.screen
+         .children()
+         .stream()
+         .filter(child -> child instanceof AbstractWidget)
+         .map(AbstractWidget.class::cast)
+         .filter(widget -> widget.getMessage().getString().equals(translatedName))
+         .findAny();
+   }
+
+   public static void playClackSound() {
+      minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+   }
+
+   public static void playFocusChangeSound() {
+      minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ControlifyClientSounds.SCREEN_FOCUS_CHANGE.get(), 1.0F));
+   }
+}

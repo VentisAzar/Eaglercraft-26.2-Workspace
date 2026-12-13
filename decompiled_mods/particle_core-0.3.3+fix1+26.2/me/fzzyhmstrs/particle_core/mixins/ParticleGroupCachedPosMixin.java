@@ -1,0 +1,26 @@
+package me.fzzyhmstrs.particle_core.mixins;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import me.fallenbreath.conditionalmixin.api.annotation.Condition;
+import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
+import me.fallenbreath.conditionalmixin.api.annotation.Condition.Type;
+import me.fzzyhmstrs.particle_core.interfaces.BlockPosStorer;
+import me.fzzyhmstrs.particle_core.plugin.PcConditionTester;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.client.particle.Particle;
+import net.minecraft.client.particle.ParticleGroup;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Restriction(require = @Condition(type = Type.TESTER, tester = PcConditionTester.class))
+@Environment(EnvType.CLIENT)
+@Mixin(ParticleGroup.class)
+public class ParticleGroupCachedPosMixin {
+   @WrapOperation(method = "tickParticle", at = @At(value = "INVOKE", target = "net/minecraft/client/particle/Particle.tick ()V"))
+   private void particle_core_tickParticlePositions(Particle instance, Operation<Void> original) {
+      ((BlockPosStorer)instance).particle_core_tickCachedPos();
+      original.call(new Object[]{instance});
+   }
+}

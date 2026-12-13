@@ -1,0 +1,36 @@
+{
+  "condition": "minecraft:all_of",
+  "terms": [
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "entity_properties",
+        "entity": "this",
+        "predicate": {
+          "slots": {
+            "weapon.mainhand": {
+              "items": "minecraft:crossbow",
+              "components": {
+                "minecraft:charged_projectiles": [
+
+                ]
+              }
+            }
+          }
+        }
+      }
+      
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "slots": {
+          "weapon.mainhand": {
+            "items": "minecraft:crossbow"
+          }
+        }
+      }
+    }
+  ]
+}

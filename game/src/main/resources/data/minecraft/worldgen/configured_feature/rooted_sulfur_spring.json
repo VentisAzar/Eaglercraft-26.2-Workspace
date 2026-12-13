@@ -8,7 +8,17 @@
     "allowed_vertical_water_for_tree": 1,
     "feature": {
       "feature": "minecraft:sulfur_spring",
-      "placement": []
+      "placement": [
+        {
+          "type": "minecraft:heightmap",
+          "heightmap": "OCEAN_FLOOR_WG"
+        },
+        {
+          "type": "minecraft:random_offset",
+          "xz_spread": 0,
+          "y_spread": -2
+        }
+      ]
     },
     "hanging_root_placement_attempts": 1,
     "hanging_root_radius": 1,

@@ -1,0 +1,36 @@
+{
+    "schema_version": 1,
+    "quilt_loader": {
+        "group": "net.stardustlabs",
+        "id": "structory_towers",
+        "version": "1.0.17",
+        "metadata": {
+            "name": "Structory: Towers",
+            "description": "An add-on for Structory that adds immersive, biome-themed towers to the world.",
+            "contributors": {
+                "Botany": "Owner",
+                "Starmute": "Developer",
+                "catter1": "Maintainer"
+            },
+            "contact": {
+                "homepage": "https://www.stardustlabs.net/",
+                "issues": "https://github.com/Stardust-Labs-MC/Structory-Towers/issues",
+                "sources": "https://github.com/Stardust-Labs-MC/Structory-Towers"
+            },
+            "license": {
+                "name": "Stardust Labs License",
+                "id": "SLL",
+                "url": "https://github.com/Stardust-Labs-MC/license/blob/main/license.txt",
+                "description": "The official license for all Stardust Labs projects"
+            },
+            "icon": "pack.png"
+        },
+        "intermediate_mappings": "net.fabricmc:intermediary",
+        "depends": [
+            {
+                "id": "minecraft",
+                "versions": ">=1.21"
+            }
+        ]
+    }
+}

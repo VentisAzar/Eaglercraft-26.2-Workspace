@@ -1,0 +1,26 @@
+Manifest-Version: 1.0
+Fabric-Loom-Client-Only-Entries: net/fabricmc/fabric/api/client/debug/v1
+ /renderer/DebugRendererFactory.class;net/fabricmc/fabric/api/client/deb
+ ug/v1/renderer/package-info.class;net/fabricmc/fabric/api/client/debug/
+ v1/renderer/DebugRendererRegistry.class;net/fabricmc/fabric/api/client/
+ debug/v1/ClientDebugSubscriptionRegistry.class;net/fabricmc/fabric/api/
+ client/debug/v1/package-info.class;net/fabricmc/fabric/impl/debug/clien
+ t/ClientDebugSubscriptionRegistryImpl.class;net/fabricmc/fabric/impl/de
+ bug/client/renderer/DebugRendererRegistryImpl$Entry.class;net/fabricmc/
+ fabric/impl/debug/client/renderer/package-info.class;net/fabricmc/fabri
+ c/impl/debug/client/renderer/DebugRendererRegistryImpl.class;net/fabric
+ mc/fabric/impl/debug/client/package-info.class;net/fabricmc/fabric/mixi
+ n/debug/client/ClientDebugSubscriberMixin.class;net/fabricmc/fabric/mix
+ in/debug/client/DebugRendererMixin.class;net/fabricmc/fabric/mixin/debu
+ g/client/package-info.class;fabric-debug-api-v1.client.mixins.json
+Fabric-Loom-Split-Environment: true
+Fabric-Mapping-Namespace: official
+Fabric-Gradle-Version: 9.5.1
+Fabric-Loom-Version: 1.16.2
+Fabric-Mixin-Compile-Extensions-Version: 0.6.0
+Fabric-Minecraft-Version: 26.2
+Fabric-Tiny-Remapper-Version: 0.13.0
+Fabric-Loader-Version: 0.18.4
+Fabric-Mixin-Version: 0.17.0+mixin.0.8.7
+Fabric-Mixin-Group: net.fabricmc
+

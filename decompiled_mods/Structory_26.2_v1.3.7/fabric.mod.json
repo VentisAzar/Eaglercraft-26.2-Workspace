@@ -1,0 +1,39 @@
+{
+    "schemaVersion": 1,
+    "id": "structory",
+    "version": "1.3.17",
+    "name": "Structory",
+    "description": "An atmospheric structure mod with detailed themes, varied builds, and light lore. Occasionally receives seasonal updates and add-ons.",
+    "authors": [
+        "Botany",
+        "Starmute",
+        "catter1"
+    ],
+    "contact": {
+        "homepage": "https://www.stardustlabs.net/",
+        "sources": "https://github.com/Stardust-Labs-MC/Structory",
+        "issues": "https://github.com/Stardust-Labs-MC/Structory/issues",
+        "discord": "https://discord.gg/stardustlabs"
+    },
+    "license": "Stardust Labs License",
+    "icon": "pack.png",
+    "environment": "*",
+    "entrypoints": {},
+    "mixins": [],
+    "depends": {
+        "minecraft": ">=1.21"
+    },
+    "custom": {
+        "modmenu": {
+            "links": {
+                "modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/structory",
+                "modmenu.discord": "https://discord.gg/stardustlabs",
+                "modmenu.modrinth": "https://www.modrinth.com/datapack/structory",
+                "modmenu.patreon": "https://www.patreon.com/botanydev",
+                "modmenu.twitter": "https://twitter.com/StardustLabs",
+                "modmenu.wiki": "https://stardustlabs.miraheze.org/",
+                "modmenu.youtube": "https://www.youtube.com/@stardustlabs"
+            }
+        }
+    }
+}

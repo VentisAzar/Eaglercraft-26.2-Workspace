@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      "cinderscapes:chiseled_rose_quartz_block",
+      "cinderscapes:rose_quartz_block",
+      "cinderscapes:rose_quartz_pillar"
+    ]
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "cinderscapes:rose_quartz_slab"
+  }
+}

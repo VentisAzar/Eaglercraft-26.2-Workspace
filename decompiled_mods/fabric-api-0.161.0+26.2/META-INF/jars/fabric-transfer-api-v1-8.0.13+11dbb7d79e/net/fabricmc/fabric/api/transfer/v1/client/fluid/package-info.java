@@ -1,0 +1,4 @@
+@NullMarked
+package net.fabricmc.fabric.api.transfer.v1.client.fluid;
+
+import org.jspecify.annotations.NullMarked;

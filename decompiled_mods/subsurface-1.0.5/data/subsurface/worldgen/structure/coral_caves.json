@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#subsurface:has_cave_biome/coral_caves",
+  "step": "vegetal_decoration",
+  "spawn_overrides": {},
+  "start_pool": "subsurface:coral_caves",
+  "size": 6,
+  "start_height": {
+    "below_top": 2
+  },
+  "max_distance_from_center": 80,
+  "use_expansion_hack": false
+}

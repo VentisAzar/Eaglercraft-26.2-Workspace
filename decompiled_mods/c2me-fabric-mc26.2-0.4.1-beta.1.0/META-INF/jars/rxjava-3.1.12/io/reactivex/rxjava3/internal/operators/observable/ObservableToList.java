@@ -1,0 +1,82 @@
+package io.reactivex.rxjava3.internal.operators.observable;
+
+import io.reactivex.rxjava3.core.ObservableSource;
+import io.reactivex.rxjava3.core.Observer;
+import io.reactivex.rxjava3.disposables.Disposable;
+import io.reactivex.rxjava3.exceptions.Exceptions;
+import io.reactivex.rxjava3.functions.Supplier;
+import io.reactivex.rxjava3.internal.disposables.DisposableHelper;
+import io.reactivex.rxjava3.internal.disposables.EmptyDisposable;
+import io.reactivex.rxjava3.internal.util.ExceptionHelper;
+import java.util.Collection;
+
+public final class ObservableToList<T, U extends Collection<? super T>> extends AbstractObservableWithUpstream<T, U> {
+   final Supplier<U> collectionSupplier;
+
+   public ObservableToList(ObservableSource<T> source, Supplier<U> collectionSupplier) {
+      super(source);
+      this.collectionSupplier = collectionSupplier;
+   }
+
+   @Override
+   public void subscribeActual(Observer<? super U> t) {
+      U coll;
+      try {
+         coll = ExceptionHelper.nullCheck(this.collectionSupplier.get(), "The collectionSupplier returned a null Collection.");
+      } catch (Throwable e) {
+         Exceptions.throwIfFatal(e);
+         EmptyDisposable.error(e, t);
+         return;
+      }
+
+      this.source.subscribe(new ObservableToList.ToListObserver<>(t, coll));
+   }
+
+   static final class ToListObserver<T, U extends Collection<? super T>> implements Observer<T>, Disposable {
+      final Observer<? super U> downstream;
+      Disposable upstream;
+      U collection;
+
+      ToListObserver(Observer<? super U> actual, U collection) {
+         this.downstream = actual;
+         this.collection = collection;
+      }
+
+      @Override
+      public void onSubscribe(Disposable d) {
+         if (DisposableHelper.validate(this.upstream, d)) {
+            this.upstream = d;
+            this.downstream.onSubscribe(this);
+         }
+      }
+
+      @Override
+      public void dispose() {
+         this.upstream.dispose();
+      }
+
+      @Override
+      public boolean isDisposed() {
+         return this.upstream.isDisposed();
+      }
+
+      @Override
+      public void onNext(T t) {
+         this.collection.add(t);
+      }
+
+      @Override
+      public void onError(Throwable t) {
+         this.collection = null;
+         this.downstream.onError(t);
+      }
+
+      @Override
+      public void onComplete() {
+         U c = this.collection;
+         this.collection = null;
+         this.downstream.onNext(c);
+         this.downstream.onComplete();
+      }
+   }
+}

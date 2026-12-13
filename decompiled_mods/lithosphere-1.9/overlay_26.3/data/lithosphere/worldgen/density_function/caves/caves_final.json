@@ -1,0 +1,49 @@
+
+{
+  "type": "cache",
+  "input": {
+    "type": "min",
+    "left": {
+      "type": "min",
+      "left": {
+        "type": "min",
+        "left": "lithosphere:caves/underground_rivers", 
+        "right": {
+          "type": "mul",
+          "left": "lithosphere:caves/claustrophobic_caves", 
+          "right": 7.2 
+        }
+      },
+      "right": {
+        "type": "mul",
+        "left": {
+          "type": "add",
+          "left": "lithosphere:caves/connecting_caves", 
+          "right": 0 
+        },
+        "right": 7.2 
+      }
+    },
+    "right": {
+      "type": "min",
+      "left": {
+        "type": "mul",
+        "left": {
+          "type": "add",
+          "left": "lithosphere:caves/cavern", 
+          "right": 0 
+        },
+        "right": 7.2 
+      },
+      "right": {
+        "type": "mul",
+        "left": 7.2, 
+        "right": {
+          "type": "add",
+          "left": 0, 
+          "right": "lithosphere:caves/tunnel_caves" 
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+	"schemaVersion": 1,
+	"id": "iceberg",
+	"version": "1.4.2.2",
+
+	"name": "Iceberg",
+	"description": "A library containing events, helpers, and utilities to make modding easier.",
+	"authors": [ "Grend" ],
+	"contributors": [ "Mat0u5" ],
+	"contact": {
+		"homepage": "https://anthonyhilyard.com/",
+		"sources": "https://github.com/AHilyard/Iceberg",
+		"discord": "https://discord.gg/S5NQjbXPnb"
+	},
+
+	"license": "CC BY-NC-ND 4.0",
+	"icon": "icon.png",
+
+	"environment": "*",
+
+	"entrypoints": {
+		"client": [
+			"com.anthonyhilyard.iceberg.fabric.client.IcebergFabricClient"
+		],
+		"server": [
+			"com.anthonyhilyard.iceberg.fabric.server.IcebergFabricServer"
+		]
+	},
+	"accessWidener": "iceberg.accesswidener",
+	"mixins": [
+		"iceberg.mixins.json",
+		"iceberg.fabric.mixins.json"
+	],
+
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"fabric-api": "*",
+		"minecraft": ">=26.2",
+		"java": ">=25"
+	},
+	"suggests": {
+		"prism": ">=1.1.2"
+	},
+	"custom": {
+		"modupdater": {
+			"strategy": "curseforge",
+			"projectID": 539382,
+			"strict": false
+		},
+		"modmenu": {
+			"links": {
+				"modmenu.discord": "https://discord.gg/S5NQjbXPnb"
+			},
+			"badges": [ "library" ]
+		}
+	}
+}

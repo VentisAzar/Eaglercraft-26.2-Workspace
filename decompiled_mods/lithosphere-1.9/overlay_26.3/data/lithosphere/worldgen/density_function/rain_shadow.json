@@ -1,0 +1,130 @@
+
+{
+  "type": "cache",
+  "input": {
+	  "type": "mul",
+	  "left": {
+		"type": "minecraft:spline",
+		"spline": {
+		  "coordinate": {
+		    "type": "add",
+		    "left": {
+			  "type": "mul",
+			  "left": 0.5, 
+			  "right": {
+			    "type": "noise",
+			    "noise": "lithosphere:humidity",
+			    "xz_scale": 0.04,
+			    "y_scale": 0
+			  }
+			},
+		    "right": {
+			  "type": "lithostitched:sin",
+			  "input": {
+				"type": "mul",
+				"left": 0.00012, 
+				"right": {
+				  "type": "minecraft:gradient",
+				  "axis": "z",
+				  "tiling": "mirrored_repeat",
+				  "from_coordinate": -13089,
+				  "to_coordinate": 13089,
+				  "from_value": -1.5707963267949,
+				  "to_value": 1.5707963267949
+				}
+			  }
+			}
+		  }, 
+		  "points": [
+			{
+			  "location": -0.15,
+			  "value": -1.0,
+			  "derivative": 0
+			},
+			{
+			  "location": 0.0,
+			  "value": 0.0,
+			  "derivative": 8
+			},
+			{
+			  "location": 0.15,
+			  "value": 1.0,
+			  "derivative": 0
+			}
+		  ]
+		}
+	  },
+	  "right": {
+		"type": "add",
+		"left": {
+		  "type": "mul",
+		  "left": 0.8, 
+		  "right": {
+		    "type": "noise",
+		    "noise": "lithosphere:humidity",
+		    "xz_scale": 0.25,
+		    "y_scale": 0
+		  }
+		},
+		"right": {
+		  "type": "mul",
+		  "left": 4400,
+		  "right": {
+			"type": "add",
+			"left": {
+			  "type": "mul",
+			  "left": -1, 
+			  "right": {
+				"type": "minecraft:spline",
+				"spline": {
+				  "coordinate": {
+				    "type": "abs",
+				    "input": "lithosphere:orogeny_base"
+				  }, 
+				  "points": [
+					{
+					  "location": 0.0,
+					  "value": 0.0,
+					  "derivative": 0
+					},
+					{
+					  "location": 0.6,
+					  "value": 0.4,
+					  "derivative": 1
+					}
+				  ]
+				}
+			  }
+			},
+			"right": {
+			  "type": "lithostitched:shift",
+			  "input": {
+				"type": "minecraft:spline",
+				"spline": {
+				  "coordinate": {
+				    "type": "abs",
+				    "input": "lithosphere:orogeny_base"
+				  }, 
+				  "points": [
+					{
+					  "location": 0.0,
+					  "value": 0.0,
+					  "derivative": 0
+					},
+					{
+					  "location": 0.6,
+					  "value": 0.4,
+					  "derivative": 1
+					}
+				  ]
+				}
+			  },
+			  "shift_x": 1,
+			  "shift_y": 0,
+			  "shift_z": 0
+			}
+		  }
+		}
+	  }
+  }
+}

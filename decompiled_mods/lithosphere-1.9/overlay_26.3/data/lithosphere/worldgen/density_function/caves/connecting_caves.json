@@ -1,0 +1,65 @@
+
+{
+    "type": "add",
+    "left": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "add",
+          "left": {
+            "type": "add",
+            "left": {
+              "type": "abs",
+              "input": {
+                "type": "noise",
+                "noise": "minecraft:noodle",
+                "xz_scale": 2.5,
+                "y_scale": 10
+              }
+            },
+            "right": -0.05 
+          },
+          "right": {
+            "type": "add",
+            "left": {
+              "type": "abs",
+              "input": {
+                "type": "noise",
+                "noise": "lithosphere:orogeny",
+                "xz_scale": 4,
+                "y_scale": 13.0
+              }
+            },
+            "right": -0.11 
+          }
+        },
+        "points": [
+          {
+            "location": -0.1256,
+            "value": -0.32159928514080927,
+            "derivative": 2.0
+          },
+          {
+            "location": 0.004672332770105259,
+            "value": -0.004264303516718693,
+            "derivative": 1
+          }
+        ]
+      }
+    },
+    "right": {
+      "type": "mul",
+      "left": {
+        "type": "clamp",
+        "min": -9.71445146547012e-16,
+        "max": 4.0,
+        "input": {
+          "type": "noise",
+          "noise": "minecraft:pillar",
+          "xz_scale": 13.0,
+          "y_scale": 0.5
+        }
+      },
+      "right": 0.3 
+    }
+}

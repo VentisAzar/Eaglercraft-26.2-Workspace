@@ -1,0 +1,83 @@
+package mezz.jei.library.plugins.jei.tags;
+
+import java.util.List;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.ingredient.IRecipeSlotDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotDrawablesView;
+import mezz.jei.api.gui.placement.HorizontalAlignment;
+import mezz.jei.api.gui.placement.VerticalAlignment;
+import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
+import mezz.jei.api.gui.widgets.IScrollGridWidget;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.ITypedIngredient;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.category.AbstractRecipeCategory;
+import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.common.gui.JeiGuiColors;
+import mezz.jei.common.platform.IPlatformRenderHelper;
+import mezz.jei.common.platform.Services;
+import mezz.jei.library.util.ResourceLocationUtil;
+import net.minecraft.locale.Language;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Items;
+import org.apache.commons.lang3.StringUtils;
+
+public class TagInfoRecipeCategory<R extends ITagInfoRecipe, T extends IRecipeType<R>> extends AbstractRecipeCategory<R> {
+   private static final int WIDTH = 142;
+   private static final int HEIGHT = 110;
+
+   public TagInfoRecipeCategory(IGuiHelper guiHelper, T recipeType, Identifier id) {
+      super(recipeType, createTitle(id), guiHelper.createDrawableItemLike(Items.NAME_TAG), 142, 110);
+   }
+
+   private static Component createTitle(Identifier id) {
+      String registryName = ResourceLocationUtil.sanitizePath(id.getPath());
+      String registryNameTranslationKey = "gui.jei.category.tagInformation." + registryName;
+      Language language = Language.getInstance();
+      return language.has(registryNameTranslationKey)
+         ? Component.translatable(registryNameTranslationKey)
+         : Component.translatable("gui.jei.category.tagInformation", new Object[]{StringUtils.capitalize(id.getPath())});
+   }
+
+   public void setRecipe(IRecipeLayoutBuilder builder, R recipe, IFocusGroup focuses) {
+      builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).addTypedIngredients(recipe.getTypedIngredients());
+
+      for (ITypedIngredient<?> stack : recipe.getTypedIngredients()) {
+         builder.addSlot(RecipeIngredientRole.RENDER_ONLY).add(stack);
+      }
+   }
+
+   public void createRecipeExtras(IRecipeExtrasBuilder builder, R recipe, IFocusGroup focuses) {
+      TagKey<?> tag = recipe.getTag();
+      IPlatformRenderHelper renderHelper = Services.PLATFORM.getRenderHelper();
+      Component tagName = renderHelper.getName(tag);
+      List<FormattedText> text = List.of(
+         tagName,
+         Component.literal(tag.location().toString())
+            .withStyle(style -> style.withColor(TextColor.fromRgb(JeiGuiColors.getColor(JeiGuiColors.GuiColor.TAG_INFORMATION_IDENTIFIER_TEXT) & 16777215)))
+      );
+      builder.addText(text, this.getWidth(), 20)
+         .setPosition(0, 0)
+         .setColor(JeiGuiColors.getColor(JeiGuiColors.GuiColor.TAG_INFORMATION_TEXT))
+         .setLineSpacing(0)
+         .setTextAlignment(VerticalAlignment.CENTER)
+         .setTextAlignment(HorizontalAlignment.CENTER);
+      IRecipeSlotDrawablesView recipeSlots = builder.getRecipeSlots();
+      List<IRecipeSlotDrawable> ingredientSlots = recipeSlots.getSlots(RecipeIngredientRole.RENDER_ONLY);
+      IScrollGridWidget scrollGridWidget = builder.addScrollGridWidget(ingredientSlots, 7, 5);
+      scrollGridWidget.setPosition(0, 0, this.getWidth(), this.getHeight(), HorizontalAlignment.CENTER, VerticalAlignment.BOTTOM);
+   }
+
+   public Identifier getIdentifier(R recipe) {
+      return recipe.getTag().location();
+   }
+
+   public List<Identifier> getSourceRecipeIds(R recipe) {
+      return List.of();
+   }
+}

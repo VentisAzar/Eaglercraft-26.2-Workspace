@@ -1,0 +1,12 @@
+{
+  "feature": "cinderscapes:luminous_grove/luminous_pod",
+  "placement": [
+    {
+      "type": "minecraft:count_on_every_layer",
+      "count": 7
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

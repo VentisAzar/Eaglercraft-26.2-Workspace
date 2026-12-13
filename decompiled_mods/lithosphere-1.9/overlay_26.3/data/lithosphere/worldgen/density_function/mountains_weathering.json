@@ -1,0 +1,25 @@
+
+{
+  "type": "cache",
+  "input": {
+		"type": "add",
+		"left": {
+		  "type": "abs",
+		  "input": {
+			"type": "noise",
+			"noise": "minecraft:erosion",
+			"xz_scale": 2,
+			"y_scale": 0
+		  }
+		},
+		"right": {
+		  "type": "abs",
+		  "input": {
+			"type": "noise",
+			"noise": "minecraft:ridge",
+			"xz_scale": 0.6,
+			"y_scale": 0
+		  }
+		}
+  }
+}

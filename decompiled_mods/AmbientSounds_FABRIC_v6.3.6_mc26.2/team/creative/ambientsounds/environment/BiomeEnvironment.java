@@ -1,0 +1,108 @@
+package team.creative.ambientsounds.environment;
+
+import java.util.Comparator;
+import java.util.Iterator;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.BlockPos.MutableBlockPos;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biome.Precipitation;
+import team.creative.ambientsounds.condition.AmbientVolume;
+import team.creative.ambientsounds.condition.BiomeCondition;
+import team.creative.ambientsounds.engine.AmbientEngine;
+import team.creative.creativecore.client.CreativeCoreClient;
+import team.creative.creativecore.client.render.text.DebugTextRenderer;
+import team.creative.creativecore.common.util.type.list.Pair;
+import team.creative.creativecore.common.util.type.list.PairList;
+
+public class BiomeEnvironment implements Iterable<Pair<BiomeEnvironment.BiomeArea, AmbientVolume>> {
+   private final PairList<BiomeEnvironment.BiomeArea, AmbientVolume> biomes = new PairList();
+   private double highestRainVolume;
+
+   public BiomeEnvironment() {
+   }
+
+   public BiomeEnvironment(AmbientEngine engine, Player player, Level level, AmbientVolume volume) {
+      this.highestRainVolume = 0.0;
+      if (volume.volume() > 0.0) {
+         BlockPos center = BlockPos.containing(player.getEyePosition(CreativeCoreClient.getFrameTime()));
+         MutableBlockPos pos = new MutableBlockPos();
+
+         for (int x = -engine.biomeScanCount; x <= engine.biomeScanCount; x++) {
+            for (int z = -engine.biomeScanCount; z <= engine.biomeScanCount; z++) {
+               pos.set(center.getX() + x * engine.biomeScanDistance, center.getY(), center.getZ() + z * engine.biomeScanDistance);
+               Holder<Biome> holder = level.getBiome(pos);
+               float biomeConditionVolume = (float)((1.0 - center.distSqr(pos) / engine.squaredBiomeDistance) * volume.conditionVolume());
+               if (level.isRaining() && ((Biome)holder.value()).getPrecipitationAt(pos, level.getSeaLevel()) == Precipitation.RAIN) {
+                  this.highestRainVolume = Math.max(this.highestRainVolume, biomeConditionVolume * volume.settingVolume());
+               }
+
+               BiomeEnvironment.BiomeArea area = new BiomeEnvironment.BiomeArea(holder, pos);
+               Pair<BiomeEnvironment.BiomeArea, AmbientVolume> before = this.biomes.getPair(area);
+               if (before == null) {
+                  this.biomes.add(area, new AmbientVolume(biomeConditionVolume, volume.settingVolume()));
+               } else if (((AmbientVolume)before.value).conditionVolume() < biomeConditionVolume) {
+                  ((AmbientVolume)before.value).setConditionVolumeDirect(biomeConditionVolume);
+               }
+            }
+         }
+
+         this.biomes.sort(Comparator.<Pair>comparingDouble(xx -> ((AmbientVolume)xx.value).volume()).reversed());
+      }
+   }
+
+   @Override
+   public Iterator<Pair<BiomeEnvironment.BiomeArea, AmbientVolume>> iterator() {
+      return this.biomes.iterator();
+   }
+
+   public double rainVolume() {
+      return this.highestRainVolume;
+   }
+
+   public void collectDetails(DebugTextRenderer text) {
+      for (Pair<BiomeEnvironment.BiomeArea, AmbientVolume> pair : this) {
+         text.detail(((BiomeEnvironment.BiomeArea)pair.getKey()).identifier.toString(), pair.getValue());
+      }
+   }
+
+   public static class BiomeArea {
+      public final Holder<Biome> biome;
+      public final Identifier identifier;
+      public final BlockPos pos;
+
+      public BiomeArea(Holder<Biome> biome, BlockPos pos) {
+         this.biome = biome;
+         this.identifier = ((ResourceKey)biome.unwrapKey().get()).identifier();
+         this.pos = pos;
+      }
+
+      public boolean checkBiome(BiomeCondition[] conditions) {
+         for (BiomeCondition condition : conditions) {
+            if (condition.tag()) {
+               if (this.biome.tags().anyMatch(x -> condition.pattern().matcher(x.location().toString()).matches())) {
+                  return true;
+               }
+            } else if (condition.pattern().matcher(this.identifier.toString()).matches()) {
+               return true;
+            }
+         }
+
+         return false;
+      }
+
+      @Override
+      public boolean equals(Object object) {
+         return object instanceof BiomeEnvironment.BiomeArea a ? a.biome.equals(this.biome) : false;
+      }
+
+      @Override
+      public int hashCode() {
+         return this.biome.hashCode();
+      }
+   }
+}

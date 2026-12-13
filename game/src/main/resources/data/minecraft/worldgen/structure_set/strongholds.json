@@ -10,6 +10,10 @@
   "structures": [
     {
       "structure": "minecraft:stronghold",
+      "weight": 2
+    },
+    {
+      "structure": "minecraft:stronghold_big",
       "weight": 1
     }
   ]

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "org_jctools_jctools-core",
+  "version": "4.0.5",
+  "name": "jctools-core",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

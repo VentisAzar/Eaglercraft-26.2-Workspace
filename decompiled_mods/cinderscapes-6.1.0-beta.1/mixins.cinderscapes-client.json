@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.terraformersmc.cinderscapes.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "MixinAmbientParticle"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

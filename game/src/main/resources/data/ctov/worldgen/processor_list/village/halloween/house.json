@@ -1,0 +1,135 @@
+{
+    "processors": [
+        {
+            "processor_type": "minecraft:rule",
+            "rules": [
+                {
+                    "position_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "input_predicate": {
+                        "predicate_type": "random_block_match",
+                        "block": "minecraft:deepslate_bricks",
+                        "probability": 0.3
+                    },
+                    "location_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "output_state": {
+                        "Name": "minecraft:cracked_deepslate_bricks"
+                    }
+                },
+                {
+                    "position_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "input_predicate": {
+                        "predicate_type": "random_block_match",
+                        "block": "minecraft:deepslate_tiles",
+                        "probability": 0.3
+                    },
+                    "location_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "output_state": {
+                        "Name": "minecraft:cracked_deepslate_tiles"
+                    }
+                }
+            ]
+        },
+        {
+            "processor_type": "minecraft:rule",
+            "rules": [
+                {
+                    "position_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "input_predicate": {
+                        "predicate_type": "random_block_match",
+                        "block": "minecraft:dark_oak_planks",
+                        "probability": 0.3
+                    },
+                    "location_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "output_state": {
+                        "Name": "minecraft:stripped_dark_oak_log",
+                        "Properties": {
+                            "axis": "y"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "processor_type": "lithostitched:condition",
+            "if_true": {
+                "type": "lithostitched:matching_blocks",
+                "blocks": "minecraft:yellow_stained_glass_pane"
+            },
+            "then": [
+                {
+                    "processor_type": "lithostitched:set_block",
+                    "state_provider": {
+                        "type": "minecraft:weighted_state_provider",
+                        "entries": [
+                            {
+                                "weight": 1,
+                                "data": {
+                                    "Name": "minecraft:yellow_stained_glass_pane"
+                                }
+                            },
+                            {
+                                "weight": 1,
+                                "data": {
+                                    "Name": "minecraft:light_blue_stained_glass_pane"
+                                }
+                            },
+                            {
+                                "weight": 1,
+                                "data": {
+                                    "Name": "minecraft:light_gray_stained_glass_pane"
+                                }
+                            }
+                        ]
+                    },
+                    "random_mode": "per_piece"
+                }
+            ]
+        },
+        {
+            "processor_type": "lithostitched:apply_random",
+            "mode": "per_piece",
+            "processor_lists": [
+                {
+                    "weight": 1,
+                    "data": "minecraft:empty"
+                },
+                {
+                    "weight": 1,
+                    "data": {
+                        "processors": [
+                            {
+                                "processor_type": "ctov:modular_compat",
+                                "modid": "natures_spirit",
+                                "reference": "ctov:village/halloween/house_mahogany"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "weight": 1,
+                    "data": {
+                        "processors": [
+                            {
+                                "processor_type": "ctov:modular_compat",
+                                "modid": "natures_spirit",
+                                "reference": "ctov:village/halloween/house_sugi"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

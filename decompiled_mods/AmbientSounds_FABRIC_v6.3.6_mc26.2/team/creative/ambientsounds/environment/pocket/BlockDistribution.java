@@ -1,0 +1,24 @@
+package team.creative.ambientsounds.environment.pocket;
+
+public class BlockDistribution {
+   public double percentage = 0.0;
+   public double count = 0.0;
+
+   public void add(double count) {
+      this.count += count;
+   }
+
+   public void calculatePercentage(double total) {
+      this.percentage = this.count / total;
+   }
+
+   public void add(BlockDistribution dist) {
+      this.percentage = this.percentage + dist.percentage;
+      this.count = this.count + dist.count;
+   }
+
+   @Override
+   public String toString() {
+      return "c:" + this.count + " (" + this.percentage + ")";
+   }
+}

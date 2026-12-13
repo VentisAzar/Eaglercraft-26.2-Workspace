@@ -1,0 +1,26 @@
+package dev.worldgen.lithostitched.mixin.client;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import dev.worldgen.lithostitched.duck.StructureAttributesHolder;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.sounds.MusicManager;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(MusicManager.class)
+public class MusicManagerMixin {
+   @Shadow
+   private float currentGain;
+
+   @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;getMusicVolume()F"))
+   private float applyVolumeMultiplier(Minecraft minecraft, Operation<Float> operation) {
+      float baseVolume = (Float)operation.call(new Object[]{minecraft});
+      if (minecraft.level == null) {
+         return baseVolume;
+      } else {
+         return StructureAttributesHolder.from(minecraft.level).shouldFadeMusic() ? -1.0F : baseVolume;
+      }
+   }
+}

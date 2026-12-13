@@ -1,0 +1,4 @@
+@NullMarked
+package net.fabricmc.fabric.api.object.builder.v1.world.poi;
+
+import org.jspecify.annotations.NullMarked;

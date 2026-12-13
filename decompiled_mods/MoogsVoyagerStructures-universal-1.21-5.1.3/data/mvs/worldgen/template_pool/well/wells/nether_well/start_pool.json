@@ -1,0 +1,19 @@
+{
+  "name": "mvs:nether_well/start_pool",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "moogs_structures:versioned_single_pool_element",
+        "location": "mvs:1_21_9/well/wells/nether_well",
+        "locations": {
+          "1.21-1.21.8": "mvs:1_21_0/well/wells/nether_well",
+          "1.21.9-26.3": "mvs:1_21_9/well/wells/nether_well"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

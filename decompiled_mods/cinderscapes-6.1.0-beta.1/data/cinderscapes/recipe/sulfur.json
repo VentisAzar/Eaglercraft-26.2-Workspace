@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "cinderscapes:sulfur_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "cinderscapes:sulfur"
+  }
+}

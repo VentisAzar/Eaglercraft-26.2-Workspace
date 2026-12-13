@@ -1,16 +1,15 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "redstone",
-  "key": {
-    "#": "minecraft:redstone_torch",
-    "I": "minecraft:stone",
-    "X": "minecraft:redstone"
-  },
-  "pattern": [
-    "#X#",
-    "III"
-  ],
-  "result": {
-    "id": "minecraft:repeater"
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+      "#X#",
+      "III"
+    ],
+    "key": {
+      "#": "minecraft:redstone_torch",
+      "X": "minecraft:redstone",
+      "I": "#incendium:smooth_stone_crafting_materials"
+    },
+    "result": {
+      "id": "minecraft:repeater"
+    }
   }
-}

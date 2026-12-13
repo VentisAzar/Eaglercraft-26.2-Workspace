@@ -1,0 +1,62 @@
+{
+  "type": "cinderscapes:vegetation",
+  "config": {
+    "placeable_states": [
+      {
+        "Name": "minecraft:netherrack"
+      },
+      {
+        "Name": "minecraft:gravel"
+      },
+      {
+        "Name": "minecraft:blackstone"
+      },
+      {
+        "Name": "minecraft:soul_soil"
+      },
+      {
+        "Name": "minecraft:basalt",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    ],
+    "replaceable_states": [
+      {
+        "Name": "cinderscapes:ash",
+        "Properties": {
+          "layers": "1"
+        }
+      }
+    ],
+    "vegetation_state": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "cinderscapes:scorched_shrub"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "cinderscapes:scorched_sprouts"
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "cinderscapes:scorched_tendrils"
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "cinderscapes:pyracinth"
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

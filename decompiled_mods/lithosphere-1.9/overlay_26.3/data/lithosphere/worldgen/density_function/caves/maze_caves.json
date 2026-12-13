@@ -1,0 +1,76 @@
+
+{
+    "type": "add",
+    "left": {
+      "type": "add",
+      "left": {
+        "type": "mul",
+        "left": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": {
+              "type": "add",
+              "left": {
+                "type": "abs",
+                "input": {
+                  "type": "noise",
+                  "noise": "minecraft:pillar",
+                  "xz_scale": 8.0,
+                  "y_scale": 0.3
+                }
+              },
+              "right": -0.4 
+            },
+            "points": [
+              {
+                "location": -0.005,
+                "value": 0.0,
+                "derivative": 0
+              },
+              {
+                "location": 0.4775,
+                "value": 6.18,
+                "derivative": 0
+              }
+            ]
+          }
+        },
+        "right": 10.1 
+      },
+      "right": {
+        "type": "abs",
+        "input": {
+          "type": "noise",
+          "noise": "minecraft:pillar",
+          "xz_scale": 9.0,
+          "y_scale": 0.3
+        }
+      }
+    },
+    "right": {
+      "type": "mul",
+      "left": {
+        "type": "add",
+        "left": {
+          "type": "noise",
+          "noise": "lithosphere:mountains_valleys",
+          "xz_scale": 2.4,
+          "y_scale": 5.0
+        },
+        "right": {
+          "type": "mul",
+          "left": {
+            "type": "abs",
+            "input": {
+              "type": "noise",
+              "noise": "lithosphere:rivers_detail",
+              "xz_scale": 1.0,
+              "y_scale": 6.0
+            }
+          },
+          "right": 2.2 
+        }
+      },
+      "right": 2.4 
+    }
+}

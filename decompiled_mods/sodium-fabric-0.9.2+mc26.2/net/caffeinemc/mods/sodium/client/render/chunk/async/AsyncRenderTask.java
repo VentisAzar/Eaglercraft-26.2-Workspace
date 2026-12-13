@@ -1,0 +1,79 @@
+package net.caffeinemc.mods.sodium.client.render.chunk.async;
+
+import java.util.Collection;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import net.caffeinemc.mods.sodium.client.render.chunk.RenderSection;
+import net.caffeinemc.mods.sodium.client.render.viewport.Viewport;
+import net.caffeinemc.mods.sodium.client.util.task.CancellationToken;
+
+public abstract class AsyncRenderTask<T> implements Callable<T>, CancellationToken {
+   protected final Viewport viewport;
+   protected final int frame;
+   private Future<T> future;
+   private volatile int state;
+   private static final int PENDING = 0;
+   private static final int RUNNING = 1;
+   private static final int CANCELLED = 2;
+
+   protected AsyncRenderTask(Viewport viewport, int frame) {
+      this.viewport = viewport;
+      this.frame = frame;
+   }
+
+   public void submitTo(ExecutorService executor) {
+      this.future = executor.submit(this);
+   }
+
+   public boolean isDone() {
+      return this.future.isDone();
+   }
+
+   public int getFrame() {
+      return this.frame;
+   }
+
+   @Override
+   public boolean isCancelled() {
+      return this.state == 2;
+   }
+
+   @Override
+   public void setCancelled() {
+      this.state = 2;
+   }
+
+   public boolean cancelIfNotStarted() {
+      if (this.state == 0) {
+         this.setCancelled();
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   public T getResult() {
+      try {
+         return this.future.get();
+      } catch (InterruptedException | ExecutionException e) {
+         throw new RuntimeException("Failed to get result of render task", e);
+      }
+   }
+
+   @Override
+   public T call() {
+      if (this.state == 2) {
+         return null;
+      }
+
+      this.state = 1;
+      return this.runTask();
+   }
+
+   protected abstract T runTask();
+
+   public void registerPresentPatches(Collection<RenderSection> presentPatches) {
+   }
+}

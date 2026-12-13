@@ -1,0 +1,50 @@
+
+{
+  "type": "cache",
+  "input": {
+    "type": "clamp",
+    "min": -5,
+    "max": 5,
+    "input": {
+      "type": "mul",
+      "left": 3.0, 
+      "right": {
+        "type": "add",
+        "left": {
+          "type": "mul",
+          "left": 6, 
+          "right": {
+            "type": "abs",
+            "input": {
+              "type": "noise",
+              "noise": "minecraft:erosion",
+              "xz_scale": 1.5,
+              "y_scale": 0
+            }
+          }
+        },
+        "right": {
+          "type": "add",
+          "left": {
+			"type": "gradient",
+			"axis": "y",
+			"tiling": "clamp_to_edge",
+            "from_coordinate": 17,
+            "to_coordinate": 62.0,
+            "from_value": -0.3,
+            "to_value": 1
+          },
+          "right": {
+			"type": "gradient",
+			"axis": "y",
+			"tiling": "clamp_to_edge",
+            "from_coordinate": -22,
+            "to_coordinate": 17,
+            "from_value": 1,
+            "to_value": -0.25
+          }
+        }
+      }
+    }
+  }
+}

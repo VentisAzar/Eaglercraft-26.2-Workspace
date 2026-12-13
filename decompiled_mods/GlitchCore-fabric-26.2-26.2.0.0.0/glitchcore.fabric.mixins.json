@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "package": "glitchcore.fabric.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "glitchcore.refmap.json",
+  "mixins": [
+    "MixinServerPlayer",
+    "impl.MixinBlockHelper",
+    "impl.MixinEnvironment",
+    "impl.MixinPacketHandler",
+    "impl.MixinRenderHelper"
+  ],
+  "client": [
+    "client.MixinAbstractContainerScreen",
+    "client.MixinHud",
+    "client.MixinGuiGraphicsExtractor",
+    "impl.client.MixinPacketHandler"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.4"
+}

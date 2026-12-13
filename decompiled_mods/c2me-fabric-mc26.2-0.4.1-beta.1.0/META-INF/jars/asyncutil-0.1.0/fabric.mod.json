@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "com_ibm_async_asyncutil",
+  "version": "0.1.0",
+  "name": "asyncutil",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

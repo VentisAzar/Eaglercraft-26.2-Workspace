@@ -1,26 +1,31 @@
 {
-  "attributes": {
-    "minecraft:audio/background_music": {
-      "default": {
-        "max_delay": 24000,
-        "min_delay": 12000,
-        "sound": "minecraft:music.overworld.badlands"
-      }
-    },
-    "minecraft:gameplay/snow_golem_melts": true,
-    "minecraft:visual/sky_color": "#6eb1ff"
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
   },
-  "carvers": [
-    "minecraft:cave",
-    "minecraft:cave_extra_underground",
-    "minecraft:canyon"
-  ],
-  "creature_spawn_probability": 0.04,
   "downfall": 0.0,
   "effects": {
-    "foliage_color": "#9e814d",
-    "grass_color": "#90814d",
-    "water_color": "#3f76e4"
+    "fog_color": 12638463,
+    "foliage_color": 10387789,
+    "grass_color": 9470285,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
+    "music": {
+      "max_delay": 24000,
+      "min_delay": 12000,
+      "replace_current_music": false,
+      "sound": "minecraft:music.overworld.badlands"
+    },
+    "sky_color": 7254527,
+    "water_color": 4159204,
+    "water_fog_color": 329011
   },
   "features": [
     [],
@@ -57,7 +62,6 @@
       "minecraft:ore_redstone",
       "minecraft:ore_redstone_lower",
       "minecraft:ore_diamond",
-      "minecraft:ore_diamond_medium",
       "minecraft:ore_diamond_large",
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
@@ -76,16 +80,13 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:trees_badlands",
+      "geophilic:badlands/trees",
       "minecraft:patch_grass_badlands",
-      "minecraft:patch_dry_grass_badlands",
       "minecraft:patch_dead_bush_badlands",
-      "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal",
-      "minecraft:patch_sugar_cane_badlands",
-      "minecraft:patch_pumpkin",
-      "minecraft:patch_cactus_decorated",
-      "minecraft:patch_firefly_bush_near_water"
+      "geophilic:common/mushrooms",
+      "geophilic:common/sugar_cane",
+      "geophilic:common/pumpkins",
+      "geophilic:badlands/cacti"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -96,107 +97,70 @@
   "spawners": {
     "ambient": [
       {
-        "type": "minecraft:bat",
         "maxCount": 8,
         "minCount": 8,
+        "type": "minecraft:bat",
         "weight": 10
       }
     ],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "minecraft:sheep",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 12
-      },
-      {
-        "type": "minecraft:pig",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:chicken",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:cow",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 8
-      },
-      {
-        "type": "minecraft:armadillo",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 6
-      },
-      {
-        "type": "minecraft:wolf",
-        "maxCount": 8,
-        "minCount": 4,
-        "weight": 2
-      }
-    ],
+    "creature": [],
     "misc": [],
     "monster": [
       {
-        "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
+        "type": "minecraft:spider",
         "weight": 100
       },
       {
-        "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
+        "type": "minecraft:zombie",
         "weight": 95
       },
       {
-        "type": "minecraft:zombie_villager",
         "maxCount": 1,
         "minCount": 1,
+        "type": "minecraft:zombie_villager",
         "weight": 5
       },
       {
+        "maxCount": 4,
+        "minCount": 4,
         "type": "minecraft:skeleton",
-        "maxCount": 4,
-        "minCount": 4,
         "weight": 100
       },
       {
+        "maxCount": 4,
+        "minCount": 4,
         "type": "minecraft:creeper",
-        "maxCount": 4,
-        "minCount": 4,
         "weight": 100
       },
       {
+        "maxCount": 4,
+        "minCount": 4,
         "type": "minecraft:slime",
-        "maxCount": 4,
-        "minCount": 4,
         "weight": 100
       },
       {
-        "type": "minecraft:enderman",
         "maxCount": 4,
         "minCount": 1,
+        "type": "minecraft:enderman",
         "weight": 10
       },
       {
-        "type": "minecraft:witch",
         "maxCount": 1,
         "minCount": 1,
+        "type": "minecraft:witch",
         "weight": 5
       }
     ],
     "underground_water_creature": [
       {
-        "type": "minecraft:glow_squid",
         "maxCount": 6,
         "minCount": 4,
+        "type": "minecraft:glow_squid",
         "weight": 10
       }
     ],

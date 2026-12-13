@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "clumps",
+  "name": "Clumps",
+  "version": "26.2.1",
+  "environment": "*",
+  "icon": "icon.png",
+  "authors": ["Jaredlll08"],
+  "license": "MIT",
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/clumps",
+    "sources": "https://github.com/jaredlll08/Clumps",
+    "issues": "https://github.com/jaredlll08/Clumps/issues"
+  },
+  "description": "Clumps xp orbs together.",
+  "entrypoints": {
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "java": ">=25",
+    "minecraft": "26.2"
+  },
+  "custom": {},
+  "mixins": [
+    {
+      "config": "clumps.mixins.json",
+      "environment": "*"
+    }
+  ]
+}

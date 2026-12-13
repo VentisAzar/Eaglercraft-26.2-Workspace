@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.2,
+  "group": "misc",
+  "ingredient": "cinderscapes:rose_quartz_ore",
+  "result": {
+    "id": "cinderscapes:rose_quartz"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_pressure_plate",
+  "key": {
+    "#": "cinderscapes:scorched_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "cinderscapes:scorched_pressure_plate"
+  }
+}

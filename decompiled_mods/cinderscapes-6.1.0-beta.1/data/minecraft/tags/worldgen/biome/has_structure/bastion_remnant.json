@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "cinderscapes:ashy_shoals",
+      "required": false
+    },
+    {
+      "id": "cinderscapes:luminous_grove",
+      "required": false
+    }
+  ]
+}

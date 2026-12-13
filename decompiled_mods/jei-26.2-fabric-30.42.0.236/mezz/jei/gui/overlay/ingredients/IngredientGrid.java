@@ -1,0 +1,270 @@
+package mezz.jei.gui.overlay.ingredients;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Stream;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.helpers.IColorHelper;
+import mezz.jei.api.ingredients.IIngredientHelper;
+import mezz.jei.api.ingredients.IIngredientRenderer;
+import mezz.jei.api.ingredients.IIngredientType;
+import mezz.jei.api.ingredients.ITypedIngredient;
+import mezz.jei.api.runtime.IIngredientManager;
+import mezz.jei.common.Internal;
+import mezz.jei.common.config.IClientConfig;
+import mezz.jei.common.config.IClientToggleState;
+import mezz.jei.common.config.IIngredientFilterConfig;
+import mezz.jei.common.gui.JeiTooltip;
+import mezz.jei.common.input.IInputTarget;
+import mezz.jei.common.input.IInternalKeyMappings;
+import mezz.jei.common.network.IConnectionToServer;
+import mezz.jei.common.platform.IPlatformScreenHelper;
+import mezz.jei.common.platform.Services;
+import mezz.jei.common.util.ImmutablePoint2i;
+import mezz.jei.common.util.ImmutableRect2i;
+import mezz.jei.gui.input.IClickableIngredientInternal;
+import mezz.jei.gui.input.IDraggableIngredientInternal;
+import mezz.jei.gui.input.handlers.DeleteItemInputHandler;
+import mezz.jei.gui.overlay.elements.IElement;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.CreativeModeTab.Type;
+import org.jspecify.annotations.Nullable;
+
+public class IngredientGrid implements IIngredientGrid {
+   private final IIngredientManager ingredientManager;
+   private final boolean searchable;
+   private final IngredientListRenderer ingredientListRenderer;
+   private final DeleteItemInputHandler deleteItemHandler;
+   private final IngredientGridTooltipHelper tooltipHelper;
+   private Set<ImmutableRect2i> guiExclusionAreas = Set.of();
+   private @Nullable ImmutablePoint2i mouseExclusionPoint;
+   private ImmutableRect2i area = ImmutableRect2i.EMPTY;
+   private int visibleSlotCount = 0;
+   private int smoothScrollRowPixelOffset = 0;
+
+   public IngredientGrid(
+      IIngredientManager ingredientManager,
+      IIngredientFilterConfig ingredientFilterConfig,
+      IClientConfig clientConfig,
+      IClientToggleState toggleState,
+      IConnectionToServer serverConnection,
+      IInternalKeyMappings keyBindings,
+      IColorHelper colorHelper,
+      boolean searchable
+   ) {
+      this.ingredientManager = ingredientManager;
+      this.searchable = searchable;
+      this.ingredientListRenderer = new IngredientListRenderer(ingredientManager, searchable);
+      this.tooltipHelper = new IngredientGridTooltipHelper(ingredientManager, ingredientFilterConfig, toggleState, keyBindings, colorHelper);
+      this.deleteItemHandler = new DeleteItemInputHandler(this, toggleState, clientConfig, serverConnection, ingredientManager);
+   }
+
+   public IInputTarget getInputHandler() {
+      return this.deleteItemHandler;
+   }
+
+   @Override
+   public int size() {
+      return this.visibleSlotCount;
+   }
+
+   @Override
+   public int getColumnCount() {
+      return this.area.width() / IngredientGridLayout.INGREDIENT_WIDTH;
+   }
+
+   @Override
+   public int getRowCount() {
+      return this.area.height() / IngredientGridLayout.INGREDIENT_HEIGHT;
+   }
+
+   @Override
+   public int getVisibleHeight() {
+      return this.area.height();
+   }
+
+   public void updateBounds(ImmutableRect2i gridArea, Set<ImmutableRect2i> guiExclusionAreas, @Nullable ImmutablePoint2i mouseExclusionPoint) {
+      this.area = gridArea;
+      this.guiExclusionAreas = guiExclusionAreas;
+      this.mouseExclusionPoint = mouseExclusionPoint;
+      this.visibleSlotCount = IngredientGridLayout.calculateAvailableSlotCount(this.area, this.guiExclusionAreas);
+      this.updateSlots(0);
+   }
+
+   private void updateSlots(int smoothScrollRowPixelOffset) {
+      this.smoothScrollRowPixelOffset = smoothScrollRowPixelOffset;
+      this.ingredientListRenderer.clear();
+
+      for (IngredientGridLayout.SlotLayout slotLayout : IngredientGridLayout.calculateSlots(
+         this.area, this.guiExclusionAreas, this.mouseExclusionPoint, smoothScrollRowPixelOffset
+      )) {
+         ImmutableRect2i slotArea = slotLayout.area();
+         IngredientListSlot ingredientListSlot = new IngredientListSlot(slotArea.x(), slotArea.y(), slotArea.width(), slotArea.height(), 1);
+         ingredientListSlot.setBlocked(slotLayout.blocked());
+         this.ingredientListRenderer.add(ingredientListSlot);
+      }
+   }
+
+   public ImmutableRect2i getArea() {
+      return this.area;
+   }
+
+   public void draw(Minecraft minecraft, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean drawSlotBackgrounds) {
+      if (this.smoothScrollRowPixelOffset <= 0 && this.area.height() % IngredientGridLayout.INGREDIENT_HEIGHT == 0) {
+         this.drawContents(minecraft, guiGraphics, mouseX, mouseY, drawSlotBackgrounds);
+      } else {
+         guiGraphics.enableScissor(this.area.x(), this.area.y(), this.area.x() + this.area.width(), this.area.y() + this.area.height());
+
+         try {
+            this.drawContents(minecraft, guiGraphics, mouseX, mouseY, drawSlotBackgrounds);
+         } finally {
+            guiGraphics.disableScissor();
+         }
+      }
+   }
+
+   private void drawContents(Minecraft minecraft, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean drawSlotBackgrounds) {
+      if (drawSlotBackgrounds) {
+         IDrawableStatic slotBackground = Internal.getTextures().getSlot();
+         this.ingredientListRenderer.getSlots().map(IngredientListSlot::getArea).forEach(area -> slotBackground.draw(guiGraphics, area.x(), area.y()));
+      }
+
+      Optional<IngredientListSlot> highlightedSlot = this.getHighlightedSlot(minecraft, mouseX, mouseY);
+      IPlatformScreenHelper screenHelper = Services.PLATFORM.getScreenHelper();
+      highlightedSlot.ifPresent(s -> drawHighlight(guiGraphics, s.getArea(), screenHelper.getSlotHighlightBackSprite()));
+      this.ingredientListRenderer.render(guiGraphics);
+      highlightedSlot.ifPresent(s -> drawHighlight(guiGraphics, s.getArea(), screenHelper.getSlotHighlightFrontSprite()));
+   }
+
+   private Optional<IngredientListSlot> getHighlightedSlot(Minecraft minecraft, int mouseX, int mouseY) {
+      return this.isMouseOver(mouseX, mouseY) && !this.deleteItemHandler.shouldDeleteItemOnClick(minecraft, mouseX, mouseY)
+         ? this.ingredientListRenderer.getSlots().filter(s -> s.getArea().contains(mouseX, mouseY)).filter(s -> s.getOptionalElement().isPresent()).findFirst()
+         : Optional.empty();
+   }
+
+   private static void drawHighlight(GuiGraphicsExtractor guiGraphics, ImmutableRect2i area, Identifier sprite) {
+      guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, area.getX() - 4, area.getY() - 4, area.getWidth() + 8, area.getHeight() + 8);
+   }
+
+   public void drawTooltips(Minecraft minecraft, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+      if (this.isMouseOver(mouseX, mouseY)) {
+         if (this.deleteItemHandler.shouldDeleteItemOnClick(minecraft, mouseX, mouseY)) {
+            this.deleteItemHandler.drawTooltips(guiGraphics, mouseX, mouseY);
+         } else {
+            this.ingredientListRenderer
+               .getSlots()
+               .filter(s -> s.isMouseOver(mouseX, mouseY))
+               .map(IngredientListSlot::getOptionalElement)
+               .flatMap(Optional::stream)
+               .findFirst()
+               .ifPresent(element -> this.drawTooltip(guiGraphics, mouseX, mouseY, element));
+         }
+      }
+   }
+
+   private <T> void drawTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, IElement<T> element) {
+      ITypedIngredient<T> typedIngredient = element.getTypedIngredient();
+      IIngredientType<T> ingredientType = typedIngredient.getType();
+      IIngredientRenderer<T> ingredientRenderer = this.ingredientManager.getIngredientRenderer(ingredientType);
+      IIngredientHelper<T> ingredientHelper = this.ingredientManager.getIngredientHelper(ingredientType);
+      JeiTooltip tooltip = new JeiTooltip();
+      element.getTooltip(tooltip, this.tooltipHelper, ingredientRenderer, ingredientHelper);
+      if (this.searchable) {
+         this.addCreativeTabs(tooltip, typedIngredient);
+      }
+
+      tooltip.draw(guiGraphics, mouseX, mouseY, typedIngredient, ingredientRenderer, this.ingredientManager);
+   }
+
+   private <T> void addCreativeTabs(ITooltipBuilder tooltipBuilder, ITypedIngredient<T> typedIngredient) {
+      IClientConfig clientConfig = Internal.getClientConfigs().getClientConfig();
+      if ((Boolean)clientConfig.showCreativeTabNamesEnabled().get()) {
+         ItemStack itemStack = typedIngredient.getItemStack().orElse(ItemStack.EMPTY);
+         if (!itemStack.isEmpty()) {
+            for (CreativeModeTab itemGroup : CreativeModeTabs.allTabs()) {
+               if (itemGroup.shouldDisplay() && itemGroup.getType() == Type.CATEGORY && itemGroup.contains(itemStack)) {
+                  Component displayName = itemGroup.getDisplayName();
+                  tooltipBuilder.add(displayName.copy().withStyle(ChatFormatting.BLUE));
+               }
+            }
+         }
+      }
+   }
+
+   @Override
+   public boolean isMouseOver(double mouseX, double mouseY) {
+      return this.area.contains(mouseX, mouseY) && this.guiExclusionAreas.stream().noneMatch(area -> area.contains(mouseX, mouseY));
+   }
+
+   @Override
+   public Stream<IClickableIngredientInternal<?>> getIngredientUnderMouse(double mouseX, double mouseY) {
+      return !this.isMouseOver(mouseX, mouseY)
+         ? Stream.empty()
+         : this.ingredientListRenderer
+            .getSlots()
+            .filter(s -> s.isMouseOver(mouseX, mouseY))
+            .map(IngredientListSlot::getClickableIngredient)
+            .flatMap(Optional::stream);
+   }
+
+   @Override
+   public Stream<IDraggableIngredientInternal<?>> getDraggableIngredientUnderMouse(double mouseX, double mouseY) {
+      return !this.isMouseOver(mouseX, mouseY)
+         ? Stream.empty()
+         : this.ingredientListRenderer
+            .getSlots()
+            .filter(s -> s.isMouseOver(mouseX, mouseY))
+            .map(IngredientListSlot::getDraggableIngredient)
+            .flatMap(Optional::stream);
+   }
+
+   public Stream<IngredientListSlot> getSlots() {
+      return this.ingredientListRenderer.getSlots();
+   }
+
+   public List<IngredientListSlot> getAllSlots() {
+      return this.ingredientListRenderer.getAllSlots();
+   }
+
+   @Override
+   public Stream<IElement<?>> getVisibleElements() {
+      return this.ingredientListRenderer.getSlots().map(IngredientListSlot::getOptionalElement).flatMap(Optional::stream);
+   }
+
+   @Override
+   public void tick() {
+      this.getVisibleElements().forEach(IElement::tick);
+   }
+
+   public <T> Stream<T> getVisibleIngredients(IIngredientType<T> ingredientType) {
+      return this.getVisibleElements().map(IElement::getTypedIngredient).map(i -> i.getIngredient(ingredientType)).flatMap(Optional::stream);
+   }
+
+   @Override
+   public void set(int firstItemIndex, List<IElement<?>> ingredientList) {
+      this.set(firstItemIndex, 0, ingredientList);
+   }
+
+   @Override
+   public void set(int firstItemIndex, int smoothScrollRowPixelOffset, List<IElement<?>> ingredientList) {
+      if (this.smoothScrollRowPixelOffset != smoothScrollRowPixelOffset) {
+         this.updateSlots(smoothScrollRowPixelOffset);
+      }
+
+      this.ingredientListRenderer.set(firstItemIndex, ingredientList);
+   }
+
+   public boolean hasRoom() {
+      return !this.area.isEmpty() && this.ingredientListRenderer.getSlots().findAny().isPresent();
+   }
+}

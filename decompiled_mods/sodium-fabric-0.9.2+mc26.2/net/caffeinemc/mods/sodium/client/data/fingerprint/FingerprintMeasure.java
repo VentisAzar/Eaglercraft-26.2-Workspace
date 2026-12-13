@@ -1,0 +1,58 @@
+package net.caffeinemc.mods.sodium.client.data.fingerprint;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.time.Instant;
+import java.util.Objects;
+import java.util.UUID;
+import net.caffeinemc.mods.sodium.client.services.PlatformRuntimeInformation;
+import net.minecraft.client.Minecraft;
+import org.apache.commons.codec.binary.Hex;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
+public record FingerprintMeasure(@NonNull String uuid, @NonNull String path) {
+   private static final int SALT_LENGTH = 64;
+
+   public static @Nullable FingerprintMeasure create() {
+      UUID uuid = Minecraft.getInstance().getUser().getProfileId();
+      Path path = PlatformRuntimeInformation.getInstance().getGameDirectory();
+      return uuid != null && path != null ? new FingerprintMeasure(uuid.toString(), path.toAbsolutePath().toString()) : null;
+   }
+
+   public HashedFingerprint hashed() {
+      Instant date = Instant.now();
+      String salt = createSalt();
+      String uuidHashHex = sha512(salt, this.uuid());
+      String pathHashHex = sha512(salt, this.path());
+      return new HashedFingerprint(1, salt, uuidHashHex, pathHashHex, date.getEpochSecond());
+   }
+
+   public boolean looselyMatches(HashedFingerprint hashed) {
+      String uuidHashHex = sha512(hashed.saltHex(), this.uuid());
+      String pathHashHex = sha512(hashed.saltHex(), this.path());
+      return Objects.equals(uuidHashHex, hashed.uuidHashHex()) || Objects.equals(pathHashHex, hashed.pathHashHex());
+   }
+
+   private static String sha512(@NonNull String salt, @NonNull String message) {
+      MessageDigest md;
+      try {
+         md = MessageDigest.getInstance("SHA-512");
+         md.update(Hex.decodeHex(salt));
+         md.update(message.getBytes(StandardCharsets.UTF_8));
+      } catch (Throwable t) {
+         throw new RuntimeException("Failed to hash value", t);
+      }
+
+      return Hex.encodeHexString(md.digest());
+   }
+
+   private static String createSalt() {
+      SecureRandom rng = new SecureRandom();
+      byte[] salt = new byte[64];
+      rng.nextBytes(salt);
+      return Hex.encodeHexString(salt);
+   }
+}

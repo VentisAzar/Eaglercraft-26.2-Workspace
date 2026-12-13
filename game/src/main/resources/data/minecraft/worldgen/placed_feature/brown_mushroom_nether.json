@@ -2,6 +2,10 @@
   "feature": "minecraft:brown_mushroom",
   "placement": [
     {
+      "type": "count",
+      "count": 2
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 2
     },

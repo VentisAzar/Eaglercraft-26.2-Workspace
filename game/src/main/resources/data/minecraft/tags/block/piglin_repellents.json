@@ -4,6 +4,11 @@
     "minecraft:soul_torch",
     "minecraft:soul_lantern",
     "minecraft:soul_wall_torch",
-    "minecraft:soul_campfire"
+    "minecraft:soul_campfire",
+    "minecraft:green_terracotta",
+    "minecraft:blue_terracotta",
+    "minecraft:light_blue_terracotta",
+    "minecraft:purple_terracotta",
+    "minecraft:lime_terracotta"
   ]
 }

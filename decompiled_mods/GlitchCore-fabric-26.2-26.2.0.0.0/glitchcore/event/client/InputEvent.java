@@ -1,0 +1,39 @@
+package glitchcore.event.client;
+
+import glitchcore.event.Event;
+
+public abstract class InputEvent extends Event {
+   public static class Key extends InputEvent {
+      private final int key;
+      private final int scanCode;
+      private final int modifiers;
+      private boolean handledDebugKey;
+
+      public Key(int key, int scanCode, int modifiers, boolean handledDebugKey) {
+         this.key = key;
+         this.scanCode = scanCode;
+         this.modifiers = modifiers;
+         this.handledDebugKey = false;
+      }
+
+      public int getKey() {
+         return this.key;
+      }
+
+      public int getScanCode() {
+         return this.scanCode;
+      }
+
+      public int getModifiers() {
+         return this.modifiers;
+      }
+
+      public boolean getHandledDebugKey() {
+         return this.handledDebugKey;
+      }
+
+      public void setHandledDebugKey(boolean value) {
+         this.handledDebugKey = value;
+      }
+   }
+}

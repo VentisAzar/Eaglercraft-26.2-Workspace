@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "q": "cinderscapes:rose_quartz"
+  },
+  "pattern": [
+    "qq",
+    "qq"
+  ],
+  "result": {
+    "id": "cinderscapes:rose_quartz_block"
+  }
+}

@@ -3,6 +3,11 @@
     "minecraft:crimson_forest",
     "minecraft:nether_wastes",
     "minecraft:soul_sand_valley",
-    "minecraft:warped_forest"
+    "minecraft:warped_forest",
+    "incendium:inverted_forest",
+    "incendium:weeping_valley",
+    "incendium:ash_barrens",
+    "incendium:volcanic_deltas",
+    "incendium:withered_forest"
   ]
 }

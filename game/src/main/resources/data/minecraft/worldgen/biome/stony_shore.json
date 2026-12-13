@@ -1,15 +1,23 @@
 {
-  "attributes": {
-    "minecraft:visual/sky_color": "#7da2ff"
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
   },
-  "carvers": [
-    "minecraft:cave",
-    "minecraft:cave_extra_underground",
-    "minecraft:canyon"
-  ],
   "downfall": 0.3,
   "effects": {
-    "water_color": "#3f76e4"
+    "fog_color": 12638463,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
+    "sky_color": 8233727,
+    "water_color": 4159204,
+    "water_fog_color": 329011
   },
   "features": [
     [],
@@ -25,7 +33,11 @@
       "minecraft:monster_room_deep"
     ],
     [],
-    [],
+    [
+      "geophilic:stony_shore/pillars/large",
+      "geophilic:stony_shore/pillars/small",
+      "geophilic:stony_shore/puddles"
+    ],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -46,7 +58,6 @@
       "minecraft:ore_redstone",
       "minecraft:ore_redstone_lower",
       "minecraft:ore_diamond",
-      "minecraft:ore_diamond_medium",
       "minecraft:ore_diamond_large",
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
@@ -64,13 +75,13 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:flower_default",
+      "geophilic:common/flowers/default",
       "minecraft:patch_grass_badlands",
-      "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal",
-      "minecraft:patch_pumpkin",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_firefly_bush_near_water"
+      "geophilic:common/mushrooms",
+      "geophilic:common/sugar_cane",
+      "geophilic:common/pumpkins",
+      "geophilic:stony_shore/moss",
+      "geophilic:stony_shore/moss_blocks"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -81,9 +92,9 @@
   "spawners": {
     "ambient": [
       {
-        "type": "minecraft:bat",
         "maxCount": 8,
         "minCount": 8,
+        "type": "minecraft:bat",
         "weight": 10
       }
     ],
@@ -92,59 +103,59 @@
     "misc": [],
     "monster": [
       {
-        "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
+        "type": "minecraft:spider",
         "weight": 100
       },
       {
-        "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
+        "type": "minecraft:zombie",
         "weight": 95
       },
       {
-        "type": "minecraft:zombie_villager",
         "maxCount": 1,
         "minCount": 1,
+        "type": "minecraft:zombie_villager",
         "weight": 5
       },
       {
+        "maxCount": 4,
+        "minCount": 4,
         "type": "minecraft:skeleton",
-        "maxCount": 4,
-        "minCount": 4,
         "weight": 100
       },
       {
+        "maxCount": 4,
+        "minCount": 4,
         "type": "minecraft:creeper",
-        "maxCount": 4,
-        "minCount": 4,
         "weight": 100
       },
       {
+        "maxCount": 4,
+        "minCount": 4,
         "type": "minecraft:slime",
-        "maxCount": 4,
-        "minCount": 4,
         "weight": 100
       },
       {
-        "type": "minecraft:enderman",
         "maxCount": 4,
         "minCount": 1,
+        "type": "minecraft:enderman",
         "weight": 10
       },
       {
-        "type": "minecraft:witch",
         "maxCount": 1,
         "minCount": 1,
+        "type": "minecraft:witch",
         "weight": 5
       }
     ],
     "underground_water_creature": [
       {
-        "type": "minecraft:glow_squid",
         "maxCount": 6,
         "minCount": 4,
+        "type": "minecraft:glow_squid",
         "weight": 10
       }
     ],

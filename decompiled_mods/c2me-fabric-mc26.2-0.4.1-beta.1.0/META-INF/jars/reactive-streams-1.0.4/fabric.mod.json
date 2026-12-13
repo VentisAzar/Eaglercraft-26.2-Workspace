@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "org_reactivestreams_reactive-streams",
+  "version": "1.0.4",
+  "name": "reactive-streams",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

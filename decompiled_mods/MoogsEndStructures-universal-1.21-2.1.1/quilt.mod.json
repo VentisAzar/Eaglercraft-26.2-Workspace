@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "quilt_loader": {
+    "group": "com.finndog",
+    "id": "mes",
+    "version": "2.1.1",
+    "metadata": {
+      "name": "MoogsEndStructures",
+      "description": "Lots of vanilla style structures to bring your end dimension to life! With plenty of mobs and great loot",
+      "contributors": {
+        "FinnDog": "Owner",
+        "Phantax": "Contributor"
+      },
+      "contact": {
+        "homepage": "https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures",
+        "sources": "https://github.com/FinnSetchell/MoogsEndStructures",
+        "issues": "https://github.com/FinnSetchell/MoogsEndStructures/issues",
+        "discord": "https://discord.gg/S5nffJbuvA",
+        "ko-fi": "https://ko-fi.com/finndog",
+        "curseforge": "https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures",
+        "modrinth": "https://modrinth.com/mod/moogs-end-structures"
+      },
+      "icon": "assets/mes/icon.png",
+      "license": "LGPL-3.0-only"
+    },
+    "intermediate_mappings": "net.fabricmc:intermediary",
+    "modmenu": {
+      "links": {
+        "mes.releases": "https://github.com/FinnSetchell/MoogsEndStructures/releases",
+        "modmenu.discord": "https://discord.gg/S5nffJbuvA",
+        "mes.kofi": "https://ko-fi.com/finndog",
+        "mes.curseforge": "https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures",
+        "mes.modrinth": "https://modrinth.com/mod/moogs-end-structures"
+      },
+      "parent": "moogs_structures",
+      "update_checker": true
+    },
+    "depends": [
+      {
+        "id": "quilt_resource_loader",
+        "versions": "*",
+        "unless": "fabric-resource-loader-v0"
+      },
+      {
+        "id": "moogs_structures",
+        "versions": "*"
+      }
+    ]
+  }
+}

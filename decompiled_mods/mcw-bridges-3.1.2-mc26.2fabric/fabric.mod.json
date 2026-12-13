@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "mcwbridges",
+  "version": "3.1.2",
+
+  "name": "Macaw's Bridges",
+  "description": "A simple mod that adds a lot of bridges!",
+  "authors": [
+    "SketchMacaw"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/macaws-bridges",
+    "sources": ""
+  },
+
+  "license": "All Rights Reserved",
+  "icon": "assets/mcwbridges/icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.kikoz.mcwbridges.MacawsBridges"
+    ],
+	"client": [
+      "net.kikoz.mcwbridges.util.ClientEventBusSubscriber"
+     ]
+  },
+  
+  	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}

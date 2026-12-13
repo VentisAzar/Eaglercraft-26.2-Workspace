@@ -1,0 +1,174 @@
+package mezz.jei.gui.search;
+
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.Map;
+import java.util.Set;
+import mezz.jei.api.ingredients.IIngredientHelper;
+import mezz.jei.api.ingredients.ITypedIngredient;
+import mezz.jei.api.ingredients.subtypes.UidContext;
+import mezz.jei.api.runtime.IIngredientManager;
+import mezz.jei.api.search.ISearchStorage;
+import mezz.jei.api.search.ISearchStorageBuilder;
+import mezz.jei.common.config.SearchMode;
+import mezz.jei.common.search.CombinedSearchables;
+import mezz.jei.common.search.ISearchable;
+import mezz.jei.common.search.PrefixInfo;
+import mezz.jei.common.search.PrefixedSearchable;
+import mezz.jei.gui.ingredients.IListElement;
+import mezz.jei.gui.ingredients.IListElementInfo;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.jspecify.annotations.Nullable;
+
+public class ElementSearch implements IElementSearch {
+   private static final Logger LOGGER = LogManager.getLogger();
+   private final Map<PrefixInfo<IListElementInfo<?>, IListElement<?>>, PrefixedSearchable<IListElementInfo<?>, IListElement<?>>> prefixedSearchables = new IdentityHashMap<>();
+   private CombinedSearchables<IListElement<?>> combinedSearchables = new CombinedSearchables<>();
+   private final Map<Object, IListElement<?>> allElements = new HashMap<>();
+   private final ElementPrefixParser elementPrefixParser;
+   private final PrefixInfo<IListElementInfo<?>, IListElement<?>> noPrefix;
+
+   public ElementSearch(ElementPrefixParser elementPrefixParser, Collection<IListElementInfo<?>> infos, IIngredientManager ingredientManager) {
+      this.elementPrefixParser = elementPrefixParser;
+      this.noPrefix = elementPrefixParser.getNoPrefix();
+
+      for (IListElementInfo<?> info : infos) {
+         IListElement<?> element = info.getElement();
+         Object uid = getUid(info.getTypedIngredient(), ingredientManager);
+         this.allElements.put(uid, element);
+      }
+
+      for (ElementSearchIndex searchIndex : ElementSearchIndex.values()) {
+         this.rebuildSearchIndex(searchIndex, infos);
+      }
+
+      this.updateCombinedSearchables();
+   }
+
+   @Override
+   public void rebuildSearchIndexes(Set<ElementSearchIndex> searchIndexes, Collection<IListElementInfo<?>> infos) {
+      for (ElementSearchIndex searchIndex : searchIndexes) {
+         this.rebuildSearchIndex(searchIndex, infos);
+      }
+
+      this.updateCombinedSearchables();
+   }
+
+   private void rebuildSearchIndex(ElementSearchIndex searchIndex, Collection<IListElementInfo<?>> infos) {
+      PrefixInfo<IListElementInfo<?>, IListElement<?>> prefixInfo = this.elementPrefixParser.getPrefixInfo(searchIndex);
+      PrefixedSearchable<IListElementInfo<?>, IListElement<?>> searchable = createSearchable(prefixInfo, infos);
+      this.prefixedSearchables.put(prefixInfo, searchable);
+   }
+
+   private void updateCombinedSearchables() {
+      this.combinedSearchables = new CombinedSearchables<>();
+      this.prefixedSearchables.values().forEach(this.combinedSearchables::addSearchable);
+   }
+
+   private static PrefixedSearchable<IListElementInfo<?>, IListElement<?>> createSearchable(
+      PrefixInfo<IListElementInfo<?>, IListElement<?>> prefixInfo, Collection<IListElementInfo<?>> infos
+   ) {
+      ISearchStorageBuilder<IListElement<?>> storageBuilder = prefixInfo.createStorageBuilder();
+      SearchMode searchMode = prefixInfo.getMode();
+      if (searchMode != SearchMode.DISABLED) {
+         for (IListElementInfo<?> info : infos) {
+            Collection<String> strings = prefixInfo.getStrings(info);
+            IListElement<?> element = info.getElement();
+
+            for (String string : strings) {
+               putIfNotBlank(storageBuilder, string, element);
+            }
+         }
+      }
+
+      ISearchStorage<IListElement<?>> searchStorage = storageBuilder.build();
+      return new PrefixedSearchable<>(searchStorage, prefixInfo);
+   }
+
+   @Override
+   public Set<IListElement<?>> getSearchResults(ElementPrefixParser.TokenInfo tokenInfo) {
+      String token = tokenInfo.token();
+      if (token.isEmpty()) {
+         return Set.of();
+      } else {
+         Set<IListElement<?>> results = Collections.newSetFromMap(new IdentityHashMap<>());
+         PrefixInfo<IListElementInfo<?>, IListElement<?>> prefixInfo = tokenInfo.prefixInfo();
+         if (prefixInfo == this.noPrefix) {
+            this.combinedSearchables.getSearchResults(token, results::addAll);
+            return results;
+         } else {
+            ISearchable<IListElement<?>> searchable = (ISearchable<IListElement<?>>)this.prefixedSearchables.get(prefixInfo);
+            if (searchable != null && searchable.getMode() != SearchMode.DISABLED) {
+               searchable.getSearchResults(token, results::addAll);
+               return results;
+            } else {
+               this.combinedSearchables.getSearchResults(token, results::addAll);
+               return results;
+            }
+         }
+      }
+   }
+
+   @Override
+   public <T> void add(IListElementInfo<T> info, IIngredientManager ingredientManager) {
+      IListElement<T> element = info.getElement();
+      Object uid = getUid(element.getTypedIngredient(), ingredientManager);
+      this.allElements.put(uid, element);
+
+      for (PrefixedSearchable<IListElementInfo<?>, IListElement<?>> prefixedSearchable : this.prefixedSearchables.values()) {
+         SearchMode searchMode = prefixedSearchable.getMode();
+         if (searchMode != SearchMode.DISABLED) {
+            Collection<String> strings = prefixedSearchable.getStrings(info);
+            ISearchStorage<IListElement<?>> storage = prefixedSearchable.getSearchStorage();
+
+            for (String string : strings) {
+               putIfNotBlank(storage, string, element);
+            }
+         }
+      }
+   }
+
+   static <T> void putIfNotBlank(ISearchStorageBuilder<T> storageBuilder, String string, T element) {
+      String trimmedString = string.trim();
+      if (!trimmedString.isEmpty()) {
+         storageBuilder.put(trimmedString, element);
+      }
+   }
+
+   static <T> void putIfNotBlank(ISearchStorage<T> storage, String string, T element) {
+      String trimmedString = string.trim();
+      if (!trimmedString.isEmpty()) {
+         storage.put(trimmedString, element);
+      }
+   }
+
+   private static <T> Object getUid(ITypedIngredient<T> typedIngredient, IIngredientManager ingredientManager) {
+      IIngredientHelper<T> ingredientHelper = ingredientManager.getIngredientHelper(typedIngredient.getType());
+      return ingredientHelper.getUid(typedIngredient.getIngredient(), UidContext.Ingredient);
+   }
+
+   @Override
+   public <T> @Nullable IListElement<T> findElement(ITypedIngredient<T> ingredient, IIngredientHelper<T> ingredientHelper) {
+      Object ingredientUid = ingredientHelper.getUid(ingredient.getIngredient(), UidContext.Ingredient);
+      IListElement<?> listElement = this.allElements.get(ingredientUid);
+      return (IListElement<T>)(listElement != null && listElement.getTypedIngredient().getType().equals(ingredient.getType()) ? listElement : null);
+   }
+
+   @Override
+   public Collection<IListElement<?>> getAllIngredients() {
+      return Collections.unmodifiableCollection(this.allElements.values());
+   }
+
+   @Override
+   public void logStatistics() {
+      this.prefixedSearchables.forEach((prefixInfo, value) -> {
+         if (prefixInfo.getMode() != SearchMode.DISABLED) {
+            ISearchStorage<IListElement<?>> storage = value.getSearchStorage();
+            LOGGER.info("ElementSearch {} Storage Stats: {}", prefixInfo, storage.statistics());
+         }
+      });
+   }
+}

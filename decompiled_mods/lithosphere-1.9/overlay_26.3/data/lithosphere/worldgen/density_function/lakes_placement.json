@@ -1,0 +1,164 @@
+
+{
+  "type": "cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": {
+        "type": "add",
+        "left": 0.5, 
+        "right": {
+          "type": "add",
+          "left": {
+            "type": "add",
+            "left": {
+              "type": "mul",
+              "left": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": {
+                    "type": "add",
+                    "left": -0.4, 
+                    "right": {
+                      "type": "add",
+                      "left": {
+                        "type": "noise",
+                        "noise": "lithosphere:lakes_placement",
+                        "xz_scale": 0.4,
+                        "y_scale": 0
+                      },
+                      "right": {
+                        "type": "mul",
+                        "left": {
+                          "type": "mul",
+                          "left": {
+                            "type": "add",
+                            "left": {
+                              "type": "abs",
+                              "input": {
+                                "type": "noise",
+                                "noise": "lithosphere:continentalness",
+                                "xz_scale": 0.3,
+                                "y_scale": 0
+                              }
+                            },
+                            "right": -4.4 
+                          },
+                          "right": -1.0 
+                        },
+                        "right": 0.06 
+                      }
+                    }
+                  },
+                  "points": [
+                    {
+                      "location": -0.3,
+                      "value": 1,
+                      "derivative": -0.05
+                    },
+                    {
+                      "location": 0.4,
+                      "value": -1,
+                      "derivative": 0
+                    }
+                  ]
+                }
+              },
+              "right": 1.0 
+            },
+            "right": {
+              "type": "add",
+              "left": 0, 
+              "right": {
+                "type": "mul",
+                "left": {
+                  "type": "add",
+                  "left": {
+				    "type": "lithostitched:fast_noise",
+				    "config": "lithosphere:lakes_erosion",
+				    "xz_scale": 1.0,
+				    "y_scale": 0.0,
+				    "shift_x": -30000,
+				    "shift_z": 10000
+                  },
+                  "right": -0.4 
+                },
+                "right": 0.35 
+              }
+            }
+          },
+          "right": {
+              "type": "max",
+              "left": {
+                "type": "mul",
+                "left": {
+                  "type": "minecraft:spline",
+                  "spline": {
+                    "coordinate": "lithosphere:continents", 
+                    "points": [
+                      {
+                        "location": -0.3,
+                        "value": 1,
+                        "derivative": 0
+                      },
+                      {
+                        "location": 1,
+                        "value": 0,
+                        "derivative": 0
+                      }
+                    ]
+                  }
+                },
+                "right": 2 
+              },
+              "right": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": "lithosphere:orogeny", 
+                  "points": [
+                    {
+                      "location": 1.0,
+                      "value": 0.0,
+                      "derivative": 0
+                    },
+                    {
+                      "location": 3.0,
+                      "value": 1.0,
+                      "derivative": 0.45
+                    }
+                  ]
+                }
+              }
+          }
+        }
+      },
+      "points": [
+        {
+          "location": -0.8,
+          "value": 0,
+          "derivative": 0
+        },
+        {
+          "location": -0.5,
+          "value": 0.15,
+          "derivative": 0.3
+        },
+        {
+          "location": -0.32,
+          "value": 0.25,
+          "derivative": 1
+        },
+        {
+          "location": 0.6,
+          "value": 1,
+          "derivative": 0
+        },
+        {
+          "location": 0.7,
+          "value": 1,
+          "derivative": 0
+        }
+      ]
+    }
+  }
+}

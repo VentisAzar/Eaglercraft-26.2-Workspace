@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "t_and_t",
+  "version": "1.13.11",
+  "name": "Towns and Towers",
+  "description": "Spice up your world with new villages, pillager outposts, and even new ships!",
+  "authors": [
+    "Kubek",
+    "Biban_Auriu",
+    "Cristelknight999"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/towns-and-towers"
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "icon": "pack.png",
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/G2UJ2FAuYh"
+      }
+    }
+  },
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.17.3",
+    "fabric-api": "*",
+    "minecraft": ">=26.1",
+    "cristellib": ">=3.1.3"
+  }
+}

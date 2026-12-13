@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "mru",
+  "version": "1.0.45+26.2",
+  "name": "MRU",
+  "description": "A library mod which provides various utilities for Cassian and IMB11's mods.",
+  "authors": [
+    "cassiancc",
+    "IMB11"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/mru",
+    "sources": "https://github.com/IMB11-Mods/JavaEditionMods",
+    "issues": "https://github.com/IMB11-Mods/JavaEditionMods/issues"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "cc.cassian.mru.fabric.FabricEvents"
+    ],
+    "client": [
+      "cc.cassian.mru.client.fabric.FabricClientEvents"
+    ]
+  },
+  "mixins": [
+    "mru.mixins.json"
+  ],
+  "accessWidener": "mru.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "java": ">=25",
+    "minecraft": "=26.2"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.imb11.dev"
+      },
+      "badges": [ "library"]
+    }
+  }
+}

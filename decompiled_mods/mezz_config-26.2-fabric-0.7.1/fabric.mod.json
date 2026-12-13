@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "mezz_config",
+  "version": "0.7.1",
+
+  "name": "MezzConfig",
+  "description": "Lightweight client and server-authoritative config support for Minecraft mods.",
+  "authors": [
+    "mezz"
+  ],
+  "contact": {
+    "sources": "https://github.com/mezz/MezzConfig"
+  },
+
+  "license": "The MIT License (MIT)",
+  "icon": "mezz_config-icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+	"main": [
+	  "net.mezzdev.config.fabric.ConfigFabric"
+	],
+    "client": [
+      "net.mezzdev.config.fabric.ConfigFabricClient"
+    ]
+  },
+
+  "depends": {
+    "fabricloader": ">=0.19.0",
+	"fabric-api": ">=0.155.0+26.2",
+    "minecraft": "26.2",
+    "java": ">=25"
+  }
+}

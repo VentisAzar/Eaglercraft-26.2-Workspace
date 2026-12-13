@@ -1,0 +1,59 @@
+
+{
+  "type": "cache",
+  "input": {
+    "type": "mul",
+    "left": {
+      "type": "mul",
+      "left": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "lithosphere:river_mask", 
+          "points": [
+            {
+              "location": 0,
+              "value": 0,
+              "derivative": 0
+            },
+            {
+              "location": 1.0,
+              "value": 1.0,
+              "derivative": 0
+            }
+          ]
+        }
+      },
+      "right": "lithosphere:swamp_placement" 
+    },
+    "right": {
+      "type": "add",
+      "left": {
+        "type": "add",
+        "left": {
+          "type": "mul",
+          "left": {
+            "type": "abs",
+            "input": {
+              "type": "noise",
+              "noise": "lithosphere:swamp_terrain",
+              "xz_scale": 5.0,
+              "y_scale": 0
+            }
+          },
+          "right": 0.06 
+        },
+        "right": {
+          "type": "mul",
+          "left": {
+            "type": "noise",
+            "noise": "minecraft:gravel",
+            "xz_scale": 3,
+            "y_scale": 0
+          },
+          "right": 0.005 
+        }
+      },
+      "right": -0.525 
+    }
+  }
+}

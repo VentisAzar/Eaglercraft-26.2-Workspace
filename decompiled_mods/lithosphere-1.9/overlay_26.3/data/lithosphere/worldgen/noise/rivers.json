@@ -1,0 +1,15 @@
+{
+  "amplitude_modifiers": [
+    5.0,
+    2.5,
+    0.5,
+    3.0,
+    3.0,
+    1.0,
+    0.5,
+    0.5
+  ],
+  "octave_count": 8,
+  "normalize": "legacy",
+  "base_octave": -11
+}

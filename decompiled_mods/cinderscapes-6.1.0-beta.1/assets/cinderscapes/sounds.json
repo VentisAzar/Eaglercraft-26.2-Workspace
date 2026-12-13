@@ -1,0 +1,148 @@
+{
+	"music_disc.chilling_in_hell": {
+		"sounds": [
+			{
+				"name": "cinderscapes:music/chilling_in_hell",
+				"stream": true
+			}
+		]
+	},
+	"music_disc.luminous_plantation": {
+		"sounds": [
+			{
+				"name": "cinderscapes:music/luminous_plantation",
+				"stream": true
+			}
+		]
+	},
+	"music.nether.ashy_shoals": {
+		"sounds": [
+			{
+				"name": "cinderscapes:music/chilling_in_hell",
+				"stream": true,
+				"weight": 3
+			},
+			{
+				"name": "cinderscapes:music/gaped_in_awe",
+				"stream": true,
+				"weight": 3
+			},
+			{
+				"name": "music/game/nether/ballad_of_the_cats",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/concrete_halls",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/dead_voxel",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/warmth",
+				"stream": true
+			}
+		]
+	},
+	"music.nether.blackstone_shales": {
+		"sounds": [
+			{
+				"name": "music/game/nether/soulsand_valley/so_below",
+				"stream": true,
+				"weight": 3
+			},
+			{
+				"name": "cinderscapes:music/gaped_in_awe",
+				"stream": true,
+				"weight": 3
+			},
+			{
+				"name": "music/game/nether/ballad_of_the_cats",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/concrete_halls",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/dead_voxel",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/warmth",
+				"stream": true
+			}
+		]
+	},
+	"music.nether.luminous_grove": {
+		"sounds": [
+			{
+				"name": "cinderscapes:music/luminous_plantation",
+				"stream": true,
+				"weight": 3
+			},
+			{
+				"name": "cinderscapes:music/oxyluciferin",
+				"stream": true,
+				"weight": 3
+			},
+			{
+				"name": "music/game/nether/ballad_of_the_cats",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/concrete_halls",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/dead_voxel",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/warmth",
+				"stream": true
+			}
+		]
+	},
+	"music.nether.quartz_cavern": {
+		"sounds": [
+			{
+				"name": "music/game/nether/nether_wastes/rubedo",
+				"stream": true,
+				"weight": 3
+			},
+			{
+				"name": "cinderscapes:music/crystalline_cave",
+				"stream": true,
+				"weight": 3
+			},
+			{
+				"name": "music/game/nether/ballad_of_the_cats",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/concrete_halls",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/dead_voxel",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/warmth",
+				"stream": true
+			}
+		]
+	},
+	"music.menu": {
+		"sounds": [
+			{
+				"name": "cinderscapes:music/ruins",
+				"stream": true,
+				"volume": 0.6,
+				"weight": 3
+			}
+		]
+	}
+}

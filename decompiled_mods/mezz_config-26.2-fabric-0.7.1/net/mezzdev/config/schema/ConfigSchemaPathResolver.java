@@ -1,0 +1,18 @@
+package net.mezzdev.config.schema;
+
+import java.nio.file.Path;
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+
+public interface ConfigSchemaPathResolver {
+   Optional<Path> resolvePath();
+
+   default Optional<Path> resolveDefaultPath() {
+      return Optional.empty();
+   }
+
+   default Collection<Path> getPersistentReservationPaths() {
+      return List.of();
+   }
+}

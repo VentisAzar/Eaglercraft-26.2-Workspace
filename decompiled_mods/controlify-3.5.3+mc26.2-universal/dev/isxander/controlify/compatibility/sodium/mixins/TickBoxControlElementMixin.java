@@ -1,0 +1,22 @@
+package dev.isxander.controlify.compatibility.sodium.mixins;
+
+import dev.isxander.controlify.compatibility.sodium.screenop.TickBoxControlProcessor;
+import dev.isxander.controlify.screenop.ComponentProcessor;
+import dev.isxander.controlify.screenop.ComponentProcessorProvider;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+
+@Mixin(targets = "net.caffeinemc.mods.sodium.client.gui.options.control.TickBoxControl$TickBoxControlElement")
+public abstract class TickBoxControlElementMixin implements ComponentProcessorProvider {
+   @Unique
+   private final ComponentProcessor controlify$componentProcessor = new TickBoxControlProcessor(this::toggleControl);
+
+   @Shadow
+   protected abstract void toggleControl();
+
+   @Override
+   public ComponentProcessor componentProcessor() {
+      return this.controlify$componentProcessor;
+   }
+}

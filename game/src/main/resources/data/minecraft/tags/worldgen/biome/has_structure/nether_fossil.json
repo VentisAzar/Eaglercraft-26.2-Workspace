@@ -1,5 +1,7 @@
 {
   "values": [
-    "minecraft:soul_sand_valley"
+    "minecraft:soul_sand_valley",
+    "incendium:weeping_valley",
+    "incendium:quartz_flats"
   ]
 }

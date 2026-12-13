@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Specification-Title: structory_towers
+Specification-Vendor: Stardust Labs
+Specification-Version: 1.0.17
+Implementation-Title: structory_towers
+Implementation-Version: 1.0.17
+Implementation-Vendor: Stardust Labs
+Implementation-Timestamp: 2026-07-08T18:41:41+0200

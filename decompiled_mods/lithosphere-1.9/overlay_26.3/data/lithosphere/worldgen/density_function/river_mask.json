@@ -1,0 +1,27 @@
+
+{
+  "type": "cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "lithosphere:river_base",
+      "points": [
+        {
+          "location": 0,
+          "value": 0,
+          "derivative": 0
+        },
+        {
+          "location": 0.01,
+          "value": 0,
+          "derivative": 0
+        },
+        {
+          "location": 0.1,
+          "value": 1,
+          "derivative": 0
+        }
+      ]
+    }
+  }
+}

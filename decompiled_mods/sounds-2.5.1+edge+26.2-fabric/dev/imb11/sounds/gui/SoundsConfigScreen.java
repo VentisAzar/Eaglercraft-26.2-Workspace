@@ -1,0 +1,133 @@
+package dev.imb11.sounds.gui;
+
+import dev.imb11.sounds.config.ChatSoundsConfig;
+import dev.imb11.sounds.config.EventSoundsConfig;
+import dev.imb11.sounds.config.ModConfig;
+import dev.imb11.sounds.config.SoundsConfig;
+import dev.imb11.sounds.config.UISoundsConfig;
+import dev.imb11.sounds.config.WorldSoundsConfig;
+import java.util.function.Supplier;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Util;
+import org.jetbrains.annotations.Nullable;
+
+public class SoundsConfigScreen extends Screen {
+   private final Screen parent;
+   public float timeSinceLastSupporter = -1.0F;
+   public int supporterIndex = -1;
+
+   public SoundsConfigScreen(@Nullable Screen parent) {
+      super(Component.translatable("sounds.config.title"));
+      this.parent = parent;
+   }
+
+   public void onClose() {
+      assert this.minecraft != null;
+      this.minecraft.gui.setScreen(this.parent);
+   }
+
+   public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+      super.extractRenderState(context, mouseX, mouseY, delta);
+      assert this.minecraft != null;
+      context.centeredText(this.minecraft.font, Component.translatable("sounds.config.title"), this.width / 2, 10, -1);
+   }
+
+   protected void init() {
+      super.init();
+      int fontHeight = 9;
+      int gridX = 10;
+      int gridY = 10 + fontHeight + 10;
+      int gridWidth = this.width - 15;
+      int gridHeight = this.height - 20 - fontHeight - 10 - 20;
+      int numColumns = 4;
+      int numRows = 3;
+      int cellWidth = gridWidth / numColumns;
+      int cellHeight = gridHeight / numRows;
+      WorldSoundsConfig worldSoundsConfig = SoundsConfig.getRaw(WorldSoundsConfig.class);
+      ImageButtonWidget worldSoundsButton = new ImageButtonWidget(
+         gridX + 0 * cellWidth,
+         gridY + 0 * cellHeight,
+         2 * cellWidth - 6,
+         2 * cellHeight - 6,
+         worldSoundsConfig.getName(),
+         worldSoundsConfig.getIcon(),
+         btn -> this.minecraft.gui.setScreen(worldSoundsConfig.getYACL().generateScreen(this))
+      );
+      this.addRenderableWidget(worldSoundsButton);
+      ChatSoundsConfig chatSoundsConfig = SoundsConfig.getRaw(ChatSoundsConfig.class);
+      ImageButtonWidget chatSoundsButton = new ImageButtonWidget(
+         gridX + 2 * cellWidth,
+         gridY + 0 * cellHeight,
+         2 * cellWidth - 6,
+         cellHeight - 6,
+         chatSoundsConfig.getName(),
+         chatSoundsConfig.getIcon(),
+         btn -> this.minecraft.gui.setScreen(chatSoundsConfig.getYACL().generateScreen(this))
+      );
+      this.addRenderableWidget(chatSoundsButton);
+      EventSoundsConfig eventSoundsConfig = SoundsConfig.getRaw(EventSoundsConfig.class);
+      ImageButtonWidget eventSoundsButton = new ImageButtonWidget(
+         gridX + 2 * cellWidth,
+         gridY + 1 * cellHeight,
+         cellWidth - 6,
+         cellHeight - 6,
+         eventSoundsConfig.getName(),
+         eventSoundsConfig.getIcon(),
+         btn -> this.minecraft.gui.setScreen(eventSoundsConfig.getYACL().generateScreen(this))
+      );
+      this.addRenderableWidget(eventSoundsButton);
+      ModConfig modConfig = SoundsConfig.getRaw(ModConfig.class);
+      ImageButtonWidget modConfigButton = new ImageButtonWidget(
+         gridX + 3 * cellWidth,
+         gridY + 1 * cellHeight,
+         cellWidth - 6,
+         2 * cellHeight - 6,
+         modConfig.getName(),
+         modConfig.getIcon(),
+         btn -> this.minecraft.gui.setScreen(modConfig.getYACL().generateScreen(this))
+      );
+      this.addRenderableWidget(modConfigButton);
+      UISoundsConfig uiSoundsConfig = SoundsConfig.getRaw(UISoundsConfig.class);
+      ImageButtonWidget uiSoundsButton = new ImageButtonWidget(
+         gridX + 0 * cellWidth,
+         gridY + 2 * cellHeight,
+         3 * cellWidth - 6,
+         cellHeight - 6,
+         uiSoundsConfig.getName(),
+         uiSoundsConfig.getIcon(),
+         btn -> this.minecraft.gui.setScreen(uiSoundsConfig.getYACL().generateScreen(this))
+      );
+      this.addRenderableWidget(uiSoundsButton);
+      int discordAndKoFiButtonsWidth = 193;
+      int doneButtonWidth = this.width - discordAndKoFiButtonsWidth;
+      Button buttonWidget = new GreyButton(
+         180, this.height - 30, doneButtonWidth, 20, CommonComponents.GUI_DONE, btn -> this.minecraft.gui.setScreen(this.parent), Supplier::get
+      );
+      Button koFiButton = new GreyButton(
+         10,
+         this.height - 30,
+         80,
+         20,
+         Component.literal("Donate").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD),
+         btn -> Util.getPlatform().openUri("https://ko-fi.com/imb11"),
+         Supplier::get
+      );
+      Button discordButton = new GreyButton(
+         95,
+         this.height - 30,
+         80,
+         20,
+         Component.literal("Discord").withStyle(ChatFormatting.AQUA).withStyle(ChatFormatting.BOLD),
+         btn -> Util.getPlatform().openUri("https://discord.imb11.dev/"),
+         Supplier::get
+      );
+      this.addRenderableWidget(buttonWidget);
+      this.addRenderableWidget(koFiButton);
+      this.addRenderableWidget(discordButton);
+   }
+}

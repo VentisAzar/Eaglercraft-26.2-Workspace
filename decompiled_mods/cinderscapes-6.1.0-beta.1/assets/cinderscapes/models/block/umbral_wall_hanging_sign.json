@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_hanging_sign",
+  "textures": {
+    "all": "cinderscapes:block/umbral_hanging_sign",
+    "particle": "cinderscapes:block/stripped_umbral_stem"
+  }
+}

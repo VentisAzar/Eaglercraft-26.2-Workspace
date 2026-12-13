@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "add",
+    "left": {
+      "type": "add",
+      "left": {
+        "type": "gradient",
+        "axis": "y",
+        "tiling": "clamp_to_edge",
+        "from_coordinate": -64,
+        "to_coordinate": 512,
+        "from_value": 1.5,
+        "to_value": -2.5
+      },
+      "right": {
+        "type": "minecraft:slice",
+        "axis": "y",
+        "coordinate": 0,
+        "input": "lithosphere:topography_final"
+      }
+    },
+    "right": -0.11
+  }
+}

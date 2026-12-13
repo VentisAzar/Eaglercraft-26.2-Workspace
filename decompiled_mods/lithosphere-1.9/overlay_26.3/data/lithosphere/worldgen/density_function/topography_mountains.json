@@ -1,0 +1,95 @@
+
+{
+      "type": "add",
+      "left": "lithosphere:basic_topography",
+      "right": {
+        "type": "add",
+        "left": 0,
+        "right": {
+		  "type": "mul",
+		  "left": {
+			"type": "minecraft:spline",
+			"spline": {
+			  "coordinate": {
+				"type": "add",
+				"left": -0.05, 
+				"right": {
+				  "type": "add",
+				  "left": {
+					"type": "mul",
+					"left": 0.2, 
+					"right": {
+					  "type": "noise",
+					  "noise": "minecraft:jagged",
+					  "xz_scale": 250,
+					  "y_scale": 0
+					}
+				  },
+				  "right": "lithosphere:continents" 
+				}
+			  },
+			  "points": [
+				{
+				  "location": -0.5,
+				  "value": 0,
+				  "derivative": 0
+				},
+				{
+				  "location": -0.164,
+				  "value": 0,
+				  "derivative": 0
+				},
+				{
+				  "location": -0.01,
+				  "value": 0.075,
+				  "derivative": 0.5
+				},
+				{
+				  "location": 0.55,
+				  "value": 0.5,
+				  "derivative": 0.8
+				},
+				{
+				  "location": 1.5,
+				  "value": 1.0,
+				  "derivative": 0
+				}
+			  ]
+			}
+		  },
+		  "right": {
+			"type": "add",
+			"left": {
+			  "type": "mul",
+			  "left": {
+				"type": "mul",
+				"left": {
+				  "type": "add",
+				  "left": "lithosphere:roughness", 
+				  "right": {
+					"type": "mul",
+					"left": "lithosphere:orogeny", 
+					"right": 1
+				  }
+				},
+				"right": {
+				  "type": "mul",
+				  "left": "lithosphere:mountains_shape", 
+				  "right": "lithosphere:orogeny" 
+				}
+			  },
+			  "right": 0.04 
+			},
+			"right": {
+			  "type": "mul",
+			  "left": {
+				"type": "mul",
+				"left": "lithosphere:orogeny", 
+				"right": 1
+			  },
+			  "right": 0.01 
+			}
+		  }
+	    }
+	  }
+}

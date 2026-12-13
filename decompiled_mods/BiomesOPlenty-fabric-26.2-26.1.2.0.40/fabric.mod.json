@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "biomesoplenty",
+  "version": "26.1.2.0.40",
+  "name": "BiomesOPlenty",
+  "description": "Adds over 50 new biomes, blocks, and more!",
+  "authors": [
+    "Adubbz",
+    "Forstride"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty",
+    "sources": "https://github.com/Glitchfiend/BiomesOPlenty"
+  },
+  "license": "All Rights Reserved",
+  "icon": "assets/biomesoplenty/textures/item/bop_icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "glitchcore": [
+      "biomesoplenty.fabric.core.BiomesOPlentyFabric"
+    ],
+    "terrablender": [
+      "biomesoplenty.fabric.core.BiomesOPlentyFabric"
+    ]
+  },
+  "mixins": [
+    "biomesoplenty.mixins.json",
+    "biomesoplenty.fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "fabric-api": "*",
+    "minecraft": "26.2",
+    "java": "\u003e\u003d17",
+    "glitchcore": "\u003e\u003d26.2.0.0.0",
+    "terrablender": "\u003e\u003d26.2.0.0.1"
+  },
+  "accessWidener": "biomesoplenty.accesswidener",
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/GyyzU6T"
+      }
+    }
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/core-3.6.7.jar"
+    },
+    {
+      "file": "META-INF/jars/jsr305-3.0.2.jar"
+    },
+    {
+      "file": "META-INF/jars/toml-3.6.7.jar"
+    },
+    {
+      "file": "META-INF/jars/typetools-0.6.3.jar"
+    }
+  ]
+}

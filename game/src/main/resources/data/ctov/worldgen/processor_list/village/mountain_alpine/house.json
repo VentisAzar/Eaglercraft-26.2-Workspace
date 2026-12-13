@@ -1,0 +1,59 @@
+{
+	"processors": [
+		{
+			"processor_type": "minecraft:rule",
+			"rules": [
+				{
+					"location_predicate": {
+						"predicate_type": "minecraft:random_block_match",
+						"block": "minecraft:dark_oak_planks",
+						"probability": 0.3
+					},
+					"input_predicate": {
+						"predicate_type": "minecraft:always_true"
+					},
+					"output_state": {
+						"Name": "minecraft:stripped_dark_oak_log",
+						"Properties": {
+							"axis": "y"
+						}
+					}
+				}
+			]
+		},
+		{
+			"processor_type": "lithostitched:apply_random",
+			"mode": "per_piece",
+			"processor_lists": [
+				{
+					"weight": 1,
+					"data": "minecraft:empty"
+				},
+				{
+					"weight": 1,
+					"data": {
+						"processors": [
+							{
+								"processor_type": "ctov:modular_compat",
+								"modid": "natures_spirit",
+								"reference": "ctov:village/mountain_alpine/house_maple"
+							}
+						]
+					}
+				},
+				{
+					"weight": 1,
+					"data": {
+						"processors": [
+							{
+								"processor_type": "ctov:modular_compat",
+								"modid": "natures_spirit",
+								"reference": "ctov:village/mountain_alpine/house_redwood"
+							}
+						]
+					}
+				}
+			]
+		}
+	]
+}

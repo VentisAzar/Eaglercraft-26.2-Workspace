@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cinderscapes:smooth_rose_quartz",
+  "result": {
+    "id": "cinderscapes:smooth_rose_quartz_stairs"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "fzzy_config",
+  "version": "0.7.7+26.2",
+  "name": "Fzzy Config",
+  "description": "Configuration engine with automatic GUI generation, client-server syncing, powerful validation and error handling, and much more.",
+  "authors": [
+    "fzzyhmstrs"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/fzzy-config",
+    "issues": "https://github.com/fzzyhmstrs/fconfig/issues",
+    "sources": "https://github.com/fzzyhmstrs/fconfig"
+  },
+  "license": "Timefall Development Licence - Modified 1.3",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "adapter": "kotlin",
+        "value": "me.fzzyhmstrs.fzzy_config.FC"
+      }
+    ],
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "me.fzzyhmstrs.fzzy_config.FCC"
+      }
+    ],
+    "modmenu": [
+      {
+        "adapter": "kotlin",
+        "value": "me.fzzyhmstrs.fzzy_config.impl.ConfigModMenuCompat"
+      }
+    ]
+  },
+  "depends": {
+    "fabricloader": "\u003e\u003d0.19.3",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "\u003e\u003d1.13.11+kotlin.2.3.21",
+    "minecraft": "\u003e\u003d26.1",
+    "java": "\u003e\u003d25"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/jEGF5fb"
+      },
+      "badges": [
+        "library"
+      ],
+      "update_checker": false
+    },
+    "catalogue": {
+      "configFactory": "me.fzzyhmstrs.fzzy_config.impl.ConfigCatalogueCompat"
+    }
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/fabric-permissions-api-0.7.0.jar"
+    },
+    {
+      "file": "META-INF/jars/jankson-1.2.3.jar"
+    },
+    {
+      "file": "META-INF/jars/tomlkt-jvm-0.3.7.jar"
+    }
+  ]
+}

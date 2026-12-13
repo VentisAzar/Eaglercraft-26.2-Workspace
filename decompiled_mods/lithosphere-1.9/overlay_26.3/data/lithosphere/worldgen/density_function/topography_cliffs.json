@@ -1,0 +1,6 @@
+
+{
+  "type": "add",
+  "left": "lithosphere:coastal_cliffs", 
+  "right": "lithosphere:topography_mountains" 
+}

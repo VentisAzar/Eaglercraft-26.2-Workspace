@@ -1,0 +1,24 @@
+package com.mr_toad.lib.mtjava.util.quad;
+
+import com.mr_toad.lib.mtjava.util.tri.Triplet;
+import java.util.function.Function;
+
+public class Quadruplets {
+   public static <F, S, T, FR> Quadruplet<F, S, T, FR> convertTripletToQuadruplet(Triplet<F, S, T> triplet, FR v) {
+      return Quadruplet.of(triplet.getFirst(), triplet.getSecond(), triplet.getThird(), v);
+   }
+
+   public static <F, F2, S, S2, T, T2, FR, FR2, Q extends Quadruplet<F, S, T, FR>> Q mapAll(
+      Q q,
+      Function<? super F, ? extends F2> ff,
+      Function<? super S, ? extends S2> sf,
+      Function<? super T, ? extends T2> tf,
+      Function<? super FR, ? extends FR2> frf
+   ) {
+      q.mapFirst(ff);
+      q.mapSecond(sf);
+      q.mapThird(tf);
+      q.mapFourth(frf);
+      return q;
+   }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "cinderscapes:shale",
+  "config": {
+    "max": 12,
+    "min": 7,
+    "state": {
+      "Name": "minecraft:blackstone"
+    }
+  }
+}

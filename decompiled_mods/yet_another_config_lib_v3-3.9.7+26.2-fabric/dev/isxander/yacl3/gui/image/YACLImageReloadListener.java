@@ -1,0 +1,125 @@
+package dev.isxander.yacl3.gui.image;
+
+import dev.isxander.yacl3.impl.utils.YACLConstants;
+import dev.isxander.yacl3.platform.YACLPlatform;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.function.BiConsumer;
+import java.util.function.BinaryOperator;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.stream.Collector;
+import java.util.stream.Collector.Characteristics;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.PreparableReloadListener;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.PreparableReloadListener.PreparationBarrier;
+import net.minecraft.server.packs.resources.PreparableReloadListener.SharedState;
+import org.jetbrains.annotations.NotNull;
+
+public class YACLImageReloadListener implements PreparableReloadListener {
+   @NotNull
+   public CompletableFuture<Void> reload(SharedState sharedState, Executor backgroundExecutor, PreparationBarrier preparationBarrier, Executor gameExecutor) {
+      return this.reload0(sharedState.resourceManager(), backgroundExecutor, preparationBarrier, gameExecutor);
+   }
+
+   @NotNull
+   private CompletableFuture<Void> reload0(
+      ResourceManager resourceManager, Executor backgroundExecutor, PreparationBarrier preparationBarrier, Executor gameExecutor
+   ) {
+      return this.prepare(resourceManager, backgroundExecutor)
+         .<List>thenCompose(preparationBarrier::wait)
+         .thenCompose(suppliers -> this.apply((List<Optional<YACLImageReloadListener.SupplierPreparation>>)suppliers, gameExecutor));
+   }
+
+   private CompletableFuture<List<Optional<YACLImageReloadListener.SupplierPreparation>>> prepare(ResourceManager manager, Executor executor) {
+      Map<Identifier, Resource> imageResources = manager.listResources(
+         "textures", location -> ImageRendererManager.PRELOADED_IMAGE_FACTORIES.stream().anyMatch(factory -> factory.predicate().test(location))
+      );
+      return imageResources.keySet()
+         .stream()
+         .map(
+            location -> {
+               ImageRendererFactory imageFactory = ImageRendererManager.PRELOADED_IMAGE_FACTORIES
+                  .stream()
+                  .filter(factory -> factory.predicate().test(location))
+                  .map(factory -> factory.factory().apply(location))
+                  .findAny()
+                  .orElseThrow();
+               return CompletableFuture.supplyAsync(
+                  () -> ImageRendererManager.safelyPrepareFactory(location, imageFactory)
+                     .map(supplier -> new YACLImageReloadListener.SupplierPreparation(location, supplier)),
+                  executor
+               );
+            }
+         )
+         .collect(YACLImageReloadListener.CompletableFutureCollector.allOf());
+   }
+
+   private CompletableFuture<Void> apply(List<Optional<YACLImageReloadListener.SupplierPreparation>> suppliers, Executor executor) {
+      return CompletableFuture.allOf(suppliers.stream().flatMap(Optional::stream).map(prep -> CompletableFuture.supplyAsync(() -> {
+         ImageRenderer imageRenderer;
+         try {
+            imageRenderer = prep.supplier().completeImage();
+         } catch (Exception e) {
+            YACLConstants.LOGGER.error("Failed to create image '{}'", prep.location(), e);
+            return Optional.empty();
+         }
+
+         ImageRendererManager.PRELOADED_IMAGE_CACHE.put(prep.location(), imageRenderer);
+         YACLConstants.LOGGER.info("Successfully loaded image '{}'", prep.location());
+         return Optional.of(imageRenderer);
+      }, executor)).toArray(CompletableFuture[]::new));
+   }
+
+   public static Identifier getId() {
+      return YACLPlatform.rl("image_reload_listener");
+   }
+
+   public static class CompletableFutureCollector<X, T extends CompletableFuture<X>> implements Collector<T, List<T>, CompletableFuture<List<X>>> {
+      private CompletableFutureCollector() {
+      }
+
+      public static <X, T extends CompletableFuture<X>> Collector<T, List<T>, CompletableFuture<List<X>>> allOf() {
+         return new YACLImageReloadListener.CompletableFutureCollector<>();
+      }
+
+      @Override
+      public Supplier<List<T>> supplier() {
+         return ArrayList::new;
+      }
+
+      @Override
+      public BiConsumer<List<T>, T> accumulator() {
+         return List::add;
+      }
+
+      @Override
+      public BinaryOperator<List<T>> combiner() {
+         return (left, right) -> {
+            left.addAll(right);
+            return left;
+         };
+      }
+
+      @Override
+      public Function<List<T>, CompletableFuture<List<X>>> finisher() {
+         return ls -> CompletableFuture.allOf(ls.toArray(CompletableFuture[]::new)).thenApply(v -> ls.stream().map(CompletableFuture::join).toList());
+      }
+
+      @Override
+      public Set<Characteristics> characteristics() {
+         return Collections.emptySet();
+      }
+   }
+
+   private record SupplierPreparation(Identifier location, ImageRendererFactory.ImageSupplier supplier) {
+   }
+}

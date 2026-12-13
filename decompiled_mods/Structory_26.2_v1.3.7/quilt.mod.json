@@ -1,0 +1,36 @@
+{
+    "schema_version": 1,
+    "quilt_loader": {
+        "group": "net.stardustlabs",
+        "id": "structory",
+        "version": "1.3.17",
+        "metadata": {
+            "name": "Structory",
+            "description": "An atmospheric structure mod with detailed themes, varied builds, and light lore. Occasionally receives seasonal updates and add-ons.",
+            "contributors": {
+                "Botany": "Owner",
+                "Starmute": "Developer",
+                "catter1": "Maintainer"
+            },
+            "contact": {
+                "homepage": "https://www.stardustlabs.net/",
+                "issues": "https://github.com/Stardust-Labs-MC/Structory/issues",
+                "sources": "https://github.com/Stardust-Labs-MC/Structory"
+            },
+            "license": {
+                "name": "Stardust Labs License",
+                "id": "SLL",
+                "url": "https://github.com/Stardust-Labs-MC/license/blob/main/license.txt",
+                "description": "The official license for all Stardust Labs projects"
+            },
+            "icon": "pack.png"
+        },
+        "intermediate_mappings": "net.fabricmc:intermediary",
+        "depends": [
+            {
+                "id": "minecraft",
+                "versions": ">=1.21"
+            }
+        ]
+    }
+}

@@ -1,0 +1,27 @@
+Manifest-Version: 1.0
+Fabric-Loom-Client-Only-Entries: net/fabricmc/fabric/api/client/render/f
+ luid/v1/FluidRenderHandler.class;net/fabricmc/fabric/api/client/render/
+ fluid/v1/FluidRendering$DefaultRenderer.class;net/fabricmc/fabric/api/c
+ lient/render/fluid/v1/FluidRendering.class;net/fabricmc/fabric/api/clie
+ nt/render/fluid/v1/package-info.class;net/fabricmc/fabric/api/client/re
+ nder/fluid/v1/FluidRenderingRegistry.class;net/fabricmc/fabric/impl/cli
+ ent/rendering/fluid/FluidRenderingRegistryImpl.class;net/fabricmc/fabri
+ c/impl/client/rendering/fluid/FluidRenderingRegistryImpl$1.class;net/fa
+ bricmc/fabric/impl/client/rendering/fluid/package-info.class;net/fabric
+ mc/fabric/impl/client/rendering/fluid/FluidRenderingImpl.class;net/fabr
+ icmc/fabric/mixin/client/rendering/fluid/FluidStateModelSetMixin.class;
+ net/fabricmc/fabric/mixin/client/rendering/fluid/package-info.class;net
+ /fabricmc/fabric/mixin/client/rendering/fluid/FluidRendererMixin.class;
+ fabric-rendering-fluids-v1.mixins.json;assets/fabric-rendering-fluids-v
+ 1/icon.png
+Fabric-Loom-Split-Environment: true
+Fabric-Mapping-Namespace: official
+Fabric-Gradle-Version: 9.5.1
+Fabric-Loom-Version: 1.16.2
+Fabric-Mixin-Compile-Extensions-Version: 0.6.0
+Fabric-Minecraft-Version: 26.2
+Fabric-Tiny-Remapper-Version: 0.13.0
+Fabric-Loader-Version: 0.18.4
+Fabric-Mixin-Version: 0.17.0+mixin.0.8.7
+Fabric-Mixin-Group: net.fabricmc
+

@@ -1,0 +1,16 @@
+package dev.isxander.controlify.mixins.feature.oofinput;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import dev.isxander.controlify.Controlify;
+import net.minecraft.client.Minecraft;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(Minecraft.class)
+public class MinecraftMixin {
+   @ModifyExpressionValue(method = "pauseIfInactive", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Options;pauseOnLostFocus:Z", opcode = 180))
+   private boolean shouldPauseOnLossFocus(boolean original) {
+      return original
+         && (!Controlify.instance().config().getSettings().globalSettings().outOfFocusInput || !Controlify.instance().getCurrentController().isPresent());
+   }
+}

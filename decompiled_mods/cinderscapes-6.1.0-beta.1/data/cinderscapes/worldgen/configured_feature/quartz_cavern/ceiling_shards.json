@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      "cinderscapes:quartz_cavern/ceiling_shard_quartz",
+      "cinderscapes:quartz_cavern/ceiling_shard_rose_quartz",
+      "cinderscapes:quartz_cavern/ceiling_shard_smoky_quartz",
+      "cinderscapes:quartz_cavern/ceiling_shard_sulfur_quartz"
+    ]
+  }
+}

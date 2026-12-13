@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sulfurs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:sulfurs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cinderscapes:gunpowder"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sulfurs"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cinderscapes:gunpowder"
+    ]
+  }
+}

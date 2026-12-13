@@ -1,5 +1,10 @@
 {
   "values": [
-    "#minecraft:is_nether"
+    "#minecraft:is_nether",
+    "incendium:inverted_forest",
+    "incendium:weeping_valley",
+    "incendium:infernal_dunes",
+    "incendium:volcanic_deltas",
+    "incendium:toxic_heap"
   ]
 }

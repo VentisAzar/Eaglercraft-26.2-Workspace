@@ -1,0 +1,6 @@
+license = 'LGPL-3.0-or-later'
+issueTrackerURL = 'https://github.com/isXander/Controlify/issues'
+mods = [{modId = 'controlify', version = '3.5.3+mc26.2', displayName = 'Controlify', description = 'The most advanced controller mod for Minecraft.', logoFile = 'icon.png', credits = '', authors = 'isXander', displayURL = 'https://github.com/isXander/Controlify'}]
+modproperties.controlify.rrls.force_load = ['controlify:default_config', 'controlify:controller_type', 'controlify:default_binds', 'controlify:trigger_effect', 'controlify:radial_icons']
+dependencies.controlify = [{modId = 'minecraft', type = 'required', versionRange = '[26.2,26.3)'}, {modId = 'yet_another_config_lib_v3', type = 'required', versionRange = '(,)'}]
+mixins = [{config = 'controlify.mixins.json'}, {config = 'controlify-compat.yacl.mixins.json'}, {config = 'controlify-compat.rrls.mixins.json'}, {config = 'controlify-platform.neoforge.mixins.json'}]

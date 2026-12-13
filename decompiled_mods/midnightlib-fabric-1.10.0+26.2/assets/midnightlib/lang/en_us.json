@@ -1,0 +1,18 @@
+{
+	"midnightlib.overview.title":"MidnightConfig Overview",
+	"midnightlib.midnightconfig.title":"MidnightLib Config",
+	"midnightlib.midnightconfig.config_screen_list":"Enable Config Screen List",
+	"midnightlib.midnightconfig.enum.ConfigButton.TRUE":"§aYes",
+	"midnightlib.midnightconfig.enum.ConfigButton.FALSE":"§cNo",
+	"midnightlib.midnightconfig.enum.ConfigButton.MODMENU":"§bModMenu",
+	"midnightlib.modrinth":"Modrinth",
+	"midnightlib.curseforge":"CurseForge",
+	"midnightlib.wiki":"Wiki",
+    "midnightconfig.action.list_index": "Editing list at index %s",
+    "midnightconfig.action.color_chooser": "Open color chooser",
+    "midnightconfig.action.file_chooser": "Open file chooser",
+    "midnightconfig.color_chooser.title": "Choose a color",
+    "midnightconfig.color_chooser.hue": "Hue: %s",
+    "midnightconfig.color_chooser.saturation": "Saturation: %s",
+    "midnightconfig.color_chooser.brightness": "Brightness: %s"
+}

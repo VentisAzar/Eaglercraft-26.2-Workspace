@@ -1,0 +1,19 @@
+{
+  "name": "mvs:flower_hole/start_pool",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "moogs_structures:versioned_single_pool_element",
+        "location": "mvs:1_21_4/houses/flower_hole",
+        "locations": {
+          "1.21-1.21.3": "mvs:1_21_0/houses/flower_hole",
+          "1.21.4-26.3": "mvs:1_21_4/houses/flower_hole"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

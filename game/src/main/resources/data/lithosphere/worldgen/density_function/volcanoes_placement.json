@@ -1,0 +1,41 @@
+
+{
+  "type": "flat_cache",
+  "argument": {
+    "type": "cache_2d",
+    "argument": {
+      "type": "range_choice",
+      "min_inclusive": 1.4,
+      "max_exclusive": 1000,
+      "input": "lithosphere:river_base", 
+      "when_in_range": {
+        "type": "range_choice",
+        "min_inclusive": 1.9,
+        "max_exclusive": 1000,
+        "input": "lithosphere:orogeny", 
+        "when_in_range": {
+          "type": "range_choice",
+          "min_inclusive": -0.35,
+          "max_exclusive": 1000,
+          "input": "lithosphere:continents", 
+          "when_in_range": {
+            "type": "range_choice",
+            "min_inclusive": 0.1,
+            "max_exclusive": 1000,
+            "input": {
+			  "type": "noise",
+			  "noise": "lithosphere:volcanism",
+			  "xz_scale": 0.06,
+			  "y_scale": 0
+			}, 
+            "when_in_range": 1, 
+            "when_out_of_range": 0
+	      }, 
+          "when_out_of_range": 0
+	    }, 
+        "when_out_of_range": 0
+	  }, 
+      "when_out_of_range": 0
+	}
+  }
+}

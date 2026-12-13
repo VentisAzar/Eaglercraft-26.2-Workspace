@@ -1,0 +1,125 @@
+
+{
+  "type": "flat_cache",
+  "argument": {
+    "type": "cache_2d",
+    "argument": {
+      "type": "add",
+      "argument1": {
+		  "type": "add",
+		  "argument1": {
+			"type": "add",
+			"argument1": {
+			  "type": "mul",
+			  "argument1": {
+				"type": "minecraft:spline",
+				"spline": {
+				  "coordinate": {
+					"type": "noise",
+					"noise": "minecraft:erosion_large",
+					"xz_scale": 0.1,
+					"y_scale": 0
+				  },
+				  "points": [
+					{
+					  "location": -0.2,
+					  "value": 1,
+					  "derivative": 0
+					},
+					{
+					  "location": -0.1,
+					  "value": 0,
+					  "derivative": 0
+					}
+				  ]
+				}
+			  },
+			  "argument2": "lithosphere:river_valley_c" 
+			},
+			"argument2": {
+			  "type": "mul",
+			  "argument1": "lithosphere:river_valley_u", 
+			  "argument2": {
+				"type": "minecraft:spline",
+				"spline": {
+				  "coordinate": {
+					"type": "noise",
+					"noise": "minecraft:erosion_large",
+					"xz_scale": 0.1,
+					"y_scale": 0
+				  },
+				  "points": [
+					{
+					  "location": -0.2,
+					  "value": 0,
+					  "derivative": 0
+					},
+					{
+					  "location": -0.1,
+					  "value": 1,
+					  "derivative": 0
+					},
+					{
+					  "location": 0.3,
+					  "value": 1.0,
+					  "derivative": 0
+					},
+					{
+					  "location": 0.4,
+					  "value": 0.0,
+					  "derivative": 0
+					}
+				  ]
+				}
+			  }
+			}
+		  },
+		  "argument2": {
+			"type": "mul",
+			"argument1": "lithosphere:river_valley_g", 
+			"argument2": {
+			  "type": "minecraft:spline",
+			  "spline": {
+				"coordinate": {
+				  "type": "noise",
+				  "noise": "minecraft:erosion_large",
+				  "xz_scale": 0.1,
+				  "y_scale": 0
+				},
+				"points": [
+				  {
+					"location": 0.3,
+					"value": 0.0,
+					"derivative": 0
+				  },
+				  {
+					"location": 0.4,
+					"value": 1.0,
+					"derivative": 0
+				  }
+				]
+			  }
+			}
+		  }
+	  },
+      "argument2": {
+	    "type": "minecraft:spline",
+		"spline": {
+		  "coordinate": "lithosphere:river_base",
+		  "points": [
+		    {
+		  	  "location": 0.7,
+			  "value": 0.0,
+			  "derivative": 0
+		    },
+		    {
+		  	  "location": 1.3,
+			  "value": 1.0,
+			  "derivative": 2.5
+		    }
+		  ]
+		}
+	  }
+    }
+  }
+}

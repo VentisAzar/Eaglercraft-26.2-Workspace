@@ -1,0 +1,30 @@
+package com.noxcrew.noxesium.core.fabric.mixin.feature.map;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.noxcrew.noxesium.core.fabric.feature.CustomMapUiWidget;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.renderer.texture.atlas.SpriteSource;
+import net.minecraft.client.renderer.texture.atlas.SpriteSourceList;
+import net.minecraft.client.renderer.texture.atlas.sources.SingleFile;
+import net.minecraft.data.AtlasIds;
+import net.minecraft.resources.Identifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(SpriteSourceList.class)
+public class AddMapSpritesToAtlas {
+   @WrapOperation(method = "load", at = @At(value = "NEW", target = "(Ljava/util/List;)Lnet/minecraft/client/renderer/texture/atlas/SpriteSourceList;"))
+   private static SpriteSourceList buildSpriteList(List<SpriteSource> sources, Operation<SpriteSourceList> original, @Local(argsOnly = true) Identifier atlas) {
+      if (atlas != AtlasIds.GUI) {
+         return (SpriteSourceList)original.call(new Object[]{sources});
+      }
+
+      ArrayList<SpriteSource> newList = new ArrayList<>(sources);
+      newList.add(new SingleFile(CustomMapUiWidget.MAP_BACKGROUND));
+      newList.add(new SingleFile(CustomMapUiWidget.MAP_BACKGROUND_CHECKERBOARD));
+      return (SpriteSourceList)original.call(new Object[]{newList});
+   }
+}

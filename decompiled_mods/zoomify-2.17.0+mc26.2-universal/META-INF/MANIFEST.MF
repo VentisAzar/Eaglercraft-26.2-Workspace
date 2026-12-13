@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Stonecutter-Plugin-Version: 0.9.8
+Stonecutter-Gradle-Version: 9.8.0
+Stonecutter-Node-Project: 26.2
+Stonecutter-Node-Version: 26.2
+Fabric-Mapping-Namespace: official
+Fabric-Gradle-Version: 9.8.0
+Fabric-Loom-Version: 1.18.2
+Fabric-Mixin-Compile-Extensions-Version: 0.6.0
+Fabric-Minecraft-Version: 26.2
+Fabric-Tiny-Remapper-Version: 0.14.1
+Fabric-Loader-Version: 0.19.5
+Fabric-Mixin-Version: 0.17.4+mixin.0.8.7
+Fabric-Mixin-Group: net.fabricmc
+

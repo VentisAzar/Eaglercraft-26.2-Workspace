@@ -1,0 +1,32 @@
+{
+    "schemaVersion": 1,
+    "id": "snowundertrees",
+    "version": "1.6.1",
+    "name": "Snow Under Trees",
+    "description": "Adds snow under trees in snowy biomes.",
+    "authors": [
+        "bl4ckscor3"
+    ],
+    "contact": {
+        "homepage": "https://www.curseforge.com/minecraft/mc-mods/snow-under-trees",
+        "issues": "https://github.com/bl4ckscor3/SnowUnderTrees/issues",
+        "sources": "https://github.com/bl4ckscor3/SnowUnderTrees"
+    },
+    "license": "MIT",
+    "icon": "assets/snowundertrees/icon.png",
+    "entrypoints": {
+        "main": [
+            "bl4ckscor3.mod.snowundertrees.FabricEntrypoint"
+        ],
+        "client": [
+            "bl4ckscor3.mod.snowundertrees.FabricClientEntrypoint"
+        ]
+    },
+    "accessWidener": "snowundertrees.classtweaker",
+    "depends": {
+        "fabric-api": "*",
+        "minecraft": ">=26.1",
+        "java": ">=25",
+        "forgeconfigapiport": "*"
+    }
+}

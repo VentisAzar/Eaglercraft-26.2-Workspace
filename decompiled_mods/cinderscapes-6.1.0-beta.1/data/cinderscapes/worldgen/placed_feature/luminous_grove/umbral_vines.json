@@ -1,0 +1,12 @@
+{
+  "feature": "cinderscapes:luminous_grove/umbral_vine",
+  "placement": [
+    {
+      "type": "minecraft:count_on_every_layer",
+      "count": 5
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

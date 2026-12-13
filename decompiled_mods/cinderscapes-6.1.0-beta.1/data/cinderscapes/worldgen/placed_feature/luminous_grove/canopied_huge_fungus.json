@@ -1,0 +1,29 @@
+{
+  "feature": "cinderscapes:luminous_grove/canopied_huge_fungus",
+  "placement": [
+    {
+      "type": "minecraft:count_on_every_layer",
+      "count": 8
+    },
+    {
+      "type": "cinderscapes:safelist_range_floor",
+      "max_inclusive": {
+        "below_top": 20
+      },
+      "min_inclusive": {
+        "above_bottom": 20
+      },
+      "safelist": [
+        {
+          "Name": "cinderscapes:umbral_nylium"
+        },
+        {
+          "Name": "minecraft:netherrack"
+        }
+      ]
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

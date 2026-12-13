@@ -1,0 +1,7 @@
+{
+  "config.abridged.title": "Abridged Config",
+  "config.abridged.option.frequency": "Frequency",
+  "config.abridged.option.frequency.tooltip": "The chance of a bridge placing is a valid position is found.",
+  "config.abridged.option.directly_sample_heightmap": "Directly Sample Heightmap",
+  "config.abridged.option.directly_sample_heightmap.tooltip": "Directly samples the heightmap when checking for a valid bridge configuration.\n\nBy default, this is disabled and an approximation of the heightmap is used with the `depth` field in the noise router.\n\nThe approximation is vastly more efficient and increases successful bridge placements, but may break under strange circumstances (e.g. while using Tectonic or the Amplified world type)."
+}

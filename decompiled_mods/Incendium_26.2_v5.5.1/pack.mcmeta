@@ -1,0 +1,21 @@
+{
+    "pack": {
+        "id": "incendium",
+        "min_format": [107, 1],
+        "max_format": [107, 1],
+        "description": [
+            {
+                "text": "Incendium - Legacy Edition",
+                "color": "#e27a1f"
+            },
+            {
+                "text": " - Nether Expansion\nCreated by ",
+                "color": "gray"
+            },
+            {
+                "text": "Stardust Labs",
+                "color": "#683edd"
+            }
+        ]
+    }
+}

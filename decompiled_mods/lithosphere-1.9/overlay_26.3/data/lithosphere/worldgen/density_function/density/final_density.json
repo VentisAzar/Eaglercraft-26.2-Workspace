@@ -1,0 +1,119 @@
+
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:squeeze",
+    "input": {
+	  "type": "min",
+	  "left": {
+		"type": "interpolated",
+		"cell_size_xz": 4,
+		"cell_size_y": 8,
+		"input": {
+		  "type": "blend_density",
+		  "input": {
+			  "type": "add",
+			  "left": 0.1171875, 
+			  "right": {
+				"type": "mul",
+				"left": {
+				  "type": "gradient",
+				  "axis": "y",
+				  "tiling": "clamp_to_edge",
+				  "from_coordinate": -64,
+				  "to_coordinate": -40,
+				  "from_value": 0,
+				  "to_value": 1
+				},
+				"right": {
+				  "type": "add",
+				  "left": -0.1171875, 
+				  "right": {
+					"type": "add",
+					"left": -0.078125,
+					"right": {
+					  "type": "mul",
+					  "left": {
+						"type": "gradient",
+						"axis": "y",
+						"tiling": "clamp_to_edge",
+						"from_coordinate": 500,
+						"to_coordinate": 520,
+						"from_value": 1,
+						"to_value": 0
+					  },
+					  "right": {
+						"type": "add",
+						"left": 0.078125, 
+						"right": {
+						  "type": "add",
+						  "left": {
+							"type": "minecraft:spline",
+							"spline": {
+							  "coordinate": "lithosphere:sloped_cheese", 
+							  "points": [
+								{
+								  "location": -1,
+								  "value": -1,
+								  "derivative": 1
+								},
+								{
+								  "location": 0.5,
+								  "value": 0.5,
+								  "derivative": 1
+								},
+								{
+								  "location": 0.501,
+								  "value": 0.5,
+								  "derivative": 0
+								}
+							  ]
+							}
+						  },
+						  "right": {
+							"type": "mul",
+							"left": {
+							  "type": "minecraft:spline",
+							  "spline": {
+								"coordinate": "lithosphere:sloped_cheese", 
+								"points": [
+								  {
+									"location": 0.1,
+									"value": 0,
+									"derivative": 0
+								  },
+								  {
+									"location": 0.45,
+									"value": 1,
+									"derivative": 0
+								  },
+								  {
+									"location": 0.4501,
+									"value": 1,
+									"derivative": 0
+								  }
+								]
+							  }
+							},
+							"right": "lithosphere:caves/caves_final" 
+						  }
+						}
+					  }
+					}
+				  }
+				}
+			  }
+		  }
+		}
+	  },
+	  "right": {
+		"type": "mul",
+		"left": "lithosphere:caves/entrance_caves", 
+		"right": 1 
+	  }
+	}
+  },
+  "right": {
+    "type": "minecraft:beardifier"
+  }
+}

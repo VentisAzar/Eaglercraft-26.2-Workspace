@@ -1,0 +1,25 @@
+package glitchcore.fabric.mixin;
+
+import com.mojang.authlib.GameProfile;
+import glitchcore.event.EventManager;
+import glitchcore.event.player.PlayerEvent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.portal.TeleportTransition;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(ServerPlayer.class)
+public abstract class MixinServerPlayer extends Player {
+   public MixinServerPlayer(Level level, GameProfile gameProfile) {
+      super(level, gameProfile);
+   }
+
+   @Inject(method = "teleport(Lnet/minecraft/world/level/portal/TeleportTransition;)Lnet/minecraft/server/level/ServerPlayer;", at = @At("TAIL"))
+   public void onTeleport(TeleportTransition p_379854_, CallbackInfoReturnable<ServerPlayer> cir) {
+      EventManager.fire(new PlayerEvent.ChangeDimension((ServerPlayer)this));
+   }
+}

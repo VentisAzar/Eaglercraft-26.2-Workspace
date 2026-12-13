@@ -1,0 +1,63 @@
+Manifest-Version: 1.0
+Bnd-LastModified: 1758701341903
+Bundle-Description: Reactive Extensions for the JVM - a library for co
+ mposing asynchronous and event-based programs using observable sequen
+ ces for the Java VM.
+Bundle-DocURL: https://github.com/ReactiveX/RxJava
+Bundle-ManifestVersion: 2
+Bundle-Name: rxjava
+Bundle-SymbolicName: io.reactivex.rxjava3.rxjava
+Bundle-Vendor: RxJava Contributors
+Bundle-Version: 3.1.12
+Created-By: 11.0.28 (Azul Systems, Inc.)
+Eclipse-ExtensibleAPI: true
+Export-Package: io.reactivex.rxjava3.annotations;version="3.1.12",io.r
+ eactivex.rxjava3.core;uses:="io.reactivex.rxjava3.annotations,io.reac
+ tivex.rxjava3.disposables,io.reactivex.rxjava3.flowables,io.reactivex
+ .rxjava3.functions,io.reactivex.rxjava3.observables,io.reactivex.rxja
+ va3.observers,io.reactivex.rxjava3.parallel,io.reactivex.rxjava3.sche
+ dulers,io.reactivex.rxjava3.subscribers,org.reactivestreams";version=
+ "3.1.12",io.reactivex.rxjava3.disposables;uses:="io.reactivex.rxjava3
+ .functions,org.reactivestreams";version="3.1.12",io.reactivex.rxjava3
+ .exceptions;version="3.1.12",io.reactivex.rxjava3.flowables;uses:="io
+ .reactivex.rxjava3.annotations,io.reactivex.rxjava3.core,io.reactivex
+ .rxjava3.disposables,io.reactivex.rxjava3.functions";version="3.1.12"
+ ,io.reactivex.rxjava3.functions;version="3.1.12",io.reactivex.rxjava3
+ .observables;uses:="io.reactivex.rxjava3.annotations,io.reactivex.rxj
+ ava3.core,io.reactivex.rxjava3.disposables,io.reactivex.rxjava3.funct
+ ions";version="3.1.12",io.reactivex.rxjava3.observers;uses:="io.react
+ ivex.rxjava3.core,io.reactivex.rxjava3.disposables,io.reactivex.rxjav
+ a3.functions";version="3.1.12",io.reactivex.rxjava3.operators;uses:="
+ io.reactivex.rxjava3.core,io.reactivex.rxjava3.disposables,io.reactiv
+ ex.rxjava3.functions,org.reactivestreams";version="3.1.12",io.reactiv
+ ex.rxjava3.parallel;uses:="io.reactivex.rxjava3.annotations,io.reacti
+ vex.rxjava3.core,io.reactivex.rxjava3.functions,org.reactivestreams";
+ version="3.1.12",io.reactivex.rxjava3.plugins;uses:="io.reactivex.rxj
+ ava3.core,io.reactivex.rxjava3.flowables,io.reactivex.rxjava3.functio
+ ns,io.reactivex.rxjava3.observables,io.reactivex.rxjava3.parallel,org
+ .reactivestreams";version="3.1.12",io.reactivex.rxjava3.processors;us
+ es:="io.reactivex.rxjava3.annotations,io.reactivex.rxjava3.core,org.r
+ eactivestreams";version="3.1.12",io.reactivex.rxjava3.schedulers;uses
+ :="io.reactivex.rxjava3.core";version="3.1.12",io.reactivex.rxjava3.s
+ ubjects;uses:="io.reactivex.rxjava3.annotations,io.reactivex.rxjava3.
+ core,io.reactivex.rxjava3.disposables";version="3.1.12",io.reactivex.
+ rxjava3.subscribers;uses:="io.reactivex.rxjava3.core,io.reactivex.rxj
+ ava3.disposables,io.reactivex.rxjava3.observers,org.reactivestreams";
+ version="3.1.12"
+Import-Package: io.reactivex.rxjava3.annotations,io.reactivex.rxjava3.
+ functions,org.reactivestreams;version="[1.0,2)"
+Multi-Release: true
+Private-Package: io.reactivex.rxjava3.internal.disposables,io.reactive
+ x.rxjava3.internal.functions,io.reactivex.rxjava3.internal.fuseable,i
+ o.reactivex.rxjava3.internal.jdk8,io.reactivex.rxjava3.internal.obser
+ vers,io.reactivex.rxjava3.internal.operators.completable,io.reactivex
+ .rxjava3.internal.operators.flowable,io.reactivex.rxjava3.internal.op
+ erators.maybe,io.reactivex.rxjava3.internal.operators.mixed,io.reacti
+ vex.rxjava3.internal.operators.observable,io.reactivex.rxjava3.intern
+ al.operators.parallel,io.reactivex.rxjava3.internal.operators.single,
+ io.reactivex.rxjava3.internal.queue,io.reactivex.rxjava3.internal.sch
+ edulers,io.reactivex.rxjava3.internal.subscribers,io.reactivex.rxjava
+ 3.internal.subscriptions,io.reactivex.rxjava3.internal.util
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+Tool: Bnd-6.4.0.202211291949
+

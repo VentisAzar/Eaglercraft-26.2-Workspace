@@ -1,0 +1,44 @@
+{
+  "mappings": {
+    "com/seibel/distanthorizons/neoforge/mixins/client/MixinChunkSectionsToRender": {
+      "renderGroup": "Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;renderGroup(Lnet/minecraft/client/renderer/chunk/ChunkSectionLayerGroup;Lcom/mojang/blaze3d/textures/GpuSampler;)V"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/client/MixinClientPacketListener": {
+      "handleLogin": "Lnet/minecraft/client/multiplayer/ClientPacketListener;handleLogin(Lnet/minecraft/network/protocol/game/ClientboundLoginPacket;)V",
+      "close": "Lnet/minecraft/client/multiplayer/ClientPacketListener;close()V"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/client/MixinFogRenderer": {
+      "Lnet/minecraft/client/renderer/fog/FogData;renderDistanceEnd:F": "Lnet/minecraft/client/renderer/fog/FogData;renderDistanceEnd:F",
+      "setupFog": "Lnet/minecraft/client/renderer/fog/FogRenderer;setupFog(Lnet/minecraft/client/Camera;ILnet/minecraft/client/DeltaTracker;FLnet/minecraft/client/multiplayer/ClientLevel;)Lnet/minecraft/client/renderer/fog/FogData;"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/client/MixinGameRenderer": {
+      "Lcom/mojang/blaze3d/systems/RenderSystem;setProjectionMatrix(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lcom/mojang/blaze3d/ProjectionType;)V": "Lcom/mojang/blaze3d/systems/RenderSystem;setProjectionMatrix(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lcom/mojang/blaze3d/ProjectionType;)V",
+      "renderLevel": "Lnet/minecraft/client/renderer/GameRenderer;renderLevel(Lnet/minecraft/client/DeltaTracker;)V"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/client/MixinLightTexture": {
+      "render(Lnet/minecraft/client/renderer/state/LightmapRenderState;)V": "Lnet/minecraft/client/renderer/Lightmap;render(Lnet/minecraft/client/renderer/state/LightmapRenderState;)V"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/client/MixinMain": {
+      "main([Ljava/lang/String;)V": "Lnet/minecraft/client/main/Main;main([Ljava/lang/String;)V"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/client/MixinOptionsScreen": {
+      "init": "Lnet/minecraft/client/gui/screens/options/OptionsScreen;init()V"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/server/MixinChunkMap": {
+      "save": "Lnet/minecraft/server/level/ChunkMap;save(Lnet/minecraft/world/level/chunk/ChunkAccess;)Z"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/server/MixinLevelTicks": {
+      "schedule": "Lnet/minecraft/world/ticks/LevelTicks;schedule(Lnet/minecraft/world/ticks/ScheduledTick;)V"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/server/MixinServerLevelStructureManager": {
+      "structureManager": "Lnet/minecraft/server/level/ServerLevel;structureManager()Lnet/minecraft/world/level/StructureManager;"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/server/MixinServerPlayer": {
+      "teleport": "Lnet/minecraft/server/level/ServerPlayer;teleport(Lnet/minecraft/world/level/portal/TeleportTransition;)Lnet/minecraft/server/level/ServerPlayer;",
+      "setServerLevel": "Lnet/minecraft/server/level/ServerPlayer;setServerLevel(Lnet/minecraft/server/level/ServerLevel;)V"
+    },
+    "com/seibel/distanthorizons/neoforge/mixins/server/MixinTracingExecutor": {
+      "forName(Ljava/lang/String;)Ljava/util/concurrent/Executor;": "Lnet/minecraft/TracingExecutor;forName(Ljava/lang/String;)Ljava/util/concurrent/Executor;"
+    }
+  }
+}

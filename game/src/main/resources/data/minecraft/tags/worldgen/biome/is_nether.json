@@ -4,6 +4,14 @@
     "minecraft:soul_sand_valley",
     "minecraft:crimson_forest",
     "minecraft:warped_forest",
-    "minecraft:basalt_deltas"
+    "minecraft:basalt_deltas",
+    "incendium:withered_forest",
+    "incendium:weeping_valley",
+    "incendium:volcanic_deltas",
+    "incendium:toxic_heap",
+    "incendium:quartz_flats",
+    "incendium:inverted_forest",
+    "incendium:infernal_dunes",
+    "incendium:ash_barrens"
   ]
 }

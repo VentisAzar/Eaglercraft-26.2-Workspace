@@ -1,0 +1,65 @@
+
+{
+  "type": "minecraft:cache",
+  "input": {
+	"type": "minecraft:spline",
+	"spline": {
+	  "coordinate": {
+		"type": "add",
+		"left": {
+		  "type": "add",
+		  "left": {
+			"type": "minecraft:spline",
+			"spline": {
+			  "coordinate": {
+			    "type": "gradient",
+			    "axis": "y",
+			    "tiling": "clamp_to_edge",
+				"from_coordinate": -64,
+				"to_coordinate": 512,
+				"from_value": 1.55,
+				"to_value": -2.55
+			  },
+			  "points": [
+				{
+				  "location": -0.001,
+				  "value": -0.001,
+				  "derivative": 1
+				},
+				{
+				  "location": 0.001,
+				  "value": -0.001,
+				  "derivative": 0.4
+				},
+				{
+				  "location": 1.0,
+				  "value": 1.0,
+				  "derivative": 1
+				}
+			  ]
+			}
+		  },
+		  "right": "lithosphere:topography_final" 
+		},
+		"right": -0.1
+	  },
+	  "points": [
+		{
+		  "location": -0.001,
+		  "value": 0.0,
+		  "derivative": 1
+		},
+		{
+		  "location": 0.001,
+		  "value": 0.0,
+		  "derivative": 0.6
+		},
+		{
+		  "location": 2.0,
+		  "value": 1.1,
+		  "derivative": 0.6
+		}
+	  ]
+	}
+  }
+}

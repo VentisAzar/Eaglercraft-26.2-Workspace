@@ -1,0 +1,93 @@
+package mezz.jei.common.config;
+
+import java.util.List;
+import net.mezzdev.config.api.value.IConfigValue;
+
+public interface IClientConfig {
+   int minRecipeGuiWidth = 198;
+   int minRecipeGuiHeight = 175;
+   int defaultRecipeGuiHeight = 350;
+   boolean defaultCenterSearchBar = false;
+
+   IConfigValue<SearchBarPosition> searchBarPosition();
+
+   IConfigValue<Integer> maxRecipeGuiHeight();
+
+   IConfigValue<Integer> recipeGuiWidth();
+
+   IConfigValue<Integer> maxRecipeGuiColumns();
+
+   IConfigValue<RecipeGuiNavigationMode> recipeGuiNavigationMode();
+
+   IConfigValue<Boolean> toastReflowEnabled();
+
+   IConfigValue<Boolean> compactInventoryEffects();
+
+   IConfigValue<GiveMode> giveMode();
+
+   IConfigValue<Boolean> cheatToHotbarUsingHotkeysEnabled();
+
+   IConfigValue<Boolean> showHiddenIngredients();
+
+   IConfigValue<BookmarkAddPosition> bookmarkAddPosition();
+
+   IConfigValue<Boolean> bookmarkOutputAsRecipe();
+
+   IConfigValue<Boolean> bookmarkTooltipPreviewEnabled();
+
+   IConfigValue<Boolean> bookmarkTooltipIngredientsEnabled();
+
+   IConfigValue<Boolean> holdShiftToShowBookmarkTooltipFeaturesEnabled();
+
+   IConfigValue<Boolean> dragToRearrangeBookmarksEnabled();
+
+   IConfigValue<Boolean> lookupHistoryEnabled();
+
+   IConfigValue<Integer> maxLookupHistoryRows();
+
+   IConfigValue<Integer> maxLookupHistoryColumns();
+
+   IConfigValue<Integer> maxLookupHistoryIngredients();
+
+   IConfigValue<HistoryDisplaySide> lookupHistoryDisplaySide();
+
+   IConfigValue<Boolean> ingredientsSummaryEnabled();
+
+   IConfigValue<Boolean> showTagRecipesEnabled();
+
+   IConfigValue<Boolean> lowMemorySlowSearchEnabled();
+
+   IConfigValue<Boolean> catchRenderErrorsEnabled();
+
+   IConfigValue<Boolean> recipeSyncWarningEnabled();
+
+   IConfigValue<Boolean> lookupFluidContentsEnabled();
+
+   IConfigValue<Boolean> lookupBlockTagsEnabled();
+
+   IConfigValue<Boolean> showCreativeTabNamesEnabled();
+
+   IConfigValue<Boolean> guiResizeEnabled();
+
+   IConfigValue<Integer> dragDelayMs();
+
+   IConfigValue<Boolean> smoothScrollingEnabled();
+
+   IConfigValue<Integer> smoothScrollRate();
+
+   IConfigValue<Boolean> searchCompletionEnabled();
+
+   IConfigValue<Integer> maxSearchCompletionRows();
+
+   IConfigValue<Boolean> recipeSlotCyclingEnabled();
+
+   IConfigValue<List<IngredientSortStage>> ingredientSorterStages();
+
+   IConfigValue<Boolean> recipeSortingBookmarksEnabled();
+
+   IConfigValue<Boolean> recipeSortingCraftableEnabled();
+
+   IConfigValue<Boolean> tagContentTooltipEnabled();
+
+   IConfigValue<Boolean> hideSingleTagContentTooltipEnabled();
+}

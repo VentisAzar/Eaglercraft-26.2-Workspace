@@ -1,0 +1,38 @@
+package glitchcore.network;
+
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
+
+public final class PacketHandler {
+   private final Identifier channelName;
+
+   public PacketHandler(Identifier channelName) {
+      this.channelName = channelName;
+      this.init();
+   }
+
+   public void register(Identifier name, CustomPacket<?> packet) {
+      throw new UnsupportedOperationException();
+   }
+
+   public <T extends CustomPacket<T>> void sendToPlayer(T data, ServerPlayer player) {
+      throw new UnsupportedOperationException();
+   }
+
+   public <T extends CustomPacket<T>> void sendToAll(T data, MinecraftServer server) {
+      throw new UnsupportedOperationException();
+   }
+
+   public <T extends CustomPacket<T>> void sendToHandler(T data, ServerConfigurationPacketListenerImpl handler) {
+      throw new UnsupportedOperationException();
+   }
+
+   public <T extends CustomPacket<T>> void sendToServer(T data) {
+      throw new UnsupportedOperationException();
+   }
+
+   private void init() {
+   }
+}

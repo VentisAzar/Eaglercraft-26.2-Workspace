@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cinderscapes:rose_quartz_block",
+  "result": {
+    "id": "cinderscapes:rose_quartz_pillar"
+  }
+}

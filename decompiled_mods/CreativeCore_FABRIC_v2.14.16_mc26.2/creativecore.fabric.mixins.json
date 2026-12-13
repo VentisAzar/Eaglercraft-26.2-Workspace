@@ -1,0 +1,20 @@
+{
+    "required": true,
+    "package": "team.creative.creativecore.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "refmap": "creativecore.mixins.refmap.json",
+    "mixins": [
+        "ArgumentTypeInfosAccessor",
+        "ConnectionMixin",
+        "GameRendererMixin",
+        "ModNioResourcePackAccessor",
+        "PlayerListMixin",
+        "ServerConfigurationPacketListenerImplMixin",
+        "ServerCommonPacketListenerImplAccessor"
+    ],
+    "client": [
+        "ClientConfigurationPacketListenerImplMixin",
+        "AbstractContainerScreenMixin"
+    ],
+    "minVersion": "0.8"
+}

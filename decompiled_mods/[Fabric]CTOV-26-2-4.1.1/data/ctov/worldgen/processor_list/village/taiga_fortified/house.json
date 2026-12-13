@@ -1,0 +1,174 @@
+{
+    "processors": [
+        {
+            "processor_type":"minecraft:rule",
+            "rules": [
+                {
+                    "position_predicate":{
+                        "predicate_type": "always_true"
+                    },
+                    "input_predicate": {
+                        "predicate_type": "random_block_match",
+                        "block": "minecraft:deepslate_bricks",
+                        "probability": 0.3
+                    },
+                    "location_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "output_state": {
+                        "Name": "minecraft:cracked_deepslate_bricks"
+                    }
+                }
+            ]
+        },
+        {
+            "processor_type":"minecraft:rule",
+            "rules": [
+                {
+                    "position_predicate":{
+                        "predicate_type": "always_true"
+                    },
+                    "input_predicate": {
+                        "predicate_type": "random_block_match",
+                        "block": "minecraft:deepslate_tiles",
+                        "probability": 0.3
+                    },
+                    "location_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "output_state": {
+                        "Name": "minecraft:cracked_deepslate_tiles"
+                    }
+                }
+            ]
+        },
+        {
+            "processor_type":"minecraft:rule",
+            "rules": 
+            [
+                {
+                    "position_predicate":{
+                        "predicate_type": "always_true"
+                    },
+                    "input_predicate": {
+                        "predicate_type": "random_block_match",
+                        "block": "minecraft:spruce_planks",
+                        "probability": 0.3
+                    },
+                    "location_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "output_state": {
+                        "Name": "minecraft:stripped_spruce_log",
+                        "Properties": {
+                            "axis":"y"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "processor_type":"minecraft:rule",
+            "rules": [
+                {
+                    "position_predicate":{
+                        "predicate_type": "always_true"
+                    },
+                    "input_predicate": {
+                        "predicate_type": "random_block_match",
+                        "block": "minecraft:allium",
+                        "probability": 0.2
+                    },
+                    "location_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "output_state": {
+                        "Name": "minecraft:poppy"
+                    }
+                },
+                {
+                    "position_predicate":{
+                        "predicate_type": "always_true"
+                    },
+                    "input_predicate": {
+                        "predicate_type": "random_block_match",
+                        "block": "minecraft:allium",
+                        "probability": 0.2
+                    },
+                    "location_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "output_state": {
+                        "Name": "minecraft:dandelion"
+                    }
+                },
+                {
+                    "position_predicate":{
+                        "predicate_type": "always_true"
+                    },
+                    "input_predicate": {
+                        "predicate_type": "random_block_match",
+                        "block": "minecraft:allium",
+                        "probability": 0.2
+                    },
+                    "location_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "output_state": {
+                        "Name": "minecraft:orange_tulip"
+                    }
+                },
+                {
+                    "position_predicate":{
+                        "predicate_type": "always_true"
+                    },
+                    "input_predicate": {
+                        "predicate_type": "random_block_match",
+                        "block": "minecraft:allium",
+                        "probability": 0.2
+                    },
+                    "location_predicate": {
+                        "predicate_type": "always_true"
+                    },
+                    "output_state": {
+                        "Name": "minecraft:cornflower"
+                    }
+                }
+            ]
+        },
+        {
+            "processor_type": "lithostitched:apply_random",
+            "mode": "per_piece",
+            "processor_lists": [
+                {
+                    "weight": 1,
+                    "data": "minecraft:empty"
+                },
+                {
+                    "weight": 1,
+                    "data": {
+                        "processors": [
+                            {
+                                "processor_type": "ctov:modular_compat",
+                                "modid": "natures_spirit",
+                                "reference": "ctov:village/taiga/house_larch"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "weight": 1,
+                    "data": {
+                        "processors": [
+                            {
+                                "processor_type": "ctov:modular_compat",
+                                "modid": "natures_spirit",
+                                "reference": "ctov:village/taiga/house_cedar"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

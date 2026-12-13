@@ -1,0 +1,48 @@
+{
+    "pack": {
+        "pack_format": 48,
+        "id": "structory_towers",
+        "supported_formats": [
+            48,
+            107
+        ],
+        "min_format": 48,
+        "max_format": [107, 1],
+        "description": [
+            {
+                "text": "Structory: Towers",
+                "color": "#28d3ab"
+            },
+            {
+                "text": "\nCreated by ",
+                "color": "gray"
+            },
+            {
+                "text": "Stardust Labs",
+                "color": "#683edd"
+            }
+        ]
+    },
+    "overlays": {
+        "entries": [
+            {
+                "formats": [
+                    71,
+                    107
+                ],
+                "min_format": 71,
+                "max_format": [107, 1],
+                "directory": "1-21-5-overlay"
+            },
+            {
+                "formats": [
+                    94,
+                    107
+                ],
+                "min_format": [94, 1],
+                "max_format": [107, 1],
+                "directory": "1-21-11-overlay"
+            }
+        ]
+    }
+}

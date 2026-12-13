@@ -1,0 +1,83 @@
+{
+	"type": "lithostitched:add_template_pool_elements",
+	"fabric:load_conditions": {
+		"condition": "fabric:all_mods_loaded",
+		"values": [
+			"morevillagers"
+		]
+	},
+	"neoforge:conditions": [
+		{
+			"type": "neoforge:mod_loaded",
+			"modid": "morevillagers"
+		}
+	],
+	"template_pools": "ctov:village/swamp/house",
+	"elements": [
+		{
+			"weight": 5,
+			"element": {
+				"element_type": "lithostitched:limited",
+				"delegate": {
+					"element_type": "minecraft:single_pool_element",
+					"projection": "rigid",
+					"processors": "ctov:village/swamp/house",
+					"location":"ctov:village/swamp/jobsite/engineer"
+				},
+				"limit": 1
+			}
+		},
+		{
+			"weight": 5,
+			"element": {
+				"element_type": "lithostitched:limited",
+				"delegate": {
+					"element_type": "minecraft:single_pool_element",
+					"projection": "rigid",
+					"processors": "ctov:village/swamp/house",
+					"location":"ctov:village/swamp/jobsite/garden"
+				},
+				"limit": 1
+			}
+		},
+		{
+			"weight": 5,
+			"element": {
+				"element_type": "lithostitched:limited",
+				"delegate": {
+					"element_type": "minecraft:single_pool_element",
+					"projection": "rigid",
+					"processors": "ctov:village/swamp/house",
+					"location":"ctov:village/swamp/jobsite/hunter"
+				},
+				"limit": 1
+			}
+		},
+		{
+			"weight": 5,
+			"element": {
+				"element_type": "lithostitched:limited",
+				"delegate": {
+					"element_type": "minecraft:single_pool_element",
+					"projection": "rigid",
+					"processors": "ctov:village/swamp/house",
+					"location":"ctov:village/swamp/jobsite/oceanographer"
+				},
+				"limit": 1
+			}
+		},
+		{
+			"weight": 5,
+			"element": {
+				"element_type": "lithostitched:limited",
+				"delegate": {
+					"element_type": "minecraft:single_pool_element",
+					"projection": "rigid",
+					"processors": "ctov:village/swamp/house",
+					"location":"ctov:village/swamp/jobsite/woodworker"
+				},
+				"limit": 1
+			}
+		}
+	]
+}

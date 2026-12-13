@@ -1,0 +1,19 @@
+package net.caffeinemc.mods.sodium.mixin.features.gui.hooks.settings;
+
+import net.caffeinemc.mods.sodium.client.gui.VideoSettingsScreen;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.options.OptionsScreen;
+import org.spongepowered.asm.mixin.Dynamic;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(OptionsScreen.class)
+public class OptionsScreenMixin {
+   @Inject(method = "lambda$init$3", require = 1, at = @At("HEAD"), cancellable = true)
+   @Dynamic
+   private void open(CallbackInfoReturnable<Screen> ci) {
+      ci.setReturnValue(VideoSettingsScreen.createScreen((Screen)this));
+   }
+}

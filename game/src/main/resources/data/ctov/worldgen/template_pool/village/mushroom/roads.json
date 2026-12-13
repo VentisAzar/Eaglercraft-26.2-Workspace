@@ -1,0 +1,68 @@
+{
+	"fallback": "ctov:village/mushroom/terminator",
+	"elements": [
+		{
+			"weight": 4,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "terrain_matching",
+				"processors": "ctov:village/mushroom/road",
+				"location": "ctov:village/mushroom/roads/straight"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "terrain_matching",
+				"processors": "ctov:village/mushroom/road",
+				"location": "ctov:village/mushroom/roads/corner_1"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "terrain_matching",
+				"processors": "ctov:village/mushroom/road",
+				"location": "ctov:village/mushroom/roads/corner_2"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "terrain_matching",
+				"processors": "ctov:village/mushroom/road",
+				"location": "ctov:village/mushroom/roads/t_1"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "terrain_matching",
+				"processors": "ctov:village/mushroom/road",
+				"location": "ctov:village/mushroom/roads/t_2"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "terrain_matching",
+				"processors": "ctov:village/mushroom/road",
+				"location": "ctov:village/mushroom/roads/t_3"
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "terrain_matching",
+				"processors": "ctov:village/mushroom/road",
+				"location": "ctov:village/mushroom/roads/crossroad"
+			}
+		}
+	]
+}

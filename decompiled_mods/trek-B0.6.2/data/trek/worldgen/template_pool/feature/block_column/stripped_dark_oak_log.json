@@ -1,0 +1,23 @@
+{
+  "name": "stripped_dark_oak_log",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "projection": "rigid",
+        "feature": {
+          "feature": "trek:block_column/stripped_dark_oak_log",
+          "placement": [
+            {
+              "type": "minecraft:random_offset",
+              "xz_spread": 0,
+              "y_spread": -1
+            }
+          ]
+        }
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "trek:feature/block_column/stripped_dark_oak_log"
+}

@@ -1,0 +1,1018 @@
+{
+    "type": "minecraft:sequence",
+    "features": [
+		{
+		  "feature": {
+			    "type": "minecraft:disk",
+				"half_height": 3,
+				"radius": {
+				  "type": "minecraft:uniform",
+				  "max_inclusive": 6,
+				  "min_inclusive": 4
+				},
+				"state_provider": {
+				  "type": "minecraft:rule_based",
+				  "fallback": {
+					"type": "minecraft:simple",
+					"state": {
+					  "id": "minecraft:light",
+					  "properties": {
+						"level": "0",
+						"waterlogged": "true"
+					  }
+					}
+				  },
+				  "rules": [
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:light"
+						],
+						"offset": [
+						  0,
+						  1,
+						  0
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:sulfur"
+							  },
+							  "weight": 300
+							},
+							{
+							  "data": {
+								"id": "minecraft:potent_sulfur",
+								"properties": {
+								  "potent_sulfur_state": "wet"
+								}
+							  },
+							  "weight": 1
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:stone",
+						  "minecraft:dirt",
+						  "minecraft:coarse_dirt",
+						  "minecraft:grass_block",
+						  "minecraft:snow_block",
+						  "minecraft:sand",
+						  "minecraft:red_sand",
+						  "minecraft:calcite",
+						  "minecraft:basalt",
+						  "minecraft:smooth_basalt",
+						  "minecraft:magma_block",
+						  "minecraft:cinnabar",
+						  "minecraft:red_sand"
+						],
+						"offset": [
+						  0,
+						  1,
+						  0
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:calcite"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:air",
+						  "minecraft:snow",
+						  "minecraft:poppy",
+						  "minecraft:wildflowers",
+						  "minecraft:dandelion",
+						  "minecraft:leaf_litter",
+						  "minecraft:short_grass",
+						  "minecraft:short_dry_grass",
+						  "minecraft:fern"
+						],
+						"offset": [
+						  0,
+						  -1,
+						  0
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:calcite"
+							  },
+							  "weight": 100
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:all_of",
+						"predicates": [
+						  {
+							"type": "minecraft:matching_blocks",
+							"blocks": [
+							  "minecraft:air",
+							  "minecraft:snow",
+							  "minecraft:poppy",
+							  "minecraft:wildflowers",
+							  "minecraft:dandelion",
+							  "minecraft:leaf_litter",
+							  "minecraft:short_grass",
+							  "minecraft:short_dry_grass",
+							  "minecraft:fern"
+							],
+							"offset": [
+							  1,
+							  0,
+							  0
+							]
+						  },
+						  {
+							"type": "minecraft:matching_blocks",
+							"blocks": [
+							  "minecraft:potent_sulfur",
+							  "minecraft:magma_block",
+							  "minecraft:air",
+							  "minecraft:snow",
+							  "minecraft:poppy",
+							  "minecraft:wildflowers",
+							  "minecraft:dandelion",
+							  "minecraft:leaf_litter",
+							  "minecraft:short_grass",
+							  "minecraft:short_dry_grass",
+							  "minecraft:fern",
+							  "minecraft:light",
+							  "minecraft:sulfur"
+							],
+							"offset": [
+							  -1,
+							  0,
+							  0
+							]
+						  }
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:sulfur"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:all_of",
+						"predicates": [
+						  {
+							"type": "minecraft:matching_blocks",
+							"blocks": [
+							  "minecraft:air",
+							  "minecraft:snow",
+							  "minecraft:poppy",
+							  "minecraft:wildflowers",
+							  "minecraft:dandelion",
+							  "minecraft:leaf_litter",
+							  "minecraft:short_grass",
+							  "minecraft:short_dry_grass",
+							  "minecraft:fern"
+							],
+							"offset": [
+							  0,
+							  0,
+							  1
+							]
+						  },
+						  {
+							"type": "minecraft:matching_blocks",
+							"blocks": [
+							  "minecraft:potent_sulfur",
+							  "minecraft:magma_block",
+							  "minecraft:air",
+							  "minecraft:snow",
+							  "minecraft:poppy",
+							  "minecraft:wildflowers",
+							  "minecraft:dandelion",
+							  "minecraft:leaf_litter",
+							  "minecraft:short_grass",
+							  "minecraft:short_dry_grass",
+							  "minecraft:fern",
+							  "minecraft:light",
+							  "minecraft:sulfur"
+							],
+							"offset": [
+							  0,
+							  0,
+							  -1
+							]
+						  }
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:sulfur"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:all_of",
+						"predicates": [
+						  {
+							"type": "minecraft:matching_blocks",
+							"blocks": [
+							  "minecraft:air",
+							  "minecraft:snow",
+							  "minecraft:poppy",
+							  "minecraft:wildflowers",
+							  "minecraft:dandelion",
+							  "minecraft:leaf_litter",
+							  "minecraft:short_grass",
+							  "minecraft:short_dry_grass",
+							  "minecraft:fern"
+							],
+							"offset": [
+							  -1,
+							  0,
+							  0
+							]
+						  },
+						  {
+							"type": "minecraft:matching_blocks",
+							"blocks": [
+							  "minecraft:potent_sulfur",
+							  "minecraft:magma_block",
+							  "minecraft:air",
+							  "minecraft:snow",
+							  "minecraft:poppy",
+							  "minecraft:wildflowers",
+							  "minecraft:dandelion",
+							  "minecraft:leaf_litter",
+							  "minecraft:short_grass",
+							  "minecraft:short_dry_grass",
+							  "minecraft:fern",
+							  "minecraft:light",
+							  "minecraft:sulfur"
+							],
+							"offset": [
+							  1,
+							  0,
+							  0
+							]
+						  }
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:sulfur"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:all_of",
+						"predicates": [
+						  {
+							"type": "minecraft:matching_blocks",
+							"blocks": [
+							  "minecraft:air",
+							  "minecraft:snow",
+							  "minecraft:poppy",
+							  "minecraft:wildflowers",
+							  "minecraft:dandelion",
+							  "minecraft:leaf_litter",
+							  "minecraft:short_grass",
+							  "minecraft:short_dry_grass",
+							  "minecraft:fern"
+							],
+							"offset": [
+							  0,
+							  0,
+							  -1
+							]
+						  },
+						  {
+							"type": "minecraft:matching_blocks",
+							"blocks": [
+							  "minecraft:potent_sulfur",
+							  "minecraft:magma_block",
+							  "minecraft:air",
+							  "minecraft:snow",
+							  "minecraft:poppy",
+							  "minecraft:wildflowers",
+							  "minecraft:dandelion",
+							  "minecraft:leaf_litter",
+							  "minecraft:short_grass",
+							  "minecraft:short_dry_grass",
+							  "minecraft:fern",
+							  "minecraft:light",
+							  "minecraft:sulfur"
+							],
+							"offset": [
+							  0,
+							  0,
+							  1
+							]
+						  }
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:sulfur"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:stone",
+						  "minecraft:dirt",
+						  "minecraft:coarse_dirt",
+						  "minecraft:grass_block",
+						  "minecraft:snow_block",
+						  "minecraft:sand",
+						  "minecraft:red_sand",
+						  "minecraft:gravel",
+						  "minecraft:stone"
+						],
+						"offset": [
+						  1,
+						  0,
+						  0
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:calcite"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:stone",
+						  "minecraft:dirt",
+						  "minecraft:coarse_dirt",
+						  "minecraft:grass_block",
+						  "minecraft:snow_block",
+						  "minecraft:sand",
+						  "minecraft:red_sand",
+						  "minecraft:gravel",
+						  "minecraft:stone"
+						],
+						"offset": [
+						  0,
+						  0,
+						  1
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:calcite"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:stone",
+						  "minecraft:dirt",
+						  "minecraft:coarse_dirt",
+						  "minecraft:grass_block",
+						  "minecraft:snow_block",
+						  "minecraft:sand",
+						  "minecraft:red_sand",
+						  "minecraft:gravel",
+						  "minecraft:stone"
+						],
+						"offset": [
+						  -1,
+						  0,
+						  0
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:calcite"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:stone",
+						  "minecraft:dirt",
+						  "minecraft:coarse_dirt",
+						  "minecraft:grass_block",
+						  "minecraft:snow_block",
+						  "minecraft:sand",
+						  "minecraft:red_sand",
+						  "minecraft:gravel",
+						  "minecraft:stone"
+						],
+						"offset": [
+						  0,
+						  0,
+						  -1
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:calcite"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:calcite"
+						],
+						"offset": [
+						  1,
+						  0,
+						  0
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:cinnabar"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:calcite"
+						],
+						"offset": [
+						  0,
+						  0,
+						  1
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:cinnabar"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:calcite"
+						],
+						"offset": [
+						  -1,
+						  0,
+						  0
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:cinnabar"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:calcite"
+						],
+						"offset": [
+						  0,
+						  0,
+						  -1
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:cinnabar"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:cinnabar"
+						],
+						"offset": [
+						  1,
+						  0,
+						  0
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:sulfur"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:cinnabar"
+						],
+						"offset": [
+						  0,
+						  0,
+						  1
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:sulfur"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:cinnabar"
+						],
+						"offset": [
+						  -1,
+						  0,
+						  0
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:sulfur"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:cinnabar"
+						],
+						"offset": [
+						  0,
+						  0,
+						  -1
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:sulfur"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					},
+					{
+					  "if_true": {
+						"type": "minecraft:matching_blocks",
+						"blocks": [
+						  "minecraft:sulfur"
+						],
+						"offset": [
+						  0,
+						  1,
+						  0
+						]
+					  },
+					  "then": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:sulfur"
+							  },
+							  "weight": 90
+							}
+						  ]
+					  }
+					}
+				  ]
+				},
+				"target": {
+				  "type": "minecraft:matching_blocks",
+				  "blocks": [
+					"minecraft:gravel",
+					"minecraft:stone",
+					"minecraft:dirt",
+					"minecraft:coarse_dirt",
+					"minecraft:grass_block",
+					"minecraft:snow_block",
+					"minecraft:sand",
+					"minecraft:red_sand",
+					"minecraft:calcite",
+					"minecraft:basalt",
+					"minecraft:smooth_basalt",
+					"minecraft:sulfur",
+					"minecraft:cinnabar",
+					"minecraft:red_sand"
+				  ]
+				}
+			},
+			"placement": [
+			  {
+			    "type": "minecraft:count",
+			    "count": 25
+			  },
+			  {
+			    "type": "minecraft:offset",
+			    "x": {
+			  	  "type": "minecraft:trapezoid",
+			  	  "max": 10,
+				  "min": -10,
+				  "plateau": 0
+				},
+			    "z": {
+			  	  "type": "minecraft:trapezoid",
+			  	  "max": 10,
+				  "min": -10,
+				  "plateau": 0
+				},
+				"y": {
+				  "type": "minecraft:trapezoid",
+				  "max": 2,
+				  "min": -2,
+				  "plateau": 0
+				}
+			  }
+			]
+		},
+      {
+        "feature": {
+		    "type": "minecraft:sequence",
+			"features": [
+			  {
+				"feature": {
+				    "type": "minecraft:disk",
+					"half_height": 3,
+					"radius": 2,
+					"state_provider": {
+					  "type": "minecraft:weighted",
+					  "entries": [
+					    {
+					  	  "data": {
+					  	    "id": "minecraft:sulfur"
+						  },
+						  "weight": 1
+					    }
+					  ]
+					},
+					"target": {
+					  "type": "minecraft:matching_blocks",
+					  "blocks": [
+						"minecraft:air",
+					    "minecraft:snow",
+						"minecraft:poppy",
+						"minecraft:wildflowers",
+						"minecraft:dandelion",
+						"minecraft:leaf_litter",
+						"minecraft:short_grass",
+						"minecraft:short_dry_grass",
+						"minecraft:fern",
+						"minecraft:light"
+					  ]
+					}
+				},
+				"placement": [
+				  {
+					"type": "minecraft:offset",
+					"x": 0,
+					"z": 0,
+					"y": -2
+				  }
+				]
+			  },
+			  {
+				"feature": {
+				    "type": "minecraft:disk",
+					"half_height": 2,
+					"radius": 1,
+					"state_provider": {
+					  "type": "minecraft:simple",
+					  "state": {
+						"id": "minecraft:sulfur"
+					  }
+					},
+					"target": {
+					  "type": "minecraft:matching_blocks",
+					  "blocks": [
+						"minecraft:air",
+						"minecraft:snow",
+						"minecraft:poppy",
+						"minecraft:wildflowers",
+						"minecraft:dandelion",
+						"minecraft:leaf_litter",
+						"minecraft:short_grass",
+						"minecraft:short_dry_grass",
+						"minecraft:fern",
+						"minecraft:light"
+					  ]
+					}
+				},
+				"placement": []
+			  },
+			  {
+				"feature": {
+				    "type": "minecraft:block_column",
+					"allowed_placement": {
+					  "type": "minecraft:matching_blocks",
+					  "blocks": [
+						"minecraft:cinnabar",
+						"minecraft:calcite",
+						"minecraft:gravel",
+						"minecraft:grass_block",
+						"minecraft:snow_block",
+						"minecraft:sand",
+						"minecraft:red_sand",
+						"minecraft:dirt",
+						"minecraft:coarse_dirt",
+						"minecraft:stone",
+						"minecraft:light",
+						"minecraft:sulfur"
+					  ]
+					},
+					"direction": "down",
+					"layers": [
+					  {
+						"height": {
+						  "type": "minecraft:weighted_list",
+						  "distribution": [
+							{
+							  "data": {
+								"type": "minecraft:uniform",
+								"max_inclusive": 2,
+								"min_inclusive": 1
+							  },
+							  "weight": 30
+							},
+							{
+							  "data": {
+								"type": "minecraft:uniform",
+								"max_inclusive": 3,
+								"min_inclusive": 1
+							  },
+							  "weight": 20
+							},
+							{
+							  "data": {
+								"type": "minecraft:uniform",
+								"max_inclusive": 4,
+								"min_inclusive": 1
+							  },
+							  "weight": 10
+							}
+						  ]
+						},
+						"provider": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:light",
+								"properties": {
+								  "level": "0",
+								  "waterlogged": "true"
+								}
+							  },
+							  "weight": 1
+							}
+						  ]
+						}
+					  },
+					  {
+						"height": {
+						  "type": "minecraft:weighted_list",
+						  "distribution": [
+							{
+							  "data": {
+								"type": "minecraft:uniform",
+								"max_inclusive": 1,
+								"min_inclusive": 1
+							  },
+							  "weight": 50
+							}
+						  ]
+						},
+						"provider": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:potent_sulfur",
+								"properties": {
+								  "potent_sulfur_state": "wet"
+								}
+							  },
+							  "weight": 1
+							}
+						  ]
+						}
+					  },
+					  {
+						"height": {
+						  "type": "minecraft:weighted_list",
+						  "distribution": [
+							{
+							  "data": {
+								"type": "minecraft:uniform",
+								"max_inclusive": 3,
+								"min_inclusive": 1
+							  },
+							  "weight": 50
+							}
+						  ]
+						},
+						"provider": {
+						  "type": "minecraft:weighted",
+						  "entries": [
+							{
+							  "data": {
+								"id": "minecraft:magma_block"
+							  },
+							  "weight": 1
+							}
+						  ]
+						}
+					  }
+					],
+					"prioritize_tip": false
+				},
+				"placement": [
+				  {
+					"type": "minecraft:offset",
+					"x": 0,
+					"z": 0,
+					"y": 2
+				  }
+				]
+			  }
+			]
+        },
+        "placement": [
+		  {
+		    "type": "minecraft:count",
+		    "count": {
+			  "type": "minecraft:uniform",
+			  "max_inclusive": 4,
+			  "min_inclusive": 2
+			}
+		  },
+		  {
+		    "type": "minecraft:offset",
+		    "x": {
+		  	  "type": "minecraft:trapezoid",
+		  	  "max": 7,
+			  "min": -7,
+			  "plateau": 0
+			},
+		    "z": {
+		  	  "type": "minecraft:trapezoid",
+		  	  "max": 7,
+			  "min": -7,
+			  "plateau": 0
+			},
+			"y": 0
+		  },
+          {
+            "type": "minecraft:environment_scan",
+            "direction_of_search": "down",
+            "max_steps": 10,
+            "target_condition": {
+              "type": "minecraft:solid"
+            }
+          },
+		  {
+		    "type": "minecraft:offset",
+		    "x": 0,
+		    "z": 0,
+			"y": {
+			  "type": "minecraft:uniform",
+			  "max_inclusive": 1,
+			  "min_inclusive": 0
+			}
+		  }
+        ]
+      }
+    ]
+}

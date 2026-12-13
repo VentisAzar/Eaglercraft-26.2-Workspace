@@ -1,0 +1,22 @@
+{
+  "type": "cinderscapes:vegetation",
+  "config": {
+    "placeable_states": [
+      {
+        "Name": "minecraft:netherrack"
+      }
+    ],
+    "replaceable_states": [],
+    "vegetation_state": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "cinderscapes:crystinium"
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

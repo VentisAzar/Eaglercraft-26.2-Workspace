@@ -1,0 +1,37 @@
+{
+  "feature": "cinderscapes:quartz_cavern/polypite_quartz",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 128
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "below_top": 10
+        },
+        "min_inclusive": {
+          "above_bottom": 10
+        }
+      }
+    },
+    {
+      "type": "minecraft:random_offset",
+      "xz_spread": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 15,
+        "min_inclusive": 9
+      },
+      "y_spread": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 7,
+        "min_inclusive": 4
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

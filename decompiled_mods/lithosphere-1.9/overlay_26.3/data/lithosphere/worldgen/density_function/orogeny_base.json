@@ -1,0 +1,14 @@
+
+{
+  "type": "cache",
+  "input": {
+	  "type": "mul",
+	  "left": 0.9,
+	  "right": {
+		"type": "noise",
+		"noise": "lithosphere:orogeny",
+		"xz_scale": 0.05,
+		"y_scale": 0
+	  }
+  }
+}

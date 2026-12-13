@@ -1,0 +1,42 @@
+
+{
+  "type": "cache",
+  "input": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "add",
+          "left": "lithosphere:volcanoes_base",
+          "right": {
+            "type": "mul",
+            "left": 0.4,
+            "right": {
+		      "type": "lithostitched:fast_noise",
+			  "config": "lithosphere:volcanoes_erosion",
+			  "xz_scale": 0.5,
+			  "y_scale": 0,
+			  "shift_x": 1000,
+			  "shift_z": -2000
+			}
+		  }
+		}, 
+        "points": [
+          {
+            "location": 0.6,
+            "value": 0,
+            "derivative": 0
+          },
+          {
+            "location": 0.6001,
+            "value": 0,
+            "derivative": 0.9
+          },
+          {
+			  "location": 2.0,
+            "value": 1,
+            "derivative": 0
+          }
+        ]
+      }
+  }
+}

@@ -1,0 +1,27 @@
+{
+	"type": "lithostitched:add_template_pool_elements",
+	"fabric:load_conditions": {
+		"condition": "fabric:all_mods_loaded",
+		"values": [
+			"incubator"
+		]
+	},
+	"neoforge:conditions": [
+		{
+			"type": "neoforge:mod_loaded",
+			"modid": "incubator"
+		}
+	],
+	"template_pools": "ctov:village/mesa/deco",
+	"elements": [
+		{
+			"weight": 5,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"processors": "ctov:village/mesa/house",
+				"location":"ctov:village/mesa/jobsite/chicken_coop"
+			}
+		}
+	]
+}

@@ -1,0 +1,37 @@
+package com.terraformersmc.cinderscapes.block;
+
+import com.terraformersmc.cinderscapes.init.CinderscapesBlocks;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+import org.jspecify.annotations.NullMarked;
+
+@NullMarked
+public class PottedCrystiniumBlock extends FlowerPotBlock {
+   public PottedCrystiniumBlock(Properties settings) {
+      super(CinderscapesBlocks.CRYSTINIUM, settings);
+   }
+
+   @Environment(EnvType.CLIENT)
+   public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+      double x = pos.getX() + 0.5;
+      double z = pos.getZ() + 0.5;
+      if (random.nextFloat() > 0.8) {
+         level.addParticle(
+            ParticleTypes.FIREWORK,
+            x + random.nextFloat() - 0.5,
+            pos.getY() + random.nextFloat(),
+            z + random.nextFloat() - 0.5,
+            random.nextFloat() * 0.1 - 0.05,
+            random.nextFloat() * 0.1 - 0.05,
+            random.nextFloat() * 0.1 - 0.05
+         );
+      }
+   }
+}

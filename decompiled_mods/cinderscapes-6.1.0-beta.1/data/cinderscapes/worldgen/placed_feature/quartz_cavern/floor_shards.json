@@ -1,0 +1,56 @@
+{
+  "feature": "cinderscapes:quartz_cavern/floor_shards",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": 1,
+            "weight": 1
+          },
+          {
+            "data": 2,
+            "weight": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "cinderscapes:safelist_range_floor",
+      "max_inclusive": {
+        "below_top": 20
+      },
+      "min_inclusive": {
+        "above_bottom": 20
+      },
+      "safelist": [
+        {
+          "Name": "minecraft:netherrack"
+        },
+        {
+          "Name": "minecraft:soul_sand"
+        },
+        {
+          "Name": "minecraft:nether_quartz_ore"
+        },
+        {
+          "Name": "cinderscapes:rose_quartz_ore"
+        },
+        {
+          "Name": "cinderscapes:smoky_quartz_ore"
+        },
+        {
+          "Name": "cinderscapes:sulfur_quartz_ore"
+        },
+        {
+          "Name": "cinderscapes:sulfur_ore"
+        }
+      ]
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

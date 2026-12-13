@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 0.2,
+  "group": "misc",
+  "ingredient": "cinderscapes:sulfur_quartz_ore",
+  "result": {
+    "id": "cinderscapes:sulfur_quartz"
+  }
+}

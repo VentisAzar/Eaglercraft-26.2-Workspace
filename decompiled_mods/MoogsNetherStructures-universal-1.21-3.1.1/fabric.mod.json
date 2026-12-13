@@ -1,0 +1,42 @@
+{
+    "schemaVersion": 1,
+    "id": "mns",
+    "version": "3.1.1",
+    "name": "MoogsNetherStructures",
+    "description": "loads of structures made with vanilla blocks and entities bringing life to your world! Discover loot, enemies, & more along the way!",
+    "authors": [
+      "FinnDog"
+    ],
+    "contributors": [
+      "Phantax"
+    ],
+    "contact": {
+      "homepage": "https://www.curseforge.com/minecraft/mc-mods/mns-moogs-nether-structures",
+      "sources": "https://github.com/FinnSetchell/MoogsNetherStructures2",
+      "issues": "https://github.com/FinnSetchell/MoogsNetherStructures2/issues",
+      "discord": "https://discord.gg/S5nffJbuvA",
+      "ko-fi": "https://ko-fi.com/finndog",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mns-moogs-nether-structures",
+      "modrinth": "https://modrinth.com/mod/mns-moogs-nether-structures"
+    },
+    "license": "GNU Lesser General Public License v3.0",
+    "icon": "assets/mns/icon.png",
+    "environment": "*",
+    "depends": {
+      "fabric-resource-loader-v0": "*",
+      "moogs_structures": ">=3.3.0"
+    },
+    "custom": {
+      "modmenu": {
+        "links": {
+          "mns.releases": "https://github.com/FinnSetchell/MoogsNetherStructures2/releases",
+          "modmenu.discord": "https://discord.gg/S5nffJbuvA",
+          "mns.kofi": "https://ko-fi.com/finndog",
+          "mns.curseforge": "https://www.curseforge.com/minecraft/mc-mods/mns-moogs-nether-structures",
+          "mns.modrinth": "https://modrinth.com/mod/mns-moogs-nether-structures"
+        },
+        "parent": "moogs_structures",
+        "update_checker": true
+      }
+    }
+  }

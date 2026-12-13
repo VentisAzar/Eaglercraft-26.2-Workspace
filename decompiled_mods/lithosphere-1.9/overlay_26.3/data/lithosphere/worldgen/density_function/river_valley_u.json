@@ -1,0 +1,93 @@
+
+{
+    "type": "add",
+    "left": -0.555, 
+    "right": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "add",
+          "left": "lithosphere:river_roughness", 
+          "right": {
+            "type": "mul",
+            "left": "lithosphere:river_base",
+            "right": {
+              "type": "clamp",
+              "min": 0,
+              "max": 1,
+              "input": {
+                "type": "add",
+                "left": {
+                  "type": "clamp",
+                  "min": 0,
+                  "max": 1.0,
+                  "input": {
+                    "type": "add",
+                    "left": {
+                      "type": "mul",
+                      "left": "lithosphere:river_mask", 
+                      "right": -1.0 
+                    },
+                    "right": 1.0 
+                  }
+                },
+                "right": {
+                  "type": "add",
+                  "left": 0.1, 
+                  "right": {
+                    "type": "add",
+                    "left": {
+                      "type": "abs",
+                      "input": {
+                        "type": "noise",
+                        "noise": "lithosphere:rivers_detail",
+                        "xz_scale": 3,
+                        "y_scale": 0
+                      }
+                    },
+                    "right": {
+                      "type": "mul",
+                      "left": "lithosphere:river_base",
+                      "right": 1.1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "location": 0.0,
+            "value": 0.0,
+            "derivative": 0
+          },
+          {
+            "location": 0.06,
+            "value": 0.05,
+            "derivative": 0
+          },
+          {
+            "location": 0.2,
+            "value": 0.126,
+            "derivative": 0.94
+          },
+          {
+            "location": 0.64,
+            "value": 0.68,
+            "derivative": 1.9
+          },
+          {
+            "location": 0.9,
+            "value": 1.475,
+            "derivative": 3.95
+          },
+          {
+            "location": 1.0,
+            "value": 2.0,
+            "derivative": 6.87
+          }
+        ]
+      }
+    }
+}

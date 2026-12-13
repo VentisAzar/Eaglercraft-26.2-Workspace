@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="Stardust Labs License"
+showAsDataPack=true
+issueTrackerURL="https://github.com/Stardust-Labs-MC/Incendium/issues"
+
+[[mods]]
+    modId="incendium"
+    version="5.5.1"
+    displayName="Incendium"
+    displayURL="https://www.stardustlabs.net/"
+    logoFile="pack.png"
+    authors="Stardust Labs"
+    credits="Starmute: Owner. catter1: Lead Developer. TheKingWhale: Builder. Rei_the_Goat: Developer."
+    description="A nether biome overhaul combined with challenging structures to conquer, unique weapons to obtain, and tricky mobs to defeat."
+
+[[dependencies.incendium]]
+    modId="minecraft"
+    type="required"
+    versionRange="[26.2,)"
+    ordering="NONE"
+    side="BOTH"

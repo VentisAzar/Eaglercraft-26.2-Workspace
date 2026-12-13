@@ -1,0 +1,111 @@
+
+{
+    "type": "add",
+    "left": -0.555, 
+    "right": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "add",
+          "left": "lithosphere:river_roughness", 
+          "right": {
+            "type": "mul",
+            "left": "lithosphere:river_base",
+            "right": {
+              "type": "clamp",
+              "min": 0.1,
+              "max": 1,
+              "input": {
+                "type": "add",
+                "left": {
+                  "type": "clamp",
+                  "min": 0,
+                  "max": 1.0,
+                  "input": {
+                    "type": "add",
+                    "left": {
+                      "type": "mul",
+                      "left": "lithosphere:river_mask", 
+                      "right": -0.8 
+                    },
+                    "right": 1.0 
+                  }
+                },
+                "right": {
+                  "type": "add",
+                  "left": 0.1, 
+                  "right": {
+                    "type": "add",
+                    "left": {
+                      "type": "abs",
+                      "input": {
+                        "type": "noise",
+                        "noise": "lithosphere:rivers_detail",
+                        "xz_scale": 3,
+                        "y_scale": 0
+                      }
+                    },
+                    "right": {
+                      "type": "mul",
+                      "left": {
+                        "type": "abs",
+                        "input": {
+                          "type": "noise",
+                          "noise": "lithosphere:rivers",
+                          "xz_scale": 0.7,
+                          "y_scale": 0
+                        }
+                      },
+                      "right": 0.5 
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "points": [
+          {
+            "location": 0.002150713233593282,
+            "value": 0.00283157812902024,
+            "derivative": 0
+          },
+          {
+            "location": 0.04556430113928506,
+            "value": 0.053225427270452236,
+            "derivative": 0
+          },
+          {
+            "location": 0.11683002315235638,
+            "value": 0.17106586853891428,
+            "derivative": 2.841754163538001
+          },
+          {
+            "location": 0.16803221618275213,
+            "value": 0.6895411547682563,
+            "derivative": 0.5564641133485675
+          },
+          {
+            "location": 0.44402241600853787,
+            "value": 0.9072477204507282,
+            "derivative": 1.3322291880341446
+          },
+          {
+            "location": 0.6814559792436795,
+            "value": 1.312107604429511,
+            "derivative": 2.650176228977901
+          },
+          {
+            "location": 0.9642524869571842,
+            "value": 2.8781031875231036,
+            "derivative": 11.062042422762687
+          },
+          {
+            "location": 1.0118376810340126,
+            "value": 3.9468951729844814,
+            "derivative": 44.120242722438554
+          }
+        ]
+      }
+    }
+}

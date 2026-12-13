@@ -1,0 +1,105 @@
+package com.finndog.moogs_structures.world.processors;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos.MutableBlockPos;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import net.minecraft.world.level.material.Fluids;
+
+public class FloodWithWaterProcessor implements StructureProcessor {
+   public static final MapCodec<FloodWithWaterProcessor> MAP_CODEC = RecordCodecBuilder.mapCodec(
+      instance -> instance.group(Codec.INT.fieldOf("flood_level").forGetter(config -> config.floodLevel))
+         .apply(instance, instance.stable(FloodWithWaterProcessor::new))
+   );
+   private final int floodLevel;
+
+   private FloodWithWaterProcessor(int floodLevel) {
+      this.floodLevel = floodLevel;
+   }
+
+   public StructureBlockInfo processBlock(
+      LevelReader levelReader,
+      BlockPos targetPosition,
+      BlockPos referencePos,
+      BlockPos templateRelativePos,
+      StructureBlockInfo processedBlockInfo,
+      StructurePlaceSettings structurePlacementData
+   ) {
+      if (processedBlockInfo.state().getFluidState().is(FluidTags.WATER)) {
+         this.tickWaterFluid(levelReader, processedBlockInfo);
+         return processedBlockInfo;
+      } else if (levelReader instanceof WorldGenRegion worldGenRegion
+         && !worldGenRegion.getCenter().equals(new ChunkPos(processedBlockInfo.pos().getX() >> 4, processedBlockInfo.pos().getZ() >> 4))) {
+         return processedBlockInfo;
+      } else {
+         if (processedBlockInfo.pos().getY() <= this.floodLevel) {
+            boolean flooded = false;
+            if (processedBlockInfo.state().isAir()
+               || processedBlockInfo.state().is(BlockTags.FLOWER_POTS)
+               || processedBlockInfo.state().is(BlockTags.BUTTONS)
+               || processedBlockInfo.state().canBeReplaced(Fluids.WATER)) {
+               processedBlockInfo = new StructureBlockInfo(processedBlockInfo.pos(), Blocks.WATER.defaultBlockState(), null);
+               this.tickWaterFluid(levelReader, processedBlockInfo);
+               flooded = true;
+            } else if (processedBlockInfo.state().hasProperty(BlockStateProperties.WATERLOGGED)) {
+               processedBlockInfo = new StructureBlockInfo(
+                  processedBlockInfo.pos(), (BlockState)processedBlockInfo.state().setValue(BlockStateProperties.WATERLOGGED, true), processedBlockInfo.nbt()
+               );
+               this.tickWaterFluid(levelReader, processedBlockInfo);
+               flooded = true;
+            } else if (processedBlockInfo.state().getBlock() instanceof BushBlock) {
+               processedBlockInfo = new StructureBlockInfo(processedBlockInfo.pos(), Blocks.WATER.defaultBlockState(), null);
+               this.tickWaterFluid(levelReader, processedBlockInfo);
+               flooded = true;
+            }
+
+            if (flooded) {
+               ChunkPos currentChunkPos = new ChunkPos(processedBlockInfo.pos().getX() >> 4, processedBlockInfo.pos().getZ() >> 4);
+               ChunkAccess currentChunk = levelReader.getChunk(currentChunkPos.x(), currentChunkPos.z());
+               MutableBlockPos mutable = new MutableBlockPos();
+
+               for (Direction direction : Direction.values()) {
+                  if (direction != Direction.UP) {
+                     mutable.set(processedBlockInfo.pos()).move(direction);
+                     if (currentChunkPos.x() != mutable.getX() >> 4 || currentChunkPos.z() != mutable.getZ() >> 4) {
+                        currentChunk = levelReader.getChunk(mutable);
+                        currentChunkPos = new ChunkPos(mutable.getX() >> 4, mutable.getZ() >> 4);
+                     }
+
+                     BlockState neighboringBlock = currentChunk.getBlockState(mutable);
+                     if (neighboringBlock.isAir()) {
+                        currentChunk.setBlockState(mutable, Blocks.CRACKED_STONE_BRICKS.defaultBlockState(), 2);
+                     }
+                  }
+               }
+            }
+         }
+
+         return processedBlockInfo;
+      }
+   }
+
+   private void tickWaterFluid(LevelReader worldView, StructureBlockInfo blockInfo) {
+      ((LevelAccessor)worldView).scheduleTick(blockInfo.pos(), Fluids.WATER, 1);
+   }
+
+   public MapCodec<FloodWithWaterProcessor> codec() {
+      return MAP_CODEC;
+   }
+}

@@ -1,0 +1,12 @@
+package mezz.jei.fabric.platform;
+
+import java.util.Optional;
+import mezz.jei.common.platform.IPlatformWorldHelper;
+import net.minecraft.server.MinecraftServer;
+
+public class WorldHelper implements IPlatformWorldHelper {
+   @Override
+   public Optional<String> getLevelId(MinecraftServer server) {
+      return Optional.of(server.storageSource.getLevelId());
+   }
+}

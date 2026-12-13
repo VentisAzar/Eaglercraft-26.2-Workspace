@@ -1,0 +1,31 @@
+
+{
+  "type": "cache",
+  "input": {
+	  "type": "mul",
+	  "left": "lithosphere:volcanoes_mask",
+	  "right": {
+		"type": "max",
+		"left": {
+		  "type": "lithostitched:fast_noise",
+		  "config": "lithosphere:ridges_1a",
+		  "xz_scale": 0.35,
+		  "y_scale": 0.0,
+		  "shift_x": 10000,
+		  "shift_z": 0
+		},
+		"right": {
+		  "type": "mul",
+		  "left": 0.6,
+		  "right": {
+			"type": "lithostitched:fast_noise",
+			"config": "lithosphere:ridges_1b",
+			"xz_scale": 0.35,
+			"y_scale": 0.0,
+			"shift_x": 0,
+			"shift_z": 10000
+		  }
+		}
+	  }
+  }
+}

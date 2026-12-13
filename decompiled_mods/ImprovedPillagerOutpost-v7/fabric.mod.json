@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "ipo",
+  "version": "7",
+
+  "name": "ImprovedPillagerOutpost",
+  "description": "ImprovedPillagerOutpost by sashiro",
+  "authors": [
+    "sashiro"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/improved-pillager-outpost"
+  },
+
+  "license": "CC0-1.0",
+
+  "environment": "*",
+  "entrypoints": {
+  },
+
+  "depends": {
+    "fabric-resource-loader-v0": "*"
+  }
+}

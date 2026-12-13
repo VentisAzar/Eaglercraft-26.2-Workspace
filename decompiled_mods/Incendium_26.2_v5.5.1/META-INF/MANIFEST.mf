@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Specification-Title: incendium
+Specification-Vendor: Stardust Labs
+Specification-Version: 5.5.1
+Implementation-Title: incendium
+Implementation-Version: 5.5.1
+Implementation-Vendor: Stardust Labs
+Implementation-Timestamp: 2026-07-26T21:23:23+0200

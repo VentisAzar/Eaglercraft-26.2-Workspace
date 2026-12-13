@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "experience": 0.1,
+  "group": "building_blocks",
+  "ingredient": "cinderscapes:rose_quartz_block",
+  "result": {
+    "id": "cinderscapes:smooth_rose_quartz"
+  }
+}

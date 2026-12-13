@@ -1,0 +1,54 @@
+{
+	"type": "lithostitched:add_template_pool_elements",
+	"fabric:load_conditions": {
+		"condition": "fabric:all_mods_loaded",
+		"values": [
+			"villagersplus"
+		]
+	},
+	"neoforge:conditions": [
+		{
+			"type": "neoforge:mod_loaded",
+			"modid": "villagersplus"
+		}
+	],
+	"template_pools": "ctov:village/swamp/house",
+	"elements": [
+		{
+			"weight": 5,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"processors": "ctov:village/swamp/house",
+				"location":"ctov:village/swamp/jobsite/alchemist"
+			}
+		},
+		{
+			"weight": 5,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"processors": "ctov:village/swamp/house",
+				"location":"ctov:village/swamp/jobsite/aquarium"
+			}
+		},
+		{
+			"weight": 5,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"processors": "ctov:village/swamp/house",
+				"location":"ctov:village/swamp/jobsite/horticulturist"
+			}
+		},
+		{
+			"weight": 5,
+			"element": {
+				"element_type": "minecraft:single_pool_element",
+				"projection": "rigid",
+				"processors": "ctov:village/swamp/house",
+				"location":"ctov:village/swamp/jobsite/occultist"
+			}
+		}
+	]
+}

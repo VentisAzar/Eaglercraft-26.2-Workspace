@@ -1,0 +1,102 @@
+
+{
+  "type": "interpolated",
+  "cell_size_xz": 4,
+  "cell_size_y": 8,
+  "input": {
+	  "type": "minecraft:spline",
+	  "spline": {
+		"coordinate": {
+			"type": "max",
+			"left": {
+			  "type": "add",
+			  "left": {
+				"type": "mul",
+				"left": {
+				  "type": "abs",
+				  "input": {
+					"type": "noise",
+					"noise": "lithosphere:cave_entrances",
+					"xz_scale": 1.1,
+					"y_scale": 0.5
+				  }
+				},
+				"right": 65
+			  },
+			  "right": -0.5
+			},
+			"right": {
+			  "type": "add",
+			  "left": {
+				"type": "abs",
+				"input": {
+				  "type": "add",
+				  "left": {
+					"type": "add",
+					"left": 0, 
+					"right": {
+					  "type": "mul",
+					  "left": 8, 
+					  "right": {
+						"type": "noise",
+						"noise": "minecraft:erosion",
+						"xz_scale": 1,
+						"y_scale": 0
+					  }
+					}
+				  },
+				  "right": {
+				    "type": "gradient",
+				    "axis": "y",
+				    "tiling": "clamp_to_edge",
+					"from_coordinate": -64,
+					"to_coordinate": 320,
+					"from_value": 9,
+					"to_value": -7
+				  }
+				}
+			  },
+			  "right": {
+				"type": "add",
+				"left": {
+				  "type": "abs",
+				  "input": {
+					"type": "mul",
+					"left": 0.7, 
+					"right": {
+					  "type": "noise",
+					  "noise": "minecraft:spaghetti_2d_thickness",
+					  "xz_scale": 4.1,
+					  "y_scale": 0
+					}
+				  }
+				},
+				"right": -0.45
+			  }
+			}
+		},
+		"points": [
+		  {
+			"location": -0.7,
+			"value": -1.0,
+			"derivative": 0
+		  },
+		  {
+			"location": 0.0,
+			"value": 0.0,
+			"derivative": 1.5
+		  },
+		  {
+			"location": 2.25,
+			"value": 2.0,
+			"derivative": 0.7
+		  },
+		  {
+			"location": 10.0,
+			"value": 6.0,
+			"derivative": 0
+		  }
+		]
+	  }
+  }
+}

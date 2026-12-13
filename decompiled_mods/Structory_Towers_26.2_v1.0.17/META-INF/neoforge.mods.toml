@@ -1,0 +1,19 @@
+license="Stardust Labs License"
+issueTrackerURL="https://github.com/Stardust-Labs-MC/Structory-Towers/issues"
+
+[[mods]]
+    modId="structory_towers"
+    version="1.0.17"
+    displayName="Structory: Towers"
+    displayURL="https://www.stardustlabs.net/"
+    logoFile="pack.png"
+    authors="Stardust Labs"
+    credits="Botany: Owner. Starmute: Developer. catter1: Maintainer."
+    description="An add-on for Structory that adds immersive, biome-themed towers to the world."
+
+[[dependencies.structory_towers]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.21,)"
+    ordering="NONE"
+    side="BOTH"

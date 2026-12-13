@@ -1,0 +1,53 @@
+package team.creative.creativecore.common.util.ingredient;
+
+import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+
+public class CreativeIngredientFuel extends CreativeIngredient {
+   @Override
+   protected void saveExtra(Provider provider, CompoundTag nbt) {
+   }
+
+   @Override
+   protected void loadExtra(Provider provider, CompoundTag nbt) {
+   }
+
+   @Override
+   public ItemStack getExample() {
+      return new ItemStack(Items.COAL);
+   }
+
+   @Override
+   public boolean is(Level level, ItemStack stack) {
+      return level.fuelValues().isFuel(stack);
+   }
+
+   @Override
+   public boolean is(CreativeIngredient info) {
+      return info instanceof CreativeIngredientFuel;
+   }
+
+   @Override
+   public boolean equals(CreativeIngredient object) {
+      return object instanceof CreativeIngredientFuel;
+   }
+
+   @Override
+   public CreativeIngredient copy() {
+      return new CreativeIngredientFuel();
+   }
+
+   @Override
+   public Component description() {
+      return this.descriptionDetail();
+   }
+
+   @Override
+   public Component descriptionDetail() {
+      return Component.translatable("minecraft.fuel");
+   }
+}

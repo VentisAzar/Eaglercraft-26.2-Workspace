@@ -12,6 +12,12 @@
           "type": "minecraft:pillager",
           "maxCount": 1,
           "minCount": 1,
+          "weight": 3
+        },
+        {
+          "type": "minecraft:vindicator",
+          "minCount": 1,
+          "maxCount": 1,
           "weight": 1
         }
       ]

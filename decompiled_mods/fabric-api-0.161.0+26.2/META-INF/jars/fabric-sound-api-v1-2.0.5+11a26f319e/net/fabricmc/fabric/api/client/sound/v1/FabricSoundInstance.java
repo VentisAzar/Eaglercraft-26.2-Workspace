@@ -1,0 +1,14 @@
+package net.fabricmc.fabric.api.client.sound.v1;
+
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.client.sounds.AudioStream;
+import net.minecraft.client.sounds.SoundBufferLibrary;
+import net.minecraft.resources.Identifier;
+
+public interface FabricSoundInstance {
+   Identifier EMPTY_SOUND = Identifier.fromNamespaceAndPath("fabric-sound-api-v1", "empty");
+
+   default CompletableFuture<AudioStream> getAudioStream(SoundBufferLibrary library, Identifier id, boolean repeatInstantly) {
+      return library.getStream(id, repeatInstantly);
+   }
+}

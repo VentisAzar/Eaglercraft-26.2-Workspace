@@ -1,0 +1,78 @@
+package com.noxcrew.noxesium.core.fabric.mixin.feature.sound;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.noxcrew.noxesium.api.NoxesiumApi;
+import com.noxcrew.noxesium.core.fabric.feature.sound.NoxesiumSoundInstance;
+import java.io.IOException;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.client.resources.sounds.Sound;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.sounds.AudioStream;
+import net.minecraft.client.sounds.SoundBufferLibrary;
+import net.minecraft.client.sounds.SoundEngine;
+import net.minecraft.client.sounds.ChannelAccess.ChannelHandle;
+import net.minecraft.client.sounds.SoundEngine.PlayResult;
+import net.minecraft.resources.Identifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.At.Shift;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(SoundEngine.class)
+public abstract class CustomNoxesiumSoundsMixin {
+   @WrapOperation(
+      method = "play",
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/sounds/SoundBufferLibrary;getStream(Lnet/minecraft/resources/Identifier;Z)Ljava/util/concurrent/CompletableFuture;"
+      )
+   )
+   private CompletableFuture<AudioStream> advanceNoxesiumStream(
+      SoundBufferLibrary library,
+      Identifier path,
+      boolean looping,
+      Operation<CompletableFuture<AudioStream>> original,
+      @Local(argsOnly = true) SoundInstance soundInstance
+   ) {
+      CompletableFuture<AudioStream> future = (CompletableFuture<AudioStream>)original.call(new Object[]{library, path, looping});
+      if (soundInstance instanceof NoxesiumSoundInstance noxesiumSoundInstance) {
+         int seconds = (int)Math.floor(noxesiumSoundInstance.getStartOffset());
+         return seconds <= 0 ? future : future.thenApply(audioStream -> {
+            int bufferSize = ChannelExt.invokeCalculateBufferSize(audioStream.getFormat(), 1);
+
+            try {
+               audioStream.read(seconds * bufferSize);
+            } catch (IOException e) {
+               NoxesiumApi.getLogger().warn("Failed to seek sound {} to {}s", new Object[]{path, seconds, e});
+            }
+
+            return (AudioStream)audioStream;
+         });
+      } else {
+         return future;
+      }
+   }
+
+   @Inject(
+      method = "play",
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/sounds/ChannelAccess$ChannelHandle;execute(Ljava/util/function/Consumer;)V",
+         shift = Shift.AFTER
+      )
+   )
+   private void handleNoxesiumSounds(SoundInstance soundInstance, CallbackInfoReturnable<PlayResult> ci, @Local ChannelHandle channelHandle) {
+      if (soundInstance instanceof NoxesiumSoundInstance noxesiumSoundInstance) {
+         if (!(noxesiumSoundInstance.getStartOffset() <= 0.0F)) {
+            Sound sound = soundInstance.getSound();
+            if (sound != null) {
+               int bufferedSeconds = !sound.shouldStream() ? 0 : (int)Math.floor(noxesiumSoundInstance.getStartOffset());
+               noxesiumSoundInstance.applyStartOffset(channelHandle, bufferedSeconds);
+            }
+         }
+      }
+   }
+}

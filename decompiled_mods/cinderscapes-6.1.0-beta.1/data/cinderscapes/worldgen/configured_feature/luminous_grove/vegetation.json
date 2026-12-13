@@ -1,0 +1,58 @@
+{
+  "type": "cinderscapes:vegetation",
+  "config": {
+    "placeable_states": [
+      {
+        "Name": "cinderscapes:umbral_nylium"
+      }
+    ],
+    "replaceable_states": [],
+    "vegetation_state": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:warped_roots"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:nether_sprouts"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:warped_fungus"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "cinderscapes:photofern"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "cinderscapes:twilight_fescues"
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "cinderscapes:twilight_tendrils"
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "cinderscapes:umbral_fungus"
+          },
+          "weight": 2
+        }
+      ]
+    }
+  }
+}

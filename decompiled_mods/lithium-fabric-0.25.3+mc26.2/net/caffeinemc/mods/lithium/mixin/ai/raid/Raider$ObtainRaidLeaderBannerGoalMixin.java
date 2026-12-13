@@ -1,0 +1,37 @@
+package net.caffeinemc.mods.lithium.mixin.ai.raid;
+
+import net.caffeinemc.mods.lithium.common.world.LithiumData;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.world.entity.raid.Raid;
+import net.minecraft.world.entity.raid.Raider;
+import net.minecraft.world.entity.raid.Raider.ObtainRaidLeaderBannerGoal;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BannerPattern;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
+
+@Mixin(ObtainRaidLeaderBannerGoal.class)
+public class Raider$ObtainRaidLeaderBannerGoalMixin<T extends Raider> {
+   @Shadow
+   @Final
+   private T mob;
+
+   @Redirect(
+      method = "cannotPickUpBanner",
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/entity/raid/Raid;getOminousBannerInstance(Lnet/minecraft/core/HolderGetter;)Lnet/minecraft/world/item/ItemStack;"
+      )
+   )
+   private ItemStack getOminousBanner(HolderGetter<BannerPattern> bannerPatternLookup) {
+      ItemStack ominousBanner = ((LithiumData)this.mob.level()).lithium$getData().ominousBanner();
+      if (ominousBanner == null) {
+         ominousBanner = Raid.getOminousBannerInstance(bannerPatternLookup);
+      }
+
+      return ominousBanner;
+   }
+}

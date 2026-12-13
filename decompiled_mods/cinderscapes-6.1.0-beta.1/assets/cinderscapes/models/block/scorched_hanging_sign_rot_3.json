@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_3",
+  "textures": {
+    "all": "cinderscapes:block/scorched_hanging_sign",
+    "particle": "cinderscapes:block/stripped_scorched_stem"
+  }
+}

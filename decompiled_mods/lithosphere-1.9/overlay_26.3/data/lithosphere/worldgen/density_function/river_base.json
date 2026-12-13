@@ -1,0 +1,17 @@
+
+{
+  "type": "cache",
+  "input": {
+	  "type": "mul",
+	  "left": 1.5,
+	  "right": {
+        "type": "abs",
+        "input": {
+          "type": "noise",
+          "noise": "lithosphere:rivers",
+          "xz_scale": 0.5,
+          "y_scale": 0
+        }
+	  }
+  }
+}

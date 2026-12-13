@@ -1,0 +1,54 @@
+classTweaker v2 official
+
+# Block state providers
+accessible method net/minecraft/world/level/levelgen/feature/stateproviders/BlockStateProviderType <init> (Lcom/mojang/serialization/MapCodec;)V
+
+# Biomes
+accessible class net/minecraft/world/level/biome/Biome$ClimateSettings
+accessible method net/minecraft/world/level/biome/Biome$ClimateSettings <init> (ZFLnet/minecraft/world/level/biome/Biome$TemperatureModifier;F)V
+
+# Density functions
+accessible class net/minecraft/world/level/levelgen/DensityFunctions$EndIslandDensityFunction
+
+# Structures
+accessible class net/minecraft/world/level/levelgen/structure/structures/MineshaftPieces$MineShaftPiece
+accessible class net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$NetherBridgePiece
+accessible class net/minecraft/world/level/levelgen/structure/structures/OceanMonumentPieces$OceanMonumentPiece
+accessible class net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$StrongholdPiece
+
+accessible class net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$MansionGrid
+accessible class net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$MansionPiecePlacer
+accessible class net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$ThirdFloorRoomCollection
+accessible class net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$SecondFloorRoomCollection
+accessible class net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$FirstFloorRoomCollection
+accessible class net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$FloorRoomCollection
+
+accessible method net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$FirstFloorRoomCollection <init> ()V
+accessible method net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$SecondFloorRoomCollection <init> ()V
+accessible method net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$ThirdFloorRoomCollection <init> ()V
+
+# Surface rules
+mutable field net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator settings Lnet/minecraft/core/Holder;
+accessible field net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator settings Lnet/minecraft/core/Holder;
+accessible class net/minecraft/world/level/levelgen/SurfaceRules$Context
+accessible class net/minecraft/world/level/levelgen/SurfaceRules$Condition
+accessible class net/minecraft/world/level/levelgen/SurfaceRules$LazyXZCondition
+accessible class net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule
+
+# Chunk
+accessible field net/minecraft/world/level/ChunkPos x I
+accessible field net/minecraft/world/level/ChunkPos z I
+
+accessible class net/minecraft/world/level/biome/Climate$RTree
+
+# 26.1 stuff
+accessible class net/minecraft/resources/RegistryLoadTask$PendingRegistration
+
+# Biome timelines
+extendable class net/minecraft/world/attribute/EnvironmentAttributeLayer
+accessible method net/minecraft/world/attribute/EnvironmentAttributeSystem$Builder addLayer (Lnet/minecraft/world/attribute/EnvironmentAttribute;Lnet/minecraft/world/attribute/EnvironmentAttributeLayer;)Lnet/minecraft/world/attribute/EnvironmentAttributeSystem$Builder;
+accessible class net/minecraft/world/attribute/EnvironmentAttributeSystem$ValueSampler
+
+# Tree stuff
+accessible field net/minecraft/world/level/levelgen/feature/foliageplacers/MegaPineFoliagePlacer crownHeight Lnet/minecraft/util/valueproviders/IntProvider;
+accessible method net/minecraft/world/level/levelgen/feature/rootplacers/MangroveRootPlacer simulateRoots (Lnet/minecraft/world/level/LevelSimulatedReader;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;Ljava/util/List;I)Z

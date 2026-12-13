@@ -1,0 +1,37 @@
+{
+    "schema_version": 1,
+    "quilt_loader": {
+        "group": "net.stardustlabs",
+        "id": "incendium",
+        "version": "5.5.1",
+        "metadata": {
+            "name": "Incendium",
+            "description": "A nether biome overhaul combined with challenging structures to conquer, unique weapons to obtain, and tricky mobs to defeat.",
+            "contributors": {
+                "Starmute": "Owner",
+                "catter1": "Lead Developer",
+                "TheKingWhale": "Builder",
+                "Rei_the_Goat": "Developer"
+            },
+            "contact": {
+                "homepage": "https://www.stardustlabs.net/",
+                "issues": "https://github.com/Stardust-Labs-MC/Incendium/issues",
+                "sources": "https://github.com/Stardust-Labs-MC/Incendium"
+            },
+            "license": {
+                "name": "Stardust Labs License",
+                "id": "SLL",
+                "url": "https://github.com/Stardust-Labs-MC/license/blob/main/license.txt",
+                "description": "The official license for all Stardust Labs projects"
+            },
+            "icon": "pack.png"
+        },
+        "intermediate_mappings": "net.fabricmc:intermediary",
+        "depends": [
+            {
+                "id": "minecraft",
+                "versions": ">=26.2"
+            }
+        ]
+    }
+}

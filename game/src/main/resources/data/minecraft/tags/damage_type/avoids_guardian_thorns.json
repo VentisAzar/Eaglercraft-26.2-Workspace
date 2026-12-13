@@ -2,6 +2,7 @@
   "values": [
     "minecraft:magic",
     "minecraft:thorns",
-    "#minecraft:is_explosion"
+    "#minecraft:is_explosion",
+    "incendium:sacrifice"
   ]
 }

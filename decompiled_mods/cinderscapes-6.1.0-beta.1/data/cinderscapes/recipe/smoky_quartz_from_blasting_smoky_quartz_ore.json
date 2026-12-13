@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 0.2,
+  "group": "misc",
+  "ingredient": "cinderscapes:smoky_quartz_ore",
+  "result": {
+    "id": "cinderscapes:smoky_quartz"
+  }
+}

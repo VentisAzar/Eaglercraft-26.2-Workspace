@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "sit",
+    "version": "1.5.1",
+    "name": "Sit",
+    "description": "Allows you to sit on slabs and stairs.",
+    "authors": [
+        "bl4ckscor3"
+    ],
+    "contact": {
+        "homepage": "https://curseforge.com/minecraft/mc-mods/sit-fabric",
+        "issues": "https://github.com/bl4ckscor3/Sit/issues",
+        "sources": "https://github.com/bl4ckscor3/Sit"
+    },
+    "license": "MIT",
+    "icon": "assets/sit/icon.png",
+    "entrypoints": {
+        "main": [
+            "bl4ckscor3.mod.sit.FabricEntrypoint"
+        ],
+        "client": [
+            "bl4ckscor3.mod.sit.FabricClientEntrypoint"
+        ]
+    },
+    "mixins": [
+        "sit.mixins.json"
+    ],
+    "depends": {
+        "fabric-api": "*",
+        "minecraft": ">=26.1.1",
+        "java": ">=25",
+        "forgeconfigapiport": ">=26.1.3"
+    }
+}

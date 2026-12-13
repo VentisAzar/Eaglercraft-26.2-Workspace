@@ -1,0 +1,74 @@
+
+{
+  "type": "cache",
+  "input": {
+      "type": "add",
+      "left": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": {
+            "type": "noise",
+            "noise": "lithosphere:karst_placement",
+            "xz_scale": 0.2,
+            "y_scale": 0
+          },
+          "points": [
+            {
+              "location": -1.1,
+              "value": -4,
+              "derivative": 0
+            },
+            {
+              "location": 0.7,
+              "value": 1.5,
+              "derivative": 0
+            }
+          ]
+        }
+      },
+      "right": {
+        "type": "add",
+        "left": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "lithosphere:continents", 
+            "points": [
+              {
+                "location": -1.4,
+                "value": -4,
+                "derivative": 0
+              },
+              {
+                "location": 0.7,
+                "value": 0,
+                "derivative": 0
+              }
+            ]
+          }
+        },
+        "right": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "lithosphere:swamp_placement", 
+            "points": [
+              {
+                "location": 0.0,
+                "value": 0.0,
+                "derivative": 0
+              },
+              {
+                "location": 0.75,
+                "value": -1.0,
+                "derivative": 0
+              },
+              {
+                "location": 1.0,
+                "value": -4.0,
+                "derivative": 0
+              }
+            ]
+          }
+        }
+      }
+  }
+}

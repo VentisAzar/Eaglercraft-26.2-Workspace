@@ -2,6 +2,14 @@ plugins {
 	id("java")
 }
 
+sourceSets {
+	main {
+		java {
+			srcDir("src/mods/java")
+		}
+	}
+}
+
 dependencies {
 	implementation(project(":platform"))
 

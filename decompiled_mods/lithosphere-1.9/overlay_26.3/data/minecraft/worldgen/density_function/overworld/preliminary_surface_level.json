@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:interpolated",
+    "cell_size_xz": 8,
+    "cell_size_y": 512,
+    "input": {
+      "type": "minecraft:add",
+      "left": 115.0,
+      "right": {
+        "type": "minecraft:mul",
+        "left": 130.0,
+        "right": "lithosphere:topography_final"
+      }
+	}
+  }
+}

@@ -1,0 +1,10 @@
+package mezz.jei.api.runtime.config;
+
+import java.util.List;
+import org.jetbrains.annotations.ApiStatus.NonExtendable;
+
+@Deprecated(since = "30.33.0", forRemoval = true)
+@NonExtendable
+public interface IJeiConfigListValueSerializer<T> extends IJeiConfigValueSerializer<List<T>> {
+   IJeiConfigValueSerializer<T> getListValueSerializer();
+}

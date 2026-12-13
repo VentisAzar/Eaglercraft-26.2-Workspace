@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.1,
+  "group": "smelting",
+  "ingredient": "cinderscapes:sulfur_ore",
+  "result": {
+    "id": "cinderscapes:sulfur"
+  }
+}

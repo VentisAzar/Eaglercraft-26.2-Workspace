@@ -1,0 +1,30 @@
+package com.noxcrew.noxesium.core.fabric.mixin.feature.item;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.noxcrew.noxesium.api.component.GameComponents;
+import com.noxcrew.noxesium.core.fabric.util.InventoryHelper;
+import com.noxcrew.noxesium.core.registry.CommonGameComponentTypes;
+import net.minecraft.client.gui.Hud;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
+
+@Mixin(Hud.class)
+public abstract class HeldItemOffsetNameMixin {
+   @ModifyConstant(method = "extractSelectedItemName", constant = @Constant(intValue = 59))
+   public int raiseHeldItemHeight(int constant) {
+      return constant + (Integer)GameComponents.getInstance().noxesium$getComponentOr(CommonGameComponentTypes.HELD_ITEM_NAME_OFFSET, () -> 0);
+   }
+
+   @WrapOperation(
+      method = "tick()V",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;getSelectedItem()Lnet/minecraft/world/item/ItemStack;")
+   )
+   public ItemStack getSelected(Inventory inventory, Operation<ItemStack> original) {
+      return InventoryHelper.getRealSelected(inventory);
+   }
+}

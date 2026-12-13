@@ -1,0 +1,26 @@
+Manifest-Version: 1.0
+Fabric-Loom-Client-Only-Entries: net/fabricmc/fabric/api/client/command/
+ v2/ClientCommands.class;net/fabricmc/fabric/api/client/command/v2/packa
+ ge-info.class;net/fabricmc/fabric/api/client/command/v2/FabricClientCom
+ mandSource.class;net/fabricmc/fabric/api/client/command/v2/ClientComman
+ dRegistrationCallback.class;net/fabricmc/fabric/impl/command/client/Cli
+ entSuggestionProviderExtensions.class;net/fabricmc/fabric/impl/command/
+ client/package-info.class;net/fabricmc/fabric/impl/command/client/Clien
+ tCommandInternals$LastReceivedCommandsPacketAccessor.class;net/fabricmc
+ /fabric/impl/command/client/ClientCommandInternals.class;net/fabricmc/f
+ abric/mixin/command/client/ClientSuggestionProviderMixin.class;net/fabr
+ icmc/fabric/mixin/command/client/package-info.class;net/fabricmc/fabric
+ /mixin/command/client/ClientPacketListenerAccessor.class;net/fabricmc/f
+ abric/mixin/command/client/ClientPacketListenerMixin.class;fabric-comma
+ nd-api-v2.client.mixins.json
+Fabric-Loom-Split-Environment: true
+Fabric-Mapping-Namespace: official
+Fabric-Gradle-Version: 9.5.1
+Fabric-Loom-Version: 1.16.2
+Fabric-Mixin-Compile-Extensions-Version: 0.6.0
+Fabric-Minecraft-Version: 26.2
+Fabric-Tiny-Remapper-Version: 0.13.0
+Fabric-Loader-Version: 0.18.4
+Fabric-Mixin-Version: 0.17.0+mixin.0.8.7
+Fabric-Mixin-Group: net.fabricmc
+

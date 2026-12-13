@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "cinderscapes:umbral_planks"
+  ],
+  "result": {
+    "id": "cinderscapes:umbral_button"
+  }
+}

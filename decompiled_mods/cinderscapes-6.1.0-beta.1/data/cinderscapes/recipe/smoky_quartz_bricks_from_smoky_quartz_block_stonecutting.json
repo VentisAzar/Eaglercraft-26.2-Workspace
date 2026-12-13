@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cinderscapes:smoky_quartz_block",
+  "result": {
+    "id": "cinderscapes:smoky_quartz_bricks"
+  }
+}

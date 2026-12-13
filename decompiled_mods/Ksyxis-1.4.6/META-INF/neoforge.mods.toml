@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="*"
+license="MIT"
+licenseURL="https://github.com/VidTu/Ksyxis/raw/main/LICENSE"
+issueTrackerURL="https://github.com/VidTu/Ksyxis/issues"
+[[mods]]
+modId="ksyxis"
+version="1.4.6"
+displayName="Ksyxis"
+updateJSONURL="https://raw.githubusercontent.com/VidTu/Ksyxis/main/updater_ksyxis_neoforge.json"
+displayURL="https://modrinth.com/mod/ksyxis"
+issueTrackerURL="https://github.com/VidTu/Ksyxis/issues"
+itemIcon="porkchop"
+logoFile="ksyxis.png"
+logoBlur=true
+iconFile="ksyxis.png"
+authors="VidTu"
+credits="Fhilips613, baturax"
+description="Speed up your world loading by removing unneeded chunks."
+[[mixins]]
+config="ksyxis.mixins.json"
+[modproperties.ksyxis]
+catalogueImageIcon="ksyxis.png"
+catalogueItemIcon="porkchop"
+catalogueBackground="ksyxis_background.png"

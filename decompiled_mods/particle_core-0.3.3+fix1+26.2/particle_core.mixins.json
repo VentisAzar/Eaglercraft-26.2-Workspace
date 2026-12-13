@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "package": "me.fzzyhmstrs.particle_core.mixins",
+  "compatibilityLevel": "JAVA_16",
+  "plugin": "me.fzzyhmstrs.particle_core.plugin.PcMixinPlugin",
+  "mixins": [
+  ],
+  "client": [
+    "ClientLevelDecreaseMixin",
+    "FireworksSparkParticleMixin",
+    "FrustumAccessor",
+    "LivingEntityMixin",
+    "ParticleAccessor",
+    "ParticleBrightnessCacheMixin",
+    "ParticleCachePosMixin",
+    "ParticleEngineAsyncMixin",
+    "ParticleEngineCachedLightMixin",
+    "ParticleEngineCreatorMixin",
+    "ParticleEngineFrustumMixin",
+    "ParticleEngineRenderDistanceMixin",
+    "ParticleEngineTypeMixin",
+    "ParticleFrustumBlacklistMixin",
+    "ParticleGroupAccessor",
+    "ParticleGroupBrightnessTickMixin",
+    "ParticleGroupCachedPosMixin",
+    "ParticleGroupFrustumMixin",
+    "ParticleGroupRenderDistanceMixin",
+    "ParticleGroupCountMixin",
+    "ParticleMoveAdjustMixin"
+  ],
+  "server": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

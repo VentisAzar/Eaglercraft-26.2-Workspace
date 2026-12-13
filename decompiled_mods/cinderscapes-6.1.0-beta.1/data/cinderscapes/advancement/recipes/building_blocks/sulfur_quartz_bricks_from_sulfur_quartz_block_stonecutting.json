@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sulfur_quartz_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cinderscapes:sulfur_quartz_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cinderscapes:sulfur_quartz_bricks_from_sulfur_quartz_block_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sulfur_quartz_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cinderscapes:sulfur_quartz_bricks_from_sulfur_quartz_block_stonecutting"
+    ]
+  }
+}

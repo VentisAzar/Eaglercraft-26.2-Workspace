@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "terrain_slabs",
+  "version": "3.3.3",
+  "name": "Terrain Slabs",
+  "description": "A Minecraft mod designed to smooth out terrain using custom slabs, improving the world generation and overall feel.",
+  "authors": [
+    "Countered!"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.countered.terrainslabs.fabric.TerrainSlabsFabric"
+    ],
+    "client": [
+      "net.countered.terrainslabs.fabric.client.TerrainSlabsFabricClient"
+    ],
+    "fabric-datagen": [
+      "net.countered.terrainslabs.fabric.TerrainSlabsDataGenerator"
+    ]
+  },
+  "mixins": [
+    "terrain_slabs.mixins.json",
+    "terrain_slabs.fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "fabric-api": "*",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "architectury": ">=21.0.0",
+    "midnightlib": ">=1.9.2"
+  },
+  "suggests": {
+    "another-mod": "*"
+  }
+}

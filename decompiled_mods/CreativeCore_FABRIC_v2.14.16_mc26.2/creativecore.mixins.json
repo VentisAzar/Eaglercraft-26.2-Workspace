@@ -1,0 +1,22 @@
+{
+    "required": true,
+    "package": "team.creative.creativecore.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "refmap": "creativecore.mixins.refmap.json",
+    "mixins": [
+        "ComponentSerializationMixin",
+        "FilePackResourcesAccessor",
+        "PathPackResourcesAccessor",
+        "ShapesMixin",
+        "SharedZipFileAccessAccessor",
+        "VanillaPackResourcesAccessor",
+        "VoxelShapeAccessor"
+    ],
+    "client": [
+        "GuiGraphicsExtractorMixin",
+        "MouseHandlerAccessor",
+        "StringSplitterAccessor",
+        "ScissorStackMixin"
+    ],
+    "minVersion": "0.8"
+}

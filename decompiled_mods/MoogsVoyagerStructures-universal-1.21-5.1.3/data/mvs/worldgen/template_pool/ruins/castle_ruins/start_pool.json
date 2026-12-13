@@ -1,0 +1,18 @@
+{
+  "name": "mvs:castle_ruins/start_pool",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "moogs_structures:versioned_single_pool_element",
+        "location": "mvs:1_21_0/ruins/castle_ruins",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/ruins/castle_ruins"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

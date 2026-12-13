@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_smoky_quartz_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cinderscapes:smoky_quartz_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cinderscapes:chiseled_smoky_quartz_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_smoky_quartz_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cinderscapes:chiseled_smoky_quartz_block"
+    ]
+  }
+}

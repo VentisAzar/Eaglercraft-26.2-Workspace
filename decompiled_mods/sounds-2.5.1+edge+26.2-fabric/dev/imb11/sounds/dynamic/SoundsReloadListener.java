@@ -1,0 +1,113 @@
+package dev.imb11.sounds.dynamic;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.stream.JsonReader;
+import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.JsonOps;
+import dev.imb11.sounds.api.SoundDefinition;
+import dev.imb11.sounds.api.config.TagPair;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Holder.Reference;
+import net.minecraft.core.HolderSet.Named;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.Item;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class SoundsReloadListener extends SimplePreparableReloadListener<Void> {
+   private static final Logger LOGGER = LoggerFactory.getLogger(SoundsReloadListener.class);
+   private static final Gson GSON = new Gson();
+
+   public void reload(ResourceManager manager) {
+      handleDynamicSounds(manager);
+      TagPairHelper.LOADED_TAG_PAIRS.clear();
+
+      for (Identifier id : manager.listResources("sounds/blocks", path -> path.getPath().endsWith(".json")).keySet()) {
+         try {
+            Resource resource = (Resource)manager.getResource(id).orElseThrow();
+            InputStream inputStream = resource.open();
+            JsonReader reader = new JsonReader(new InputStreamReader(inputStream));
+            TagPair.CODEC
+               .decode(JsonOps.INSTANCE, (JsonElement)GSON.fromJson(reader, JsonObject.class))
+               .result()
+               .ifPresent(tagPair -> TagPairHelper.LOADED_TAG_PAIRS.put(id, (TagPair)tagPair.getFirst()));
+            inputStream.close();
+         } catch (Exception e) {
+            LOGGER.error("Error occurred while loading resource json: " + id.toString(), e);
+         }
+      }
+   }
+
+   private static void handleDynamicSounds(ResourceManager manager) {
+      DynamicSoundHelper.clearDefinitions();
+      DynamicSoundHelper.loadDirectories
+         .forEach(
+            (directory, codec) -> {
+               ArrayList<SoundDefinition<?>> resultList = (ArrayList<SoundDefinition<?>>)DynamicSoundHelper.loadedDefinitions.get(directory);
+
+               for (Identifier id : manager.listResources("sounds/" + directory, path -> path.getPath().endsWith(".json")).keySet()) {
+                  try {
+                     Resource resource = (Resource)manager.getResource(id).orElseThrow();
+                     InputStream inputStream = resource.open();
+                     JsonReader reader = new JsonReader(new InputStreamReader(inputStream));
+                     SoundDefinition<?> result = (SoundDefinition<?>)codec.parse(JsonOps.INSTANCE, (JsonElement)GSON.fromJson(reader, JsonObject.class))
+                        .result()
+                        .orElseThrow();
+                     resultList.add(result);
+                     inputStream.close();
+                  } catch (Exception e) {
+                     LOGGER.error("Error occurred while loading resource json: " + id.toString(), e);
+                  }
+               }
+
+               DynamicSoundHelper.loadedDefinitions.put(directory, resultList);
+            }
+         );
+      ArrayList<Item> items = new ArrayList<>();
+      BuiltInRegistries.ITEM.forEach(item -> items.add(item));
+      ArrayList<Item> itemsWithLoadedDefinitions = new ArrayList<>();
+      DynamicSoundHelper.loadedDefinitions.get("items").forEach(definition -> {
+         SoundDefinition<Item> definitionCast = (SoundDefinition<Item>)definition;
+
+         for (Either<ResourceKey<Item>, TagKey<Item>> registryKeyTagKeyEither : definitionCast.getKeys().getInternalList()) {
+            if (registryKeyTagKeyEither.left().isPresent()) {
+               ResourceKey<Item> key = (ResourceKey<Item>)registryKeyTagKeyEither.left().get();
+               Item entry = (Item)BuiltInRegistries.ITEM.getValue(key.identifier());
+               itemsWithLoadedDefinitions.add(entry);
+            } else if (registryKeyTagKeyEither.right().isPresent()) {
+               TagKey<Item> tagKey = (TagKey<Item>)registryKeyTagKeyEither.right().get();
+               Optional<Named<Item>> entriesOpt = BuiltInRegistries.ITEM.get(tagKey);
+               if (!entriesOpt.isEmpty()) {
+                  for (Holder<Item> key : entriesOpt.get()) {
+                     Optional<Reference<Item>> entry = BuiltInRegistries.ITEM.get((ResourceKey)key.unwrapKey().get());
+                     itemsWithLoadedDefinitions.add((Item)entry.get().value());
+                  }
+               }
+            }
+         }
+      });
+   }
+
+   protected Void prepare(ResourceManager manager, ProfilerFiller profiler) {
+      profiler.push("SoundsReloadListener");
+      this.reload(manager);
+      profiler.pop();
+      return null;
+   }
+
+   protected void apply(Void prepared, ResourceManager manager, ProfilerFiller profiler) {
+   }
+}

@@ -1,0 +1,12 @@
+modLoader = "lowcodefml"
+loaderVersion = "[0,)"
+license = "CC0-1.0"
+
+[[mods]]
+    modId = "ipo"
+    version = "7"
+    displayName = "ImprovedPillagerOutpost"
+    displayURL = "https://www.curseforge.com/minecraft/mc-mods/improved-pillager-outpost"
+    updateJSONURL = "https://api.modrinth.com/updates/WQxwMPH5/forge_updates.json"
+    authors = "sashiro"
+    description = '''ImprovedPillagerOutpost by sashiro'''

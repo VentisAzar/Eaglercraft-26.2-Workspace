@@ -1,0 +1,30 @@
+{
+  "type": "cinderscapes:canopied_huge_fungus",
+  "config": {
+    "canopy": {
+      "Name": "cinderscapes:umbral_wart_block"
+    },
+    "decoration": {
+      "Name": "minecraft:shroomlight"
+    },
+    "flesh": {
+      "Name": "cinderscapes:umbral_flesh_block"
+    },
+    "hyphae": {
+      "Name": "cinderscapes:umbral_hyphae",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "planted": true,
+    "soil": {
+      "Name": "cinderscapes:umbral_nylium"
+    },
+    "stem": {
+      "Name": "cinderscapes:umbral_stem",
+      "Properties": {
+        "axis": "y"
+      }
+    }
+  }
+}

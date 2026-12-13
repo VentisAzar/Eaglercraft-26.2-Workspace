@@ -1,0 +1,46 @@
+package dev.imb11.sounds.config;
+
+import dev.imb11.mru.yacl.ConfigHelper;
+import dev.imb11.sounds.config.utils.ConfigGroup;
+import java.util.HashMap;
+
+public class SoundsConfig {
+   public static final ConfigHelper HELPER = new ConfigHelper("sounds", "config");
+   private static final HashMap<Class<?>, ConfigGroup> CONFIG_GROUPS = new HashMap<>();
+
+   private static void addGroup(ConfigGroup group) {
+      CONFIG_GROUPS.put(group.getClass(), group);
+   }
+
+   public static void loadAll() {
+      CONFIG_GROUPS.values().forEach(ConfigGroup::load);
+   }
+
+   public static ConfigGroup[] getAll() {
+      return CONFIG_GROUPS.values().toArray(new ConfigGroup[0]);
+   }
+
+   public static <T extends ConfigGroup> T getRaw(Class<T> clazz) {
+      if (CONFIG_GROUPS.containsKey(clazz)) {
+         return (T)CONFIG_GROUPS.get(clazz);
+      } else {
+         throw new IllegalArgumentException("No config group found for class " + clazz.getName());
+      }
+   }
+
+   public static <T extends ConfigGroup> T get(Class<T> clazz) {
+      if (CONFIG_GROUPS.containsKey(clazz)) {
+         return (T)CONFIG_GROUPS.get(clazz).getHandler().instance();
+      } else {
+         throw new IllegalArgumentException("No config group found for class " + clazz.getName());
+      }
+   }
+
+   static {
+      addGroup(new WorldSoundsConfig());
+      addGroup(new ChatSoundsConfig());
+      addGroup(new EventSoundsConfig());
+      addGroup(new UISoundsConfig());
+      addGroup(new ModConfig());
+   }
+}
