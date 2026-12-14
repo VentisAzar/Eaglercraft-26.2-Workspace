@@ -223,10 +223,10 @@ flowchart TD
 ## Step-by-Step Execution Plan
 
 ```markdown
-1. [ ] Port Phase 0 Datapacks:
+1. [x] Port Phase 0 Datapacks:
        Copy assets & data directories of the 21 structure/worldgen packs directly into game/src/main/resources/.
-2. [ ] Port Phase 1.1 Config Stubs & Small Libs:
-       Integrate MidnightLib, Prism, Iceberg, and ForgeConfigAPIPort into game/src/main/java/.
+2. [/] Port Phase 1.1 Config Stubs & Small Libs:
+       Set up game/src/mods/java, Fabric Loader/ModInitializer shims, EaglerModLoader, and initial Fabric API subset (fabric-api-base, tick events, networking stubs).
 3. [ ] Port Phase 2 Worldgen Foundations:
        Integrate Lithostitched and TerraBlender to unlock custom biomes.
 4. [ ] Port Phase 3 Content:
@@ -236,3 +236,24 @@ flowchart TD
 6. [ ] Port Phase 5/6:
        Add JEI and lightweight performance patches (BadOptimizations, CullLeaves).
 ```
+
+---
+
+## Porting Progress Log
+
+### Completed
+- **Phase 0 (Pure Datapacks & Asset Packs):**
+  - Merged `data/` and `assets/` from all 21 Phase 0 packs (plus 26.2 overlays for `lithosphere-1.9` and `Geophilic v3.7.mod`) into `game/src/main/resources/`.
+  - Copied **15,323** resource/data files, merged **517** tag JSONs (`values` arrays deduplicated), and merged **5** language JSONs (`assets/minecraft/lang/*.json`) without overwriting vanilla entries.
+  - Note: `[Fabric]CTOV-26-2-4.1.1` also contains 12 Java files (config/compat) that will be handled with Phase 1/2 Java integration.
+- **Gradle Mod Source Set:**
+  - Added `game/src/mods/java` to `game/build.gradle.kts` (`sourceSets.main.java.srcDir("src/mods/java")`).
+- **Fabric Loader & Mod Runtime Shims (`game/src/mods/java`):**
+  - Created `net.fabricmc.api.*` (`ModInitializer`, `ClientModInitializer`, `DedicatedServerModInitializer`, `EnvType`, `Environment`, `EnvironmentInterface`).
+  - Created `net.fabricmc.loader.api.*` (`FabricLoader`, `ModContainer`, `Version`, `SemanticVersion`, `MappingResolver`, `ModMetadata`, `EntrypointContainer`).
+  - Created `net.lax1dude.eaglercraft.mods.EaglerModLoader` to register ported mod IDs, config/game directories, and common/client entrypoints.
+
+### In Progress
+- **Phase 1.1 (Fabric API Subset):**
+  - Added `fabric-api-base` (16 classes) and lightweight API shims for `ServerTickEvents`, `ClientTickEvents`, `PayloadTypeRegistry`, `ServerPlayNetworking`, and `ClientPlayNetworking`.
+  - `./gradlew :game:compileJava` currently has **3** decompiler generic-cast errors in `fabric-api-base` (`EventFactoryImpl.java`, `ArrayBackedEvent.java`, `EventFactory.java`) to fix before proceeding to Phase 1.2 config libraries (`MidnightLib`, `Prism`, `ForgeConfigAPIPort`, etc.) and wiring `EaglerModLoader` hooks into `Bootstrap.java` / `Minecraft.java`.
