@@ -675,6 +675,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       this.gameRenderer.registerPanoramaTextures(this.textureManager);
       this.timerQuery = new TimerQuery();
       this.gui.setScreen(new GenericMessageScreen(Component.translatable("gui.loadingMinecraft")));
+      net.lax1dude.eaglercraft.mods.EaglerModLoader.getInstance().initClient();
       List<PackResources> packs = this.resourcePackRepository.openAllSelected();
       this.reloadStateTracker.startReload(ResourceLoadStateTracker.ReloadReason.INITIAL, packs);
       ReloadInstance reloadInstance = this.resourceManager
@@ -1962,6 +1963,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       long eaglerTickStarted = eaglerPerfEnabled ? Util.getNanos() : 0L;
       long eaglerPhaseStarted = eaglerTickStarted;
       this.clientTickCount++;
+      net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.START_CLIENT_TICK.invoker().onStartTick(this);
       if (this.level != null && !this.pause) {
          this.level.tickRateManager().tick();
       }
@@ -2129,6 +2131,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
          EaglerClientPerf.clientTickPhase(EaglerClientPerf.TICK_KEYBOARD, now - eaglerPhaseStarted);
          EaglerClientPerf.clientTickPhase(EaglerClientPerf.TICK_TOTAL, now - eaglerTickStarted);
       }
+      net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.invoker().onEndTick(this);
    }
 
    private boolean isLevelRunningNormally() {

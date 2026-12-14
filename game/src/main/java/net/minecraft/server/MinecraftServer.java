@@ -1138,6 +1138,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
 
       net.lax1dude.eaglercraft.v1_8.sp.server.EaglerServerPerf.serverTickPhase("tickServer");
       this.tickCount++;
+      net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.START_SERVER_TICK.invoker().onStartTick(this);
       this.tickRateManager.tick();
       this.tickChildren(haveTime);
       if (nano - this.lastServerStatus >= STATUS_EXPIRE_TIME_NANOS) {
@@ -1179,6 +1180,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
       this.smoothedTickTimeMillis = this.smoothedTickTimeMillis * 0.8F + (float)tickTime / (float)TimeUtil.NANOSECONDS_PER_MILLISECOND * 0.19999999F;
       this.logTickMethodTime(nano);
       profiler.pop();
+      net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.invoker().onEndTick(this);
    }
 
    protected void processPacketsAndTick(final boolean sprinting) {

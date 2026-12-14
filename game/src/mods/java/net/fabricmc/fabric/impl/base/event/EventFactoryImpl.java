@@ -77,7 +77,7 @@ public final class EventFactoryImpl {
                .insertParameterTypes(0, target.type().parameterType(0));
             MethodHandle objTarget = MethodHandles.explicitCastArguments(target, objTargetType);
             Object[] args = new Object[target.type().parameterCount()];
-            args[0] = invokerSetup.apply((Object[])Array.newInstance(handlerClass, 0));
+            args[0] = invokerSetup.apply((T[])Array.newInstance(handlerClass, 0));
             defValue = objTarget.invokeWithArguments(args);
          }
       } catch (Throwable t) {

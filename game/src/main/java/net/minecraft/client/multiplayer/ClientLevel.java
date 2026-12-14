@@ -294,6 +294,7 @@ public class ClientLevel extends Level implements BlockAndTintGetter, CacheSlot.
    }
 
    public void tick(final BooleanSupplier haveTime) {
+      net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.START_LEVEL_TICK.invoker().onStartTick(this);
       this.updateSkyBrightness();
       if (this.tickRateManager().runsNormally()) {
          this.getWorldBorder().tick();
@@ -333,6 +334,7 @@ public class ClientLevel extends Level implements BlockAndTintGetter, CacheSlot.
 
       JvmProfiler.INSTANCE.onClientTick(this.minecraft.getFps());
       this.environmentAttributes().invalidateTickCache();
+      net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_LEVEL_TICK.invoker().onEndTick(this);
    }
 
    public void tickWeatherEffects() {

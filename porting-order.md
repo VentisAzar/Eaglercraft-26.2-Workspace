@@ -252,8 +252,12 @@ flowchart TD
   - Created `net.fabricmc.api.*` (`ModInitializer`, `ClientModInitializer`, `DedicatedServerModInitializer`, `EnvType`, `Environment`, `EnvironmentInterface`).
   - Created `net.fabricmc.loader.api.*` (`FabricLoader`, `ModContainer`, `Version`, `SemanticVersion`, `MappingResolver`, `ModMetadata`, `EntrypointContainer`).
   - Created `net.lax1dude.eaglercraft.mods.EaglerModLoader` to register ported mod IDs, config/game directories, and common/client entrypoints.
+- **Phase 1.1 Foundation API Hooks:**
+  - Fixed decompiler generic-cast issues in `fabric-api-base` (`EventFactoryImpl.java`, `ArrayBackedEvent.java`, `EventFactory.java`).
+  - Integrated Fabric lifecycle tick hooks (`ServerTickEvents`, `ClientTickEvents`) directly into game loop points in `Bootstrap.java`, `Minecraft.java`, `MinecraftServer.java`, `ServerLevel.java`, and `ClientLevel.java`.
+  - Verified `./gradlew :game:compileJava` builds cleanly with `fabric-api-base` and lifecycle event hooks intact.
 
 ### In Progress
-- **Phase 1.1 (Fabric API Subset):**
-  - Added `fabric-api-base` (16 classes) and lightweight API shims for `ServerTickEvents`, `ClientTickEvents`, `PayloadTypeRegistry`, `ServerPlayNetworking`, and `ClientPlayNetworking`.
-  - `./gradlew :game:compileJava` currently has **3** decompiler generic-cast errors in `fabric-api-base` (`EventFactoryImpl.java`, `ArrayBackedEvent.java`, `EventFactory.java`) to fix before proceeding to Phase 1.2 config libraries (`MidnightLib`, `Prism`, `ForgeConfigAPIPort`, etc.) and wiring `EaglerModLoader` hooks into `Bootstrap.java` / `Minecraft.java`.
+- **Phase 1.2 / 1.3 Configuration and Helper Libraries:**
+  - Unpacking and integrating initial Phase 1 libraries (`MidnightLib`, `Prism`) into `game/src/mods/java/`.
+  - Resolving class hierarchy adaptations, ModMenu API dependencies, and Mixins for `MidnightLib` and `Prism`.

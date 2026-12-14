@@ -359,6 +359,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
       }
       ProfilerFiller profiler = Profiler.get();
       this.handlingTick = true;
+      net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.START_LEVEL_TICK.invoker().onStartTick(this);
       this.environmentAttributes().invalidateTickCache();
       TickRateManager tickRateManager = this.tickRateManager();
       boolean runs = tickRateManager.runsNormally();
@@ -514,6 +515,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
 				eaglerChunkStarted - eaglerLevelStarted, eaglerChunkFinished - eaglerChunkStarted,
 				net.lax1dude.eaglercraft.v1_8.EagRuntime.steadyTimeMillis() - eaglerChunkFinished);
 	  }
+      net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_LEVEL_TICK.invoker().onEndTick(this);
    }
 
    @Override

@@ -85,6 +85,7 @@ public class Bootstrap {
          BuiltInRegistries.bootStrap();
          CreativeModeTabs.validate();
          wrapStreams();
+         net.lax1dude.eaglercraft.mods.EaglerModLoader.getInstance().initCommon();
          bootstrapDuration.set(Duration.between(start, Instant.now()).toMillis());
       }
    }
