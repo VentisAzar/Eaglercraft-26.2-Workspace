@@ -28,7 +28,7 @@ public class Event<T> {
    }
 
    void update() {
-      this.invoker = this.invokerFactory.apply((T)this.listeners);
+      this.invoker = this.invokerFactory.apply(this.listeners);
    }
 
    public void register(T listener) {

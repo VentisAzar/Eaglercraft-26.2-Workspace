@@ -123,14 +123,14 @@ public abstract class MidnightConfig {
          } else if (info.dataType == boolean.class) {
             Function<Object, Component> func = value -> Component.translatable((Boolean)value ? "gui.yes" : "gui.no")
                .withStyle((Boolean)value ? ChatFormatting.GREEN : ChatFormatting.RED);
-            info.function = new SimpleEntry<>(button -> {
+            info.function = new SimpleEntry<net.minecraft.client.gui.components.Button.OnPress, Function<Object, Component>>(button -> {
                info.setValue(!(Boolean)info.value);
                button.setMessage(func.apply(info.value));
             }, func);
          } else if (info.dataType.isEnum()) {
             List<?> values = Arrays.asList(field.getType().getEnumConstants());
             Function<Object, Component> func = value -> this.getEnumTranslatableText(value, info);
-            info.function = new SimpleEntry<>(button -> {
+            info.function = new SimpleEntry<net.minecraft.client.gui.components.Button.OnPress, Function<Object, Component>>(button -> {
                int index = values.indexOf(info.value) + 1;
                info.setValue(values.get(index >= values.size() ? 0 : index));
                button.setMessage(func.apply(info.value));

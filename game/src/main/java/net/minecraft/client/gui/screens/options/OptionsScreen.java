@@ -34,6 +34,7 @@ public class OptionsScreen extends Screen implements HasGamemasterPermissionReac
    private final Screen lastScreen;
    private final Options options;
    private final boolean inWorld;
+   private net.minecraft.client.gui.components.SpriteIconButton midnightlib$button = null;
 
    public OptionsScreen(final Screen lastScreen, final Options options, final boolean inWorld) {
       super(TITLE);
@@ -85,12 +86,33 @@ public class OptionsScreen extends Screen implements HasGamemasterPermissionReac
       this.layout.addToContents(gridLayout);
       this.layout.addToFooter(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose()).width(200).build());
       this.layout.visitWidgets(x$0 -> this.addRenderableWidget(x$0));
+      if (eu.midnightdust.core.config.MidnightLibConfig.shouldShowButton()) {
+         if (this.midnightlib$button == null) {
+            this.midnightlib$button = net.minecraft.client.gui.components.SpriteIconButton.builder(
+                  Component.translatable("midnightlib.overview.title"),
+                  buttonWidget -> this.minecraft.gui.setScreen(new eu.midnightdust.core.screen.MidnightConfigOverviewScreen(this)),
+                  true
+               )
+               .sprite(net.minecraft.resources.Identifier.fromNamespaceAndPath("midnightlib", "icon/midnightlib"), 16, 16)
+               .size(20, 20)
+               .build();
+         }
+         this.midnightlib$setButtonPos();
+         this.addRenderableWidget(this.midnightlib$button);
+      }
       this.repositionElements();
    }
 
    @Override
    protected void repositionElements() {
       this.layout.arrangeElements();
+      if (eu.midnightdust.core.config.MidnightLibConfig.shouldShowButton() && this.midnightlib$button != null) {
+         this.midnightlib$setButtonPos();
+      }
+   }
+
+   private void midnightlib$setButtonPos() {
+      this.midnightlib$button.setPosition(this.layout.getWidth() / 2 + 158, this.layout.getY() + this.layout.getFooterHeight() - 4);
    }
 
    @Override

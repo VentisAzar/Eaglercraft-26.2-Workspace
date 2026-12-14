@@ -10,7 +10,7 @@ public class ToggleableEvent<T> {
 
    private ToggleableEvent(Class<? super T> type, Function<T[], T> invokerFactory) {
       this.event = EventFactory.create(type, invokerFactory);
-      this.dummyInvoker = invokerFactory.apply((Object[])Array.newInstance(type, 0));
+      this.dummyInvoker = invokerFactory.apply((T[])Array.newInstance(type, 0));
    }
 
    public static <T> ToggleableEvent<T> create(Class<? super T> type, Function<T[], T> invokerFactory) {

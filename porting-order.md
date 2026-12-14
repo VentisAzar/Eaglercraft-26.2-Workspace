@@ -225,8 +225,8 @@ flowchart TD
 ```markdown
 1. [x] Port Phase 0 Datapacks:
        Copy assets & data directories of the 21 structure/worldgen packs directly into game/src/main/resources/.
-2. [/] Port Phase 1.1 Config Stubs & Small Libs:
-       Set up game/src/mods/java, Fabric Loader/ModInitializer shims, EaglerModLoader, and initial Fabric API subset (fabric-api-base, tick events, networking stubs).
+2. [x] Port Phase 1.1 Foundation API Hooks & Initial Utility/Config Libraries:
+       Set up game/src/mods/java, Fabric Loader/ModInitializer shims, EaglerModLoader, Fabric API base/tick/command hooks, and integrated MidnightLib + Prism.
 3. [ ] Port Phase 2 Worldgen Foundations:
        Integrate Lithostitched and TerraBlender to unlock custom biomes.
 4. [ ] Port Phase 3 Content:
@@ -257,7 +257,19 @@ flowchart TD
   - Integrated Fabric lifecycle tick hooks (`ServerTickEvents`, `ClientTickEvents`) directly into game loop points in `Bootstrap.java`, `Minecraft.java`, `MinecraftServer.java`, `ServerLevel.java`, and `ClientLevel.java`.
   - Verified `./gradlew :game:compileJava` builds cleanly with `fabric-api-base` and lifecycle event hooks intact.
 
+- **Phase 1.1 & Initial Phase 1.2 Configuration / Utility Libraries:**
+  - Integrated `fabric-command-api-v2` / `CommandRegistrationCallback` in `game/src/mods/java/net/fabricmc/fabric/api/command/v2/CommandRegistrationCallback.java` and hooked command registration into `net.minecraft.commands.Commands`.
+  - Integrated `ModMenuApi` stubs in `com.terraformersmc.modmenu.api`.
+  - Ported **MidnightLib** (`midnightlib-fabric-1.10.0+26.2`):
+    - Adapted Mixin options button directly into `OptionsScreen.java`.
+    - Resolved lambda closure finality & generic parameter inferencing in `MidnightConfigScreen.java` and `MidnightConfig.java`.
+    - Registered client entrypoints and assets into `game/src/main/resources/assets/midnightlib`.
+  - Ported **Prism** (`Prism-26.2-fabric-1.1.2`):
+    - Adapted `TextColorMixin` into native `net.minecraft.network.chat.TextColor` by implementing `IColor` directly and widening constructors/methods.
+    - Integrated `RenderTickEvent.START` directly into `Minecraft.java` rendering loop.
+    - Registered mod assets into `game/src/main/resources/assets/highlighter`.
+  - Verified compilation of `:game:compileJava` (BUILD SUCCESSFUL).
+
 ### In Progress
-- **Phase 1.2 / 1.3 Configuration and Helper Libraries:**
-  - Unpacking and integrating initial Phase 1 libraries (`MidnightLib`, `Prism`) into `game/src/mods/java/`.
-  - Resolving class hierarchy adaptations, ModMenu API dependencies, and Mixins for `MidnightLib` and `Prism`.
+- **Phase 1.2 / 1.3 Remaining Configuration & Helper Libraries:**
+  - Porting `Cloth Config` (`cloth-config-26.2.155`), `ForgeConfigAPIPort`, `Iceberg`, `MRU`, and `CristelLib`.

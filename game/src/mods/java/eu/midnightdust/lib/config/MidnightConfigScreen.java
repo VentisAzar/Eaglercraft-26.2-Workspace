@@ -184,24 +184,31 @@ public class MidnightConfigScreen extends Screen {
 
       while (true) {
          boolean visibleButLocked;
-         EntryInfo info;
+         EntryInfo resolvedInfo = null;
          do {
             if (!var12.hasNext()) {
                return;
             }
 
-            info = (EntryInfo)var12.next();
-            info.updateConditions();
-            if (info.conditionsMet) {
+            EntryInfo candidate = (EntryInfo)var12.next();
+            candidate.updateConditions();
+            if (candidate.conditionsMet) {
+               resolvedInfo = candidate;
                break;
             }
 
             visibleButLocked = false;
 
-            for (MidnightConfig.Condition condition : info.conditions) {
+            for (MidnightConfig.Condition condition : candidate.conditions) {
                visibleButLocked |= condition.visibleButLocked();
             }
-         } while (!visibleButLocked);
+            if (visibleButLocked) {
+               resolvedInfo = candidate;
+               break;
+            }
+         } while (true);
+
+         final EntryInfo info = resolvedInfo;
 
          if (info.modid.equals(this.modid) && (info.tab == null || info.tab == this.tabManager.getCurrentTab())) {
             SpriteIconButton resetButton = SpriteIconButton.builder(Component.translatable("controls.reset"), button -> {
@@ -214,7 +221,9 @@ public class MidnightConfigScreen extends Screen {
             if (info.function != null) {
                MidnightConfig.Entry e = info.entry;
                AbstractWidget widget;
-               if (info.function instanceof Entry<OnPress, Function<Object, Component>> values) {
+               if (info.function instanceof Entry<?, ?> rawValues) {
+                  @SuppressWarnings("unchecked")
+                  Entry<OnPress, Function<Object, Component>> values = (Entry<OnPress, Function<Object, Component>>)rawValues;
                   if (info.dataType.isEnum()) {
                      values.setValue(value -> this.instance.getEnumTranslatableText(value, info));
                   }

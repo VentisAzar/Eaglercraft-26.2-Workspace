@@ -1356,6 +1356,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
 
       try {
          profiler.popPush("frame");
+         com.anthonyhilyard.prism.events.client.RenderTickEvent.START.invoker().onStart(this.getDeltaTracker());
          this.renderFrame(advanceGameTime);
       } catch (Exception e) {
          CrashReport report = CrashReport.forThrowable(e, "Render Frame");

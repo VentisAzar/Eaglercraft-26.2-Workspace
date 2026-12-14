@@ -43,6 +43,14 @@ public final class EaglerModLoader implements FabricLoader {
 		registerMod("fabric-item-api-v1", "Fabric Item API (v1)", "14.5.0");
 		registerMod("fabric-object-builder-api-v1", "Fabric Object Builder API (v1)", "24.1.1");
 		registerMod("fabric-networking-api-v1", "Fabric Networking API (v1)", "6.3.4");
+		registerMod("fabric-command-api-v2", "Fabric Command API (v2)", "2.2.40");
+
+		// Phase 1.2 / 1.3 Libraries
+		registerMod("midnightlib", "MidnightLib", "1.10.0");
+		registerEntrypoint("midnightlib", "client", eu.midnightdust.core.MidnightLib::new);
+		registerEntrypoint("midnightlib", "modmenu", eu.midnightdust.core.MidnightLib.ModMenuInit::new);
+
+		registerMod("prism", "Prism", "1.1.2");
 	}
 
 	public static EaglerModLoader getInstance() {

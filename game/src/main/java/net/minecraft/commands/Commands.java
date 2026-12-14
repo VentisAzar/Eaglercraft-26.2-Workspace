@@ -257,6 +257,7 @@ public class Commands {
       WaypointCommand.register(this.dispatcher, context);
       WeatherCommand.register(this.dispatcher);
       WorldBorderCommand.register(this.dispatcher);
+      net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.invoker().register(this.dispatcher, context, commandSelection);
       if (JvmProfiler.INSTANCE.isAvailable()) {
          JfrCommand.register(this.dispatcher);
       }

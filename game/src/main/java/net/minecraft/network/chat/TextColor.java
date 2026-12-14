@@ -10,7 +10,7 @@ import java.util.Objects;
 import net.minecraft.ChatFormatting;
 import org.jspecify.annotations.Nullable;
 
-public final class TextColor {
+public class TextColor implements com.anthonyhilyard.prism.util.IColor {
    private static final String CUSTOM_COLOR_PREFIX = "#";
    public static final Codec<TextColor> CODEC = Codec.STRING.comapFlatMap(TextColor::parseColor, TextColor::serialize);
    private static final Map<String, TextColor> NAMED_COLORS = new HashMap<>();
@@ -30,17 +30,32 @@ public final class TextColor {
    public static final TextColor LIGHT_PURPLE = named("light_purple", 16733695);
    public static final TextColor YELLOW = named("yellow", 16777045);
    public static final TextColor WHITE = named("white", 16777215);
-   private final int value;
-   private final @Nullable String name;
+   private int value;
+   protected final @Nullable String name;
 
-   private TextColor(final int value, final String name) {
-      this.value = value & 16777215;
+   protected TextColor(final int value, final String name) {
+      this.value = value & -1;
       this.name = name;
    }
 
-   private TextColor(final int value) {
-      this.value = value & 16777215;
+   protected TextColor(final int value) {
+      this.value = value & -1;
       this.name = null;
+   }
+
+   @Override
+   public @Nullable String getName() {
+      return this.name;
+   }
+
+   @Override
+   public int getIntValue() {
+      return this.value;
+   }
+
+   @Override
+   public boolean isAnimated() {
+      return false;
    }
 
    private static TextColor named(final String name, final int rgb) {
@@ -112,8 +127,8 @@ public final class TextColor {
    public static DataResult<TextColor> parseColor(final String color) {
       if (color.startsWith("#")) {
          try {
-            int value = Integer.parseInt(color.substring(1), 16);
-            return value >= 0 && value <= 16777215
+            int value = Integer.parseUnsignedInt(color.substring(1), 16);
+            return Integer.compareUnsigned(value, 0) >= 0 && Integer.compareUnsigned(value, -1) <= 0
                ? DataResult.success(fromRgb(value), Lifecycle.stable())
                : DataResult.error(() -> "Color value out of range: " + color);
          } catch (NumberFormatException e) {
