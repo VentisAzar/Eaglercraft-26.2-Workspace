@@ -268,8 +268,13 @@ flowchart TD
     - Adapted `TextColorMixin` into native `net.minecraft.network.chat.TextColor` by implementing `IColor` directly and widening constructors/methods.
     - Integrated `RenderTickEvent.START` directly into `Minecraft.java` rendering loop.
     - Registered mod assets into `game/src/main/resources/assets/highlighter`.
+  - Ported **ForgeConfigAPIPort** (`ForgeConfigAPIPort-v26.2.1-mc26.2.x-Fabric`):
+    - Integrated bundled `core-3.8.4.jar` and `toml-3.8.4.jar` NightConfig libraries into `game/libs/` dependency tree.
+    - Ported configuration specifications, NeoForge/Forge compatibility layers (`net.neoforged.*`, `net.minecraftforge.*`), and `fuzs.forgeconfigapiport.*`.
+    - Fixed decompiler synthetic `SwitchBootstraps.typeSwitch` bytecode constructs in `ConfigurationScreen.java` to standard Java pattern matches.
+    - Copied `forgeconfigapiport` assets to `game/src/main/resources/assets/`.
   - Verified compilation of `:game:compileJava` (BUILD SUCCESSFUL).
 
 ### In Progress
 - **Phase 1.2 / 1.3 Remaining Configuration & Helper Libraries:**
-  - Porting `Cloth Config` (`cloth-config-26.2.155`), `ForgeConfigAPIPort`, `Iceberg`, `MRU`, and `CristelLib`.
+  - Porting `Cloth Config` (`cloth-config-26.2.155`), `Iceberg`, `MRU`, and `CristelLib`.

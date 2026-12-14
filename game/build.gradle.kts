@@ -12,6 +12,7 @@ sourceSets {
 
 dependencies {
 	implementation(project(":platform"))
+	implementation(fileTree("libs") { include("*.jar") })
 
 	// Vanilla 26.2 dependency set, generated from the official version JSON
 	// (https://piston-meta.mojang.com/v1/packages/73300f962b1d9c183957806be67850b740d3c949/26.2.json)
