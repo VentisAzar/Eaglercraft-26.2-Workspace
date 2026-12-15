@@ -220,7 +220,7 @@ public class ConfigTracker {
       }
 
       SynchronizedConfig newConfig = new SynchronizedConfig(InMemoryCommentedFormat.defaultInstance(), LinkedHashMap::new);
-      newConfig.bulkCommentedUpdate(view -> TomlFormat.instance().createParser().parse(new ByteArrayInputStream(bytes), view, ParsingMode.REPLACE));
+      newConfig.bulkCommentedUpdate(view -> { TomlFormat.instance().createParser().parse(new ByteArrayInputStream(bytes), view, ParsingMode.REPLACE); });
       modConfig.setConfig(new LoadedConfig(newConfig, null, modConfig), ModConfigEventsHelper::onReloading);
    }
 
@@ -279,7 +279,7 @@ public class ConfigTracker {
    private static ConcurrentCommentedConfig readConfig(Path path) throws IOException, ParsingException {
       try (BufferedReader reader = Files.newBufferedReader(path)) {
          SynchronizedConfig config = new SynchronizedConfig(TomlFormat.instance(), LinkedHashMap::new);
-         config.bulkCommentedUpdate(view -> new TomlParser().parse(reader, view, ParsingMode.REPLACE));
+         config.bulkCommentedUpdate(view -> { new TomlParser().parse(reader, view, ParsingMode.REPLACE); });
          return config;
       }
    }

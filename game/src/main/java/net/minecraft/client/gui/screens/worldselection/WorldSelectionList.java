@@ -127,7 +127,7 @@ public class WorldSelectionList extends ObjectSelectionList<WorldSelectionList.E
    }
 
    @Override
-   protected void clearEntries() {
+   public void clearEntries() {
       this.children().forEach(WorldSelectionList.Entry::close);
       super.clearEntries();
    }

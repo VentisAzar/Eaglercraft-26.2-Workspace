@@ -2,6 +2,8 @@ package net.fabricmc.fabric.api.networking.v1;
 
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,6 +14,14 @@ public final class ServerPlayNetworking {
 
 	public static boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
 		return false;
+	}
+
+	public static boolean canSend(ServerGamePacketListenerImpl handler, CustomPacketPayload.Type<?> type) {
+		return false;
+	}
+
+	public static Packet<?> createClientboundPacket(CustomPacketPayload payload) {
+		return new ClientboundCustomPayloadPacket(payload);
 	}
 
 	public static void send(ServerPlayer player, CustomPacketPayload payload) {

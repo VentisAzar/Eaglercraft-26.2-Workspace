@@ -81,7 +81,7 @@ public abstract class AbstractSelectionList<E extends AbstractSelectionList.Entr
       this.scrollToEntry(this.children.get(secondIndex));
    }
 
-   protected void clearEntries() {
+   public void clearEntries() {
       this.children.clear();
       this.selected = null;
    }

@@ -15,7 +15,7 @@ public abstract class Button extends AbstractButton {
    public static final int DEFAULT_HEIGHT = 20;
    public static final int DEFAULT_SPACING = 8;
    protected static final Button.CreateNarration DEFAULT_NARRATION = defaultNarrationSupplier -> defaultNarrationSupplier.get();
-   protected final Button.OnPress onPress;
+   public Button.OnPress onPress;
    protected final Button.CreateNarration createNarration;
 
    public static Button.Builder builder(final Component message, final Button.OnPress onPress) {

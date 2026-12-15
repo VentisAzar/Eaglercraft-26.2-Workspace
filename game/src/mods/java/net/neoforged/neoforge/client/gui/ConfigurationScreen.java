@@ -720,7 +720,7 @@ public final class ConfigurationScreen extends OptionsSubScreen {
                      } else if (cv.getClass() == ModConfigSpec.ConfigValue.class && valueSpec.getDefault() instanceof Double) {
                         var10000 = this.createDoubleValue(key, valueSpec, () -> (Double)cv.getRaw(), cv::set);
                      } else if (cv.getClass() == ModConfigSpec.ConfigValue.class && valueSpec.getDefault() instanceof Enum) {
-                        var10000 = this.createEnumValue(key, valueSpec, cv::getRaw, cv::set);
+                        var10000 = this.createEnumValue(key, valueSpec, () -> (Enum)cv.getRaw(), cv::set);
                      } else {
                         switch (cv) {
                            case ModConfigSpec.BooleanValue value:
@@ -736,7 +736,7 @@ public final class ConfigurationScreen extends OptionsSubScreen {
                               var10000 = this.createDoubleValue(key, valueSpec, value::getRaw, value::set);
                               break;
                            case ModConfigSpec.EnumValue value:
-                              var10000 = this.createEnumValue(key, valueSpec, value::getRaw, value::set);
+                              var10000 = this.createEnumValue(key, valueSpec, () -> (Enum)value.getRaw(), value::set);
                               break;
                            default:
                               var10000 = this.createOtherValue(key, cv);
@@ -850,7 +850,7 @@ public final class ConfigurationScreen extends OptionsSubScreen {
          return new ConfigurationScreen.ConfigurationSectionScreen.Element(
             this.getTranslationComponent(key),
             this.getTooltipComponent(key, null),
-            new OptionInstance(
+            new OptionInstance<Boolean>(
                this.getTranslationKey(key),
                this.getTooltip(key, null),
                OptionInstance.BOOLEAN_TO_STRING,
@@ -876,7 +876,7 @@ public final class ConfigurationScreen extends OptionsSubScreen {
          return new ConfigurationScreen.ConfigurationSectionScreen.Element(
             this.getTranslationComponent(key),
             this.getTooltipComponent(key, null),
-            new OptionInstance(
+            new OptionInstance<T>(
                this.getTranslationKey(key),
                this.getTooltip(key, null),
                (caption, displayvalue) -> (Component)(displayvalue instanceof TranslatableEnum tenum
@@ -912,7 +912,7 @@ public final class ConfigurationScreen extends OptionsSubScreen {
          return new ConfigurationScreen.ConfigurationSectionScreen.Element(
             this.getTranslationComponent(key),
             this.getTooltipComponent(key, null),
-            new OptionInstance(
+            new OptionInstance<Integer>(
                this.getTranslationKey(key),
                this.getTooltip(key, range),
                (caption, displayvalue) -> Component.literal(displayvalue + ""),
@@ -1247,7 +1247,7 @@ public final class ConfigurationScreen extends OptionsSubScreen {
          public Function<OptionInstance<T>, AbstractWidget> createButton(
             TooltipSupplier<T> tooltip, Options options, int x, int y, int width, ValueUpdateListener<? super T> target
          ) {
-            return optionsInstance -> CycleButton.builder(optionsInstance.toString, optionsInstance::get)
+            return optionsInstance -> CycleButton.<T>builder(optionsInstance.toString, optionsInstance::get)
                .withValues(ValueListSupplier.create(this.values))
                .withTooltip(tooltip)
                .displayOnlyValue()

@@ -24,7 +24,7 @@ public record ForgeConfigSpecAdapter(IConfigSpec<?> spec) implements net.neoforg
    }
 
    @Override
-   public void acceptConfig(@Nullable IConfigSpec.ILoadedConfig loadedConfig) {
+   public void acceptConfig(@Nullable net.neoforged.fml.config.IConfigSpec.ILoadedConfig loadedConfig) {
       CommentedConfig config;
       if (loadedConfig != null) {
          Path path = getConfigPath(loadedConfig);

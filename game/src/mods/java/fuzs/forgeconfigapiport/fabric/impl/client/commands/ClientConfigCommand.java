@@ -26,14 +26,14 @@ public class ClientConfigCommand {
 
    public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
       dispatcher.register(
-         (LiteralArgumentBuilder)LiteralArgumentBuilder.literal("config")
+         LiteralArgumentBuilder.<FabricClientCommandSource>literal("config")
             .then(
-               LiteralArgumentBuilder.literal("showfile")
+               LiteralArgumentBuilder.<FabricClientCommandSource>literal("showfile")
                   .then(
-                     RequiredArgumentBuilder.argument("mod", ModIdArgument.modIdArgument(ClientConfigCommand::hasAnyModConfig))
+                     RequiredArgumentBuilder.<FabricClientCommandSource, String>argument("mod", ModIdArgument.modIdArgument(ClientConfigCommand::hasAnyModConfig))
                         .then(
-                           RequiredArgumentBuilder.argument("type", EnumArgument.<ModConfig.Type>enumArgument(ModConfig.Type.class))
-                              .executes(ClientConfigCommand::showFile)
+                           RequiredArgumentBuilder.<FabricClientCommandSource, ModConfig.Type>argument("type", EnumArgument.<ModConfig.Type>enumArgument(ModConfig.Type.class))
+                              .executes(context -> showFile(context))
                         )
                   )
             )

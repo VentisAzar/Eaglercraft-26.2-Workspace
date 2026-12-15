@@ -79,7 +79,7 @@ public abstract class ClientCommonPacketListenerImpl implements ClientCommonPack
    private static final Component GENERIC_DISCONNECT_MESSAGE = Component.translatable("disconnect.lost");
    private static final Logger LOGGER = LogUtils.getLogger();
    protected final Minecraft minecraft;
-   protected final Connection connection;
+   public final Connection connection;
    protected final @Nullable ServerData serverData;
    protected @Nullable String serverBrand;
    protected final @Nullable Screen postDisconnectScreen;

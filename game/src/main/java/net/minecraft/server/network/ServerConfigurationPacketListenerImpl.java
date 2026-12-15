@@ -222,7 +222,11 @@ public class ServerConfigurationPacketListenerImpl extends ServerCommonPacketLis
       }
    }
 
-   private void finishCurrentTask(final ConfigurationTask.Type taskTypeToFinish) {
+   public void addTask(final ConfigurationTask task) {
+      this.configurationTasks.add(task);
+   }
+
+   public void finishCurrentTask(final ConfigurationTask.Type taskTypeToFinish) {
       ConfigurationTask.Type currentTaskType = this.currentTask != null ? this.currentTask.type() : null;
       if (!taskTypeToFinish.equals(currentTaskType)) {
          throw new IllegalStateException("Unexpected request for task finish, current task: " + currentTaskType + ", requested: " + taskTypeToFinish);

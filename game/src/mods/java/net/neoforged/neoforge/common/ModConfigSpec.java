@@ -346,7 +346,7 @@ public class ModConfigSpec implements IConfigSpec {
       }
 
       public <V extends Comparable<? super V>> ModConfigSpec.ConfigValue<V> defineInRange(List<String> path, V defaultValue, V min, V max, Class<V> clazz) {
-         return this.defineInRange(path, () -> defaultValue, min, max, clazz);
+         return this.defineInRange(path, (Supplier<V>)() -> defaultValue, min, max, clazz);
       }
 
       public <V extends Comparable<? super V>> ModConfigSpec.ConfigValue<V> defineInRange(

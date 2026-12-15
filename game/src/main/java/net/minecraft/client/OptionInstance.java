@@ -39,12 +39,12 @@ public final class OptionInstance<T> {
       : CommonComponents.OPTION_OFF;
    public static final OptionInstance.ValueUpdateListener<Object> NO_ACTION = var0 -> {};
    private final OptionInstance.TooltipSupplier<T> tooltip;
-   private final Function<T, Component> toString;
-   private final OptionInstance.ValueSet<T> values;
-   private final Codec<T> codec;
-   private final T initialValue;
-   private final OptionInstance.ValueUpdateListener<? super T> onValueUpdate;
-   private final Component caption;
+   public final Function<T, Component> toString;
+   public final OptionInstance.ValueSet<T> values;
+   public final Codec<T> codec;
+   public final T initialValue;
+   public final OptionInstance.ValueUpdateListener<? super T> onValueUpdate;
+   public final Component caption;
    private T value;
 
    public static OptionInstance<Boolean> createBoolean(

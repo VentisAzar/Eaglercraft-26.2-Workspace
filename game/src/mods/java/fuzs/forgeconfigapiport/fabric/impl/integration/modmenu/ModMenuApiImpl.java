@@ -12,7 +12,7 @@ public final class ModMenuApiImpl implements ModMenuApi {
    public ConfigScreenFactory<?> getModConfigScreenFactory() {
       return CommonAbstractions.INSTANCE.isDevelopmentEnvironment("forgeconfigapiport")
          ? screen -> new ConfigurationScreen("forgeconfigapiport", screen)
-         : super.getModConfigScreenFactory();
+         : ModMenuApi.super.getModConfigScreenFactory();
    }
 
    public Map<String, ConfigScreenFactory<?>> getProvidedConfigScreenFactories() {

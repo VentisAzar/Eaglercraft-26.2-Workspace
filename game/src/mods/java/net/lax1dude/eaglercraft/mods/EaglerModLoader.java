@@ -51,6 +51,14 @@ public final class EaglerModLoader implements FabricLoader {
 		registerEntrypoint("midnightlib", "modmenu", eu.midnightdust.core.MidnightLib.ModMenuInit::new);
 
 		registerMod("prism", "Prism", "1.1.2");
+
+		registerMod("forgeconfigapiport", "Forge Config API Port", "26.2.1");
+		registerEntrypoint("forgeconfigapiport", "main", fuzs.forgeconfigapiport.fabric.impl.ForgeConfigAPIPortFabric::new);
+		registerEntrypoint("forgeconfigapiport", "client", fuzs.forgeconfigapiport.fabric.impl.client.ForgeConfigAPIPortFabricClient::new);
+		registerEntrypoint("forgeconfigapiport", "modmenu", fuzs.forgeconfigapiport.fabric.impl.integration.modmenu.ModMenuApiImpl::new);
+
+		registerMod("cloth-config", "Cloth Config v26.2", "26.2.155");
+		registerMod("cloth-config2", "Cloth Config v26.2", "26.2.155");
 	}
 
 	public static EaglerModLoader getInstance() {

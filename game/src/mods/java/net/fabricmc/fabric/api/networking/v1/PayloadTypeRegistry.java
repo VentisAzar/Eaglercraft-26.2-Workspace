@@ -26,6 +26,22 @@ public final class PayloadTypeRegistry {
 		return CONFIGURATION_C2S;
 	}
 
+	public static PayloadTypeRegistry clientboundPlay() {
+		return PLAY_S2C;
+	}
+
+	public static PayloadTypeRegistry serverboundPlay() {
+		return PLAY_C2S;
+	}
+
+	public static PayloadTypeRegistry clientboundConfiguration() {
+		return CONFIGURATION_S2C;
+	}
+
+	public static PayloadTypeRegistry serverboundConfiguration() {
+		return CONFIGURATION_C2S;
+	}
+
 	public <T extends CustomPacketPayload> CustomPacketPayload.Type<T> register(CustomPacketPayload.Type<T> type, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.FriendlyByteBuf, T> codec) {
 		return type;
 	}
