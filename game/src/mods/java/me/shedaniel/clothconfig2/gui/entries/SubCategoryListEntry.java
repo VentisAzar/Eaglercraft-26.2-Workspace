@@ -41,12 +41,12 @@ public class SubCategoryListEntry extends TooltipListEntry<List<AbstractConfigLi
       this.widget = new SubCategoryListEntry.CategoryLabelWidget();
       this.children = Lists.newArrayList(new Object[]{this.widget});
       this.children.addAll(entries);
-      this.setReferenceProviderEntries(entries);
+      this.setReferenceProviderEntries((List<ReferenceProvider<?>>)(List<?>)entries);
    }
 
    @Override
    public Iterator<String> getSearchTags() {
-      return Iterators.concat(super.getSearchTags(), Iterators.concat(this.entries.stream().map(AbstractConfigEntry::getSearchTags).iterator()));
+      return Iterators.concat(super.getSearchTags(), Iterators.concat(this.entries.stream().map(entry -> entry.getSearchTags()).iterator()));
    }
 
    @Override
@@ -130,7 +130,7 @@ public class SubCategoryListEntry extends TooltipListEntry<List<AbstractConfigLi
       );
       graphics.text(Minecraft.getInstance().font, this.getDisplayedFieldName().getVisualOrderText(), x, y + 6, insideWidget ? -1638890 : -1);
 
-      for (AbstractConfigListEntry<?> entry : this.entries) {
+      for (AbstractConfigListEntry entry : this.entries) {
          entry.setParent(this.getParent());
          entry.setScreen(this.getConfigScreen());
       }
@@ -146,7 +146,7 @@ public class SubCategoryListEntry extends TooltipListEntry<List<AbstractConfigLi
             yy += entry.getItemHeight();
          }
       } else {
-         for (AbstractConfigListEntry<?> entry : this.entries) {
+         for (AbstractConfigListEntry entry : this.entries) {
             entry.setBounds(new Rectangle());
          }
       }
@@ -156,14 +156,14 @@ public class SubCategoryListEntry extends TooltipListEntry<List<AbstractConfigLi
    public void tick() {
       super.tick();
 
-      for (AbstractConfigListEntry<?> entry : this.entries) {
+      for (AbstractConfigListEntry entry : this.entries) {
          entry.tick();
       }
    }
 
    @Override
    public void updateSelected(boolean isSelected) {
-      for (AbstractConfigListEntry<?> entry : this.entries) {
+      for (AbstractConfigListEntry entry : this.entries) {
          entry.updateSelected(
             this.isExpanded() && isSelected && this.getFocused() == entry && entry.isDisplayed() && this.getConfigScreen().matchesSearch(entry.getSearchTags())
          );
@@ -177,7 +177,7 @@ public class SubCategoryListEntry extends TooltipListEntry<List<AbstractConfigLi
 
    @Override
    public boolean isEdited() {
-      for (AbstractConfigListEntry<?> entry : this.entries) {
+      for (AbstractConfigListEntry entry : this.entries) {
          if (entry.isEdited()) {
             return true;
          }
@@ -262,7 +262,7 @@ public class SubCategoryListEntry extends TooltipListEntry<List<AbstractConfigLi
    public Optional<Component> getError() {
       Component error = null;
 
-      for (AbstractConfigListEntry<?> entry : this.entries) {
+      for (AbstractConfigListEntry entry : this.entries) {
          Optional<Component> configError = entry.getConfigError();
          if (configError.isPresent()) {
             if (error != null) {
@@ -283,7 +283,7 @@ public class SubCategoryListEntry extends TooltipListEntry<List<AbstractConfigLi
       }
 
       if (this.isExpanded()) {
-         for (AbstractConfigListEntry<?> entry : this.entries) {
+         for (AbstractConfigListEntry entry : this.entries) {
             if (entry.isMouseOver(mouseX, mouseY)) {
                return true;
             }

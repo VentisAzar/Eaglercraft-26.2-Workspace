@@ -58,7 +58,7 @@ public abstract class AbstractConfigScreen extends Screen implements ConfigScree
    }
 
    public List<GuiEventListener> childrenL() {
-      return super.children();
+      return (List<GuiEventListener>)(List<?>)super.children();
    }
 
    @Override

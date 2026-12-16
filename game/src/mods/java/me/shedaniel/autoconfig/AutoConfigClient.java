@@ -21,7 +21,7 @@ public class AutoConfigClient {
 
    public static <T extends ConfigData> Supplier<Screen> getConfigScreen(Class<T> configClass, Screen parent) {
       return new ConfigScreenProvider<>(
-         (ConfigManager<ConfigData>)AutoConfig.<ConfigData>getConfigHolder(configClass),
+         (ConfigManager<ConfigData>)(ConfigManager<?>)AutoConfig.getConfigHolder(configClass),
          new ComposedGuiRegistryAccess(getGuiRegistry(configClass), defaultGuiRegistry, new DefaultGuiRegistryAccess()),
          parent
       );

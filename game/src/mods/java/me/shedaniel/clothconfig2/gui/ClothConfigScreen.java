@@ -57,7 +57,7 @@ public class ClothConfigScreen extends AbstractTabbedConfigScreen {
          this.setScrollTarget(this.clamp(this.scrollTarget(), 0.0));
       }
    };
-   public ClothConfigScreen.ListWidget<AbstractConfigEntry<AbstractConfigEntry<?>>> listWidget;
+   public ClothConfigScreen.ListWidget<AbstractConfigEntry<?>> listWidget;
    private final LinkedHashMap<Component, List<AbstractConfigEntry<?>>> categorizedEntries = Maps.newLinkedHashMap();
    private final List<Pair<Component, Integer>> tabs;
    private SearchFieldEntry searchFieldEntry;
@@ -94,7 +94,7 @@ public class ClothConfigScreen extends AbstractTabbedConfigScreen {
             this.registerCategoryTransparency(category.getCategoryKey().getString(), false);
          }
       });
-      this.tabs = this.categorizedEntries.keySet().stream().map(s -> new Pair(s, Minecraft.getInstance().font.width(s) + 8)).collect(Collectors.toList());
+      this.tabs = this.categorizedEntries.keySet().stream().<Pair<Component, Integer>>map(s -> new Pair<>(s, Minecraft.getInstance().font.width(s) + 8)).collect(Collectors.toList());
       this.categoryMap = categoryMap;
    }
 

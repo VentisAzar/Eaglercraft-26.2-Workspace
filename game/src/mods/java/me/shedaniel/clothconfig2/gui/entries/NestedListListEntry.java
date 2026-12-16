@@ -105,7 +105,7 @@ public final class NestedListListEntry<T, INNER extends AbstractConfigListEntry<
       public void extractRenderState(
          GuiGraphicsExtractor graphics, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean isSelected, float delta
       ) {
-         this.nestedEntry.setParent(this.listListEntry.getParent());
+         this.nestedEntry.setParent((DynamicEntryListWidget)this.listListEntry.getParent());
          this.nestedEntry.setScreen(this.listListEntry.getConfigScreen());
          this.nestedEntry.extractRenderState(graphics, index, y, x, entryWidth, entryHeight, mouseX, mouseY, isSelected, delta);
       }

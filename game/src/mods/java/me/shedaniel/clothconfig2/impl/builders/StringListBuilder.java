@@ -14,7 +14,7 @@ public class StringListBuilder extends AbstractListBuilder<String, StringListLis
 
    public StringListBuilder(Component resetButtonKey, Component fieldNameKey, List<String> value) {
       super(resetButtonKey, fieldNameKey);
-      this.value = (List<T>)value;
+      this.value = value;
    }
 
    @Override

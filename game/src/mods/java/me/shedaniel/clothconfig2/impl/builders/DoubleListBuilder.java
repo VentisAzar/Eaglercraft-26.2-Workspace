@@ -14,7 +14,7 @@ public class DoubleListBuilder extends AbstractRangeListBuilder<Double, DoubleLi
 
    public DoubleListBuilder(Component resetButtonKey, Component fieldNameKey, List<Double> value) {
       super(resetButtonKey, fieldNameKey);
-      this.value = (List<T>)value;
+      this.value = value;
    }
 
    @Override
@@ -27,7 +27,7 @@ public class DoubleListBuilder extends AbstractRangeListBuilder<Double, DoubleLi
    }
 
    public DoubleListBuilder setErrorSupplier(Function<List<Double>, Optional<Component>> errorSupplier) {
-      this.errorSupplier = (Function<List<T>, Optional<Component>>)errorSupplier;
+      this.errorSupplier = errorSupplier;
       return this;
    }
 

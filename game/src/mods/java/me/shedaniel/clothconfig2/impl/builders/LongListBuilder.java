@@ -14,7 +14,7 @@ public class LongListBuilder extends AbstractRangeListBuilder<Long, LongListList
 
    public LongListBuilder(Component resetButtonKey, Component fieldNameKey, List<Long> value) {
       super(resetButtonKey, fieldNameKey);
-      this.value = (List<T>)value;
+      this.value = value;
    }
 
    @Override

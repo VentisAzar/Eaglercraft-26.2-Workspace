@@ -14,7 +14,7 @@ public class FloatListBuilder extends AbstractRangeListBuilder<Float, FloatListL
 
    public FloatListBuilder(Component resetButtonKey, Component fieldNameKey, List<Float> value) {
       super(resetButtonKey, fieldNameKey);
-      this.value = (List<T>)value;
+      this.value = value;
    }
 
    @Override

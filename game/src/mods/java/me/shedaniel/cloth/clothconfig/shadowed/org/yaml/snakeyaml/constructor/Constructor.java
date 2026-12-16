@@ -454,7 +454,7 @@ public class Constructor extends SafeConstructor {
                   }
                }
 
-               List<Object> argumentList = Constructor.this.constructSequence(snode);
+               List<?> argumentList = Constructor.this.constructSequence(snode);
                Class<?>[] parameterTypes = new Class[argumentList.size()];
                int index = 0;
 

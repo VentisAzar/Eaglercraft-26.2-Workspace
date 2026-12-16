@@ -43,7 +43,7 @@ public class MultiElementListEntry<T> extends TooltipListEntry<T> implements Exp
       this.widget = new MultiElementListEntry.CategoryLabelWidget();
       this.children = Lists.newArrayList(new Object[]{this.widget});
       this.children.addAll(entries);
-      this.setReferenceProviderEntries(entries);
+      this.setReferenceProviderEntries((List<ReferenceProvider<?>>)(List<?>)entries);
    }
 
    @Override

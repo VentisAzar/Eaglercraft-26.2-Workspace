@@ -19,8 +19,9 @@ public class QueuedTooltip implements Tooltip {
       this.text = Collections.unmodifiableList(text);
    }
 
+   @SuppressWarnings("unchecked")
    public static QueuedTooltip create(Point location, List<Component> text) {
-      return new QueuedTooltip(location, Language.getInstance().getVisualOrder(text));
+      return new QueuedTooltip(location, Language.getInstance().getVisualOrder((List<FormattedText>)(List<?>)text));
    }
 
    public static QueuedTooltip create(Point location, Component... text) {

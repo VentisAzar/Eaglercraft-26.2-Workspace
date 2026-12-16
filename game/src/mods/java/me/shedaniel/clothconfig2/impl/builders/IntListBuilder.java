@@ -14,7 +14,7 @@ public class IntListBuilder extends AbstractRangeListBuilder<Integer, IntegerLis
 
    public IntListBuilder(Component resetButtonKey, Component fieldNameKey, List<Integer> value) {
       super(resetButtonKey, fieldNameKey);
-      this.value = (List<T>)value;
+      this.value = value;
    }
 
    @Override

@@ -28,12 +28,12 @@ public final class GuiRegistry implements GuiRegistryAccess {
    }
 
    private static <T> Optional<T> firstPresent(Stream<Supplier<Optional<T>>> optionals) {
-      return (Optional<T>)optionals.map(Supplier::get).filter(Optional::isPresent).findFirst().orElse((T)Optional.empty());
+      return optionals.map(Supplier::get).filter(Optional::isPresent).findFirst().orElse(Optional.empty());
    }
 
    @Override
    public List<AbstractConfigListEntry> get(String i18n, Field field, Object config, Object defaults, GuiRegistryAccess registry) {
-      return firstPresent(
+      return GuiRegistry.<GuiRegistry.ProviderEntry>firstPresent(
             Arrays.stream(GuiRegistry.Priority.values())
                .map(priority -> () -> this.providers.get(priority).stream().filter(entry -> entry.predicate.test(field)).findFirst())
          )

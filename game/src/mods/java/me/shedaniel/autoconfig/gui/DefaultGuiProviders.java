@@ -208,12 +208,12 @@ public class DefaultGuiProviders {
                         return new MultiElementListEntry<>(
                            Component.translatable(classI13n),
                            newDefaultElemValue,
-                           getChildren(classI13n, fieldTypeParam, newDefaultElemValue, defaultElemValue, registry1),
+                           (List<AbstractConfigListEntry<?>>)(List<?>)getChildren(classI13n, fieldTypeParam, newDefaultElemValue, defaultElemValue, registry1),
                            true
                         );
                      } else {
                         return new MultiElementListEntry<>(
-                           Component.translatable(classI13n), elem, getChildren(classI13n, fieldTypeParam, elem, defaultElemValue, registry1), true
+                           Component.translatable(classI13n), elem, (List<AbstractConfigListEntry<?>>)(List<?>)getChildren(classI13n, fieldTypeParam, elem, defaultElemValue, registry1), true
                         );
                      }
                   }
@@ -262,7 +262,7 @@ public class DefaultGuiProviders {
                   Component.translatable(i18n),
                   Lists.newArrayList(IntStream.of(Utils.getUnsafely(field, config, new int[0])).boxed().collect(Collectors.toList()))
                )
-               .setDefaultValue(() -> defaults == null ? null : Lists.newArrayList(Arrays.asList(ArrayUtils.toObject(Utils.getUnsafely(field, defaults)))))
+               .setDefaultValue(() -> defaults == null ? null : Lists.newArrayList(Arrays.asList(ArrayUtils.toObject((int[])Utils.getUnsafely(field, defaults)))))
                .setSaveConsumer(newValue -> Utils.setUnsafely(field, config, newValue.stream().mapToInt(Integer::intValue).toArray()))
                .build()
          ),
@@ -293,7 +293,7 @@ public class DefaultGuiProviders {
                   Component.translatable(i18n),
                   Lists.newArrayList(LongStream.of(Utils.getUnsafely(field, config, new long[0])).boxed().collect(Collectors.toList()))
                )
-               .setDefaultValue(() -> defaults == null ? null : Lists.newArrayList(Arrays.asList(ArrayUtils.toObject(Utils.getUnsafely(field, defaults)))))
+               .setDefaultValue(() -> defaults == null ? null : Lists.newArrayList(Arrays.asList(ArrayUtils.toObject((long[])Utils.getUnsafely(field, defaults)))))
                .setSaveConsumer(newValue -> Utils.setUnsafely(field, config, newValue.stream().mapToLong(Long::longValue).toArray()))
                .build()
          ),
@@ -323,7 +323,7 @@ public class DefaultGuiProviders {
             ENTRY_BUILDER.startFloatList(
                   Component.translatable(i18n), Lists.newArrayList(Arrays.asList(ArrayUtils.toObject(Utils.getUnsafely(field, config, new float[0]))))
                )
-               .setDefaultValue(() -> defaults == null ? null : Lists.newArrayList(Arrays.asList(ArrayUtils.toObject(Utils.getUnsafely(field, defaults)))))
+               .setDefaultValue(() -> defaults == null ? null : Lists.newArrayList(Arrays.asList(ArrayUtils.toObject((float[])Utils.getUnsafely(field, defaults)))))
                .setSaveConsumer(newValue -> Utils.setUnsafely(field, config, ArrayUtils.toPrimitive(newValue.toArray(new Float[0]))))
                .build()
          ),
@@ -353,7 +353,7 @@ public class DefaultGuiProviders {
             ENTRY_BUILDER.startDoubleList(
                   Component.translatable(i18n), Lists.newArrayList(Arrays.asList(ArrayUtils.toObject(Utils.getUnsafely(field, config, new double[0]))))
                )
-               .setDefaultValue(() -> defaults == null ? null : Lists.newArrayList(Arrays.asList(ArrayUtils.toObject(Utils.getUnsafely(field, defaults)))))
+               .setDefaultValue(() -> defaults == null ? null : Lists.newArrayList(Arrays.asList(ArrayUtils.toObject((double[])Utils.getUnsafely(field, defaults)))))
                .setSaveConsumer(newValue -> Utils.setUnsafely(field, config, ArrayUtils.toPrimitive(newValue.toArray(new Double[0]))))
                .build()
          ),
@@ -424,12 +424,12 @@ public class DefaultGuiProviders {
                         return new MultiElementListEntry<>(
                            Component.translatable(classI13n),
                            newDefaultElemValue,
-                           getChildren(classI13n, fieldTypeParam, newDefaultElemValue, defaultElemValue, registry1),
+                           (List<AbstractConfigListEntry<?>>)(List<?>)getChildren(classI13n, fieldTypeParam, newDefaultElemValue, defaultElemValue, registry1),
                            true
                         );
                      } else {
                         return new MultiElementListEntry<>(
-                           Component.translatable(classI13n), elem, getChildren(classI13n, fieldTypeParam, elem, defaultElemValue, registry1), true
+                           Component.translatable(classI13n), elem, (List<AbstractConfigListEntry<?>>)(List<?>)getChildren(classI13n, fieldTypeParam, elem, defaultElemValue, registry1), true
                         );
                      }
                   }

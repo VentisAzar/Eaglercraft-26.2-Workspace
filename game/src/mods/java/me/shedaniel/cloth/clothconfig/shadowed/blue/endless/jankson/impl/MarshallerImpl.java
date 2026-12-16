@@ -52,7 +52,7 @@ public class MarshallerImpl implements Marshaller {
    }
 
    public <T> void registerSerializer(Class<T> clazz, BiFunction<T, Marshaller, JsonElement> serializer) {
-      this.serializers.put(clazz, serializer);
+      this.serializers.put(clazz, (BiFunction<Object, Marshaller, JsonElement>)serializer);
    }
 
    public <T> void registerTypeFactory(Class<T> clazz, Supplier<T> supplier) {
@@ -407,7 +407,7 @@ public class MarshallerImpl implements Marshaller {
          } else {
             JsonObject result = new JsonObject();
 
-            for (Entry<?, ?> entry : ((Map)obj).entrySet()) {
+            for (Entry<?, ?> entry : ((Map<?, ?>)obj).entrySet()) {
                String k = entry.getKey().toString();
                Object v = entry.getValue();
                result.put(k, this.serialize(v));

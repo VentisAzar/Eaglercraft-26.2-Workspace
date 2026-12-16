@@ -19,7 +19,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder().add(this.a1).build();
+         return ImmutableList.<ValueAnimator<?>>builder().add(this.a1).build();
       }
 
       @Override
@@ -97,7 +97,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -251,7 +251,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -414,7 +414,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -586,7 +586,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -767,7 +767,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -957,7 +957,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -1158,7 +1158,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -1383,7 +1383,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -1618,7 +1618,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -1863,7 +1863,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -2059,7 +2059,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder().add(this.a1).add(this.a2).build();
+         return ImmutableList.<ValueAnimator<?>>builder().add(this.a1).add(this.a2).build();
       }
 
       @Override
@@ -2168,7 +2168,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
@@ -2379,7 +2379,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder().add(this.a1).add(this.a2).add(this.a3).build();
+         return ImmutableList.<ValueAnimator<?>>builder().add(this.a1).add(this.a2).add(this.a3).build();
       }
 
       @Override
@@ -2439,7 +2439,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder().add(this.a1).add(this.a2).add(this.a3).add(this.a4).build();
+         return ImmutableList.<ValueAnimator<?>>builder().add(this.a1).add(this.a2).add(this.a3).add(this.a4).build();
       }
 
       @Override
@@ -2515,7 +2515,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder().add(this.a1).add(this.a2).add(this.a3).add(this.a4).add(this.a5).build();
+         return ImmutableList.<ValueAnimator<?>>builder().add(this.a1).add(this.a2).add(this.a3).add(this.a4).add(this.a5).build();
       }
 
       @Override
@@ -2596,7 +2596,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder().add(this.a1).add(this.a2).add(this.a3).add(this.a4).add(this.a5).add(this.a6).build();
+         return ImmutableList.<ValueAnimator<?>>builder().add(this.a1).add(this.a2).add(this.a3).add(this.a4).add(this.a5).add(this.a6).build();
       }
 
       @Override
@@ -2682,7 +2682,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder().add(this.a1).add(this.a2).add(this.a3).add(this.a4).add(this.a5).add(this.a6).add(this.a7).build();
+         return ImmutableList.<ValueAnimator<?>>builder().add(this.a1).add(this.a2).add(this.a3).add(this.a4).add(this.a5).add(this.a6).add(this.a7).build();
       }
 
       @Override
@@ -2783,7 +2783,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder().add(this.a1).add(this.a2).add(this.a3).add(this.a4).add(this.a5).add(this.a6).add(this.a7).add(this.a8).build();
+         return ImmutableList.<ValueAnimator<?>>builder().add(this.a1).add(this.a2).add(this.a3).add(this.a4).add(this.a5).add(this.a6).add(this.a7).add(this.a8).build();
       }
 
       @Override
@@ -2894,7 +2894,7 @@ class RecordValueAnimatorArgs {
 
       @Override
       public List<ValueAnimator<?>> dependencies() {
-         return ImmutableList.builder()
+         return ImmutableList.<ValueAnimator<?>>builder()
             .add(this.a1)
             .add(this.a2)
             .add(this.a3)
