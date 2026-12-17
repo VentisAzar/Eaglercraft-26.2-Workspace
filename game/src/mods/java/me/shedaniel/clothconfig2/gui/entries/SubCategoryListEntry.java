@@ -11,6 +11,7 @@ import java.util.Optional;
 import me.shedaniel.clothconfig2.CCTextures;
 import me.shedaniel.clothconfig2.api.AbstractConfigEntry;
 import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
+import me.shedaniel.clothconfig2.api.ReferenceProvider;
 import me.shedaniel.clothconfig2.api.Expandable;
 import me.shedaniel.math.Rectangle;
 import net.minecraft.client.Minecraft;
@@ -46,7 +47,7 @@ public class SubCategoryListEntry extends TooltipListEntry<List<AbstractConfigLi
 
    @Override
    public Iterator<String> getSearchTags() {
-      return Iterators.concat(super.getSearchTags(), Iterators.concat(this.entries.stream().map(entry -> entry.getSearchTags()).iterator()));
+      return Iterators.concat(super.getSearchTags(), Iterators.concat(this.entries.stream().map(entry -> (Iterator<String>)entry.getSearchTags()).iterator()));
    }
 
    @Override
@@ -245,12 +246,12 @@ public class SubCategoryListEntry extends TooltipListEntry<List<AbstractConfigLi
    }
 
    public List<? extends GuiEventListener> children() {
-      return this.isExpanded() ? this.children : Collections.singletonList(this.widget);
+      return this.isExpanded() ? (List<? extends GuiEventListener>)(List<?>)this.children : Collections.singletonList(this.widget);
    }
 
    @Override
    public List<? extends NarratableEntry> narratables() {
-      return this.isExpanded() ? this.children : Collections.singletonList(this.widget);
+      return this.isExpanded() ? (List<? extends NarratableEntry>)(List<?>)this.children : Collections.singletonList(this.widget);
    }
 
    @Override

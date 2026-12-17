@@ -24,11 +24,16 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public abstract class Fluid {
+public abstract class Fluid implements cc.cassian.mru.util.Identifiable {
    public static final IdMapper<FluidState> FLUID_STATE_REGISTRY = new IdMapper<>();
    protected final StateDefinition<Fluid, FluidState> stateDefinition;
    private FluidState defaultFluidState;
    private final Holder.Reference<Fluid> builtInRegistryHolder = BuiltInRegistries.FLUID.createIntrusiveHolder(this);
+
+   @Override
+   public net.minecraft.resources.Identifier mru$identifier() {
+      return this.builtInRegistryHolder.key().identifier();
+   }
 
    protected Fluid() {
       StateDefinition.Builder<Fluid, FluidState> builder = new StateDefinition.Builder<>(this);

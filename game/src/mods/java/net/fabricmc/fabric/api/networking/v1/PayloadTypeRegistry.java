@@ -42,7 +42,7 @@ public final class PayloadTypeRegistry {
 		return CONFIGURATION_C2S;
 	}
 
-	public <T extends CustomPacketPayload> CustomPacketPayload.Type<T> register(CustomPacketPayload.Type<T> type, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.FriendlyByteBuf, T> codec) {
+	public <T extends CustomPacketPayload> CustomPacketPayload.Type<T> register(CustomPacketPayload.Type<T> type, net.minecraft.network.codec.StreamCodec<?, T> codec) {
 		return type;
 	}
 }

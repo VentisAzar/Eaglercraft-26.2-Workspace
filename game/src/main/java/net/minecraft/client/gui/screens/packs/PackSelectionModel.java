@@ -63,6 +63,10 @@ public class PackSelectionModel {
       this.unselected.clear();
       this.unselected.addAll(this.repository.getAvailablePacks());
       this.unselected.removeAll(this.selected);
+      if (de.cristelknight.cristellib.config.simple.ConfigRegistry.get(de.cristelknight.cristellib.builtinpacks.BuiltInPackConfig.class).hideAllPacksInScreen()) {
+         this.selected.removeIf(pack -> pack.location().source() instanceof de.cristelknight.cristellib.builtinpacks.BuiltinResourcePackSource);
+         this.unselected.removeIf(pack -> pack.location().source() instanceof de.cristelknight.cristellib.builtinpacks.BuiltinResourcePackSource);
+      }
    }
 
    public boolean isPackAvailable(final String id) {

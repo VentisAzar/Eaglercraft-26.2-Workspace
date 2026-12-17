@@ -57,7 +57,7 @@ public class ClothConfigScreen extends AbstractTabbedConfigScreen {
          this.setScrollTarget(this.clamp(this.scrollTarget(), 0.0));
       }
    };
-   public ClothConfigScreen.ListWidget<AbstractConfigEntry<?>> listWidget;
+   public ClothConfigScreen.ListWidget listWidget;
    private final LinkedHashMap<Component, List<AbstractConfigEntry<?>>> categorizedEntries = Maps.newLinkedHashMap();
    private final List<Pair<Component, Integer>> tabs;
    private SearchFieldEntry searchFieldEntry;
@@ -113,7 +113,7 @@ public class ClothConfigScreen extends AbstractTabbedConfigScreen {
       this.tabButtons.clear();
       this.childrenL()
          .add(
-            this.listWidget = new ClothConfigScreen.ListWidget<>(
+            this.listWidget = new ClothConfigScreen.ListWidget(
                this, this.minecraft, this.width, this.height, this.isShowingTabs() ? 70 : 30, this.height - 32, this.getBackgroundLocation()
             )
          );
@@ -304,7 +304,8 @@ public class ClothConfigScreen extends AbstractTabbedConfigScreen {
       this.listWidget.extractRenderState(graphics, mouseX, mouseY, delta);
       graphics.enableScissor(this.listWidget.left, this.listWidget.top, this.listWidget.left + this.listWidget.width, this.listWidget.bottom);
 
-      for (AbstractConfigEntry child : this.listWidget.children()) {
+      for (Object childObj : this.listWidget.children()) {
+         AbstractConfigEntry child = (AbstractConfigEntry)childObj;
          child.lateRender(graphics, mouseX, mouseY, delta);
       }
 

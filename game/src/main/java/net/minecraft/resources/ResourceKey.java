@@ -13,10 +13,15 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.StreamCodec;
 
-public class ResourceKey<T> {
+public class ResourceKey<T> implements cc.cassian.mru.util.Identifiable {
    private static final ConcurrentMap<ResourceKey.InternKey, ResourceKey<?>> VALUES = createInterner();
    private final Identifier registryName;
    private final Identifier identifier;
+
+   @Override
+   public Identifier mru$identifier() {
+      return this.identifier;
+   }
 
    private static ConcurrentMap<ResourceKey.InternKey, ResourceKey<?>> createInterner() {
       // TeaVM Wasm-GC's java.lang.ref queue can be drained while a cooperative

@@ -259,6 +259,8 @@ flowchart TD
 
 - **Phase 1.1 & Initial Phase 1.2 Configuration / Utility Libraries:**
   - Integrated `fabric-command-api-v2` / `CommandRegistrationCallback` in `game/src/mods/java/net/fabricmc/fabric/api/command/v2/CommandRegistrationCallback.java` and hooked command registration into `net.minecraft.commands.Commands`.
+  - Added Fabric networking and lifecycle API stubs (`ServerConfigurationNetworking`, `ServerPlayNetworking`, `ClientConfigurationNetworking`, `ClientPlayNetworking`, `ServerConfigurationConnectionEvents`, `ClientConfigurationConnectionEvents`, `ClientPlayConnectionEvents`, `ServerLifecycleEvents`).
+  - Added client command registration hooks (`ClientCommandRegistrationCallback`, `FabricClientCommandSource`).
   - Integrated `ModMenuApi` stubs in `com.terraformersmc.modmenu.api`.
   - Ported **MidnightLib** (`midnightlib-fabric-1.10.0+26.2`):
     - Adapted Mixin options button directly into `OptionsScreen.java`.
@@ -272,9 +274,37 @@ flowchart TD
     - Integrated bundled `core-3.8.4.jar` and `toml-3.8.4.jar` NightConfig libraries into `game/libs/` dependency tree.
     - Ported configuration specifications, NeoForge/Forge compatibility layers (`net.neoforged.*`, `net.minecraftforge.*`), and `fuzs.forgeconfigapiport.*`.
     - Fixed decompiler synthetic `SwitchBootstraps.typeSwitch` bytecode constructs in `ConfigurationScreen.java` to standard Java pattern matches.
-    - Copied `forgeconfigapiport` assets to `game/src/main/resources/assets/`.
-  - Verified compilation of `:game:compileJava` (BUILD SUCCESSFUL).
+    - Widened accessibility of `Button.onPress`, `KeyMapping.key`, `OptionInstance` fields/accessors, and `ServerConfigurationPacketListenerImpl` task hooks (`addTask`, `finishCurrentTask`).
+    - Resolved Brigadier generic argument mismatch in `ClientConfigCommand`.
+    - Registered `forgeconfigapiport` entrypoints in `EaglerModLoader` and copied assets to `game/src/main/resources/assets/`.
+  - Ported **Cloth Config** (`cloth-config-26.2.155`):
+    - Added bundled `basic-math-0.6.1.jar` into `game/libs/` and copied `cloth-config2` assets to `game/src/main/resources/assets/`.
+    - Imported 323 Java source files from `cloth-config-26.2.155` into `game/src/mods/java`.
+    - Replaced Architectury `@ExpectPlatform` / `@Transformed` annotations in `Utils.java` with direct implementations calling `UtilsImpl.getConfigFolder()`.
+    - Fixed decompilation artifacts in `EasingMethod.java`, `RecordValueAnimatorArgs.java`, `QueuedTooltip.java`, `SearchFieldEntry.java`, and generic array conversions in `DefaultGuiProviders.java`.
+    - Resolved type constraints across `ClothConfigScreen`, `GlobalizedClothConfigScreen`, `MultiElementListEntry`, and `SubCategoryListEntry`.
+    - Registered `cloth-config` / `cloth-config2` containers in `EaglerModLoader`.
+  - Ported **MRU** (`mru-1.0.45+26.2-fabric`):
+    - Imported core MRU sources (`cc.cassian.mru` and `dev.imb11.mru`) into `game/src/mods/java`.
+    - Replaced Mixin interfaces (`Identifiable`, `ItemMixin`, `BlockMixin`, `FluidMixin`, `TagKeyMixin`, `HolderMixin`, `HolderDirectMixin`, `ResourceKeyMixin`) by implementing `Identifiable` directly on core game classes (`Item`, `Block`, `Fluid`, `TagKey`, `ResourceKey`, `Holder.Reference`, `Holder.Direct`).
+    - Added Fabric API registry and helper shims (`CompostableRegistry`, `StrippableBlockRegistry`, `OxidizableBlocksRegistry`, `KeyMappingHelper`, `HudElementRegistry`, `FabricBlockEntityTypeBuilder`).
+    - Widened `AxeItem.STRIPPABLES` map accessibility.
+    - Cleaned up unneeded/unsupported third-party integrations (Curios, Satchels, TravelersBackpack, Ohmega, Accessories, Trinkets, SophisticatedBackpacks, Datagen).
+    - Registered `mru` entrypoints in `EaglerModLoader`.
+  - Ported **CristelLib** (`cristellib-fabric-26.2-3.1.13`):
+    - Integrated bundled `jankson-1.2.3.jar` into `game/libs/` dependency tree and copied `cristellib` assets to `game/src/main/resources/assets/`.
+    - Imported `de.cristelknight.cristellib` sources into `game/src/mods/java`.
+    - Direct-injected `CristelLib.preInit()` into `Bootstrap.java` and pack selection filtering logic directly into `PackSelectionModel.java`.
+    - Added Fabric API stubs (`ClientCommands`, `PackActivationType`, `ModNioPackResources`, `VersionParsingException`, `Version.parse`).
+    - Fixed generic inference issues in `StructureConfig`, `ICondition`, `JanksonOps`, and `ModMenuIntegration`.
+    - Registered `cristellib` entrypoints in `EaglerModLoader`.
+  - Ported **Iceberg** (`Iceberg-26.2-fabric-1.4.2.2`):
+    - Imported `com.anthonyhilyard.iceberg` sources into `game/src/mods/java`.
+    - Added required Fabric API event & resource stubs (`ItemTooltipCallback`, `ClientTooltipComponentCallback`, `IdentifiableResourceReloadListener`, `ResourceManagerHelper`, `PreLaunchEntrypoint`, `VersionPredicate`).
+    - Widened access on `ClientTextTooltip.text` and `UseOnContext` constructor.
+    - Fixed generic array creation in `Event.java` and `ToggleableEvent.java`.
+    - Registered `iceberg` entrypoints in `EaglerModLoader`.
 
 ### In Progress
-- **Phase 1.2 / 1.3 Remaining Configuration & Helper Libraries:**
-  - Porting `Cloth Config` (`cloth-config-26.2.155`), `Iceberg`, `MRU`, and `CristelLib`.
+- **Phase 2 World Generation Engines:**
+  - `Lithostitched` (`lithostitched-1.8.0-fabric-26.2`), `TerraBlender` (`TerraBlender-fabric-26.2-26.2.0.0.2`), `GlitchCore`, `MoogsStructureLib`.

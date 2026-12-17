@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 import me.shedaniel.clothconfig2.CCTextures;
 import me.shedaniel.clothconfig2.api.AbstractConfigEntry;
 import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
+import me.shedaniel.clothconfig2.api.ReferenceProvider;
 import me.shedaniel.clothconfig2.api.Expandable;
 import me.shedaniel.math.Rectangle;
 import net.minecraft.client.Minecraft;
@@ -220,12 +221,12 @@ public class MultiElementListEntry<T> extends TooltipListEntry<T> implements Exp
    }
 
    public List<? extends GuiEventListener> children() {
-      return this.isExpanded() ? this.children : Collections.singletonList(this.widget);
+      return this.isExpanded() ? (List<? extends GuiEventListener>)(List<?>)this.children : Collections.singletonList(this.widget);
    }
 
    @Override
    public List<? extends NarratableEntry> narratables() {
-      return this.isExpanded() ? this.children : Collections.singletonList(this.widget);
+      return this.isExpanded() ? (List<? extends NarratableEntry>)(List<?>)this.children : Collections.singletonList(this.widget);
    }
 
    @Override

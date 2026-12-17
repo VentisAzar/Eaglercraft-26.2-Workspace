@@ -59,6 +59,20 @@ public final class EaglerModLoader implements FabricLoader {
 
 		registerMod("cloth-config", "Cloth Config v26.2", "26.2.155");
 		registerMod("cloth-config2", "Cloth Config v26.2", "26.2.155");
+
+		registerMod("mru", "MRU", "1.0.45+26.2");
+		registerEntrypoint("mru", "main", cc.cassian.mru.fabric.FabricEvents::new);
+		registerEntrypoint("mru", "client", cc.cassian.mru.client.fabric.FabricClientEvents::new);
+
+		registerMod("cristellib", "Cristel Lib", "3.1.13");
+		registerEntrypoint("cristellib", "main", de.cristelknight.cristellib.CristelLibFabric::new);
+		registerEntrypoint("cristellib", "client", de.cristelknight.cristellib.client.CristelLibFabricClient::new);
+		registerEntrypoint("cristellib", "cristellib", de.cristelknight.cristellib.api.BuiltInAPI::new);
+		registerEntrypoint("cristellib", "modmenu", de.cristelknight.cristellib.client.ModMenuIntegration::new);
+
+		registerMod("iceberg", "Iceberg", "1.4.2.2");
+		registerEntrypoint("iceberg", "client", com.anthonyhilyard.iceberg.fabric.client.IcebergFabricClient::new);
+		registerEntrypoint("iceberg", "server", com.anthonyhilyard.iceberg.fabric.server.IcebergFabricServer::new);
 	}
 
 	public static EaglerModLoader getInstance() {
@@ -184,6 +198,10 @@ public final class EaglerModLoader implements FabricLoader {
 	@Override
 	public Object getGameInstance() {
 		return Minecraft.getInstance();
+	}
+
+	public Version parseVersion(String version) {
+		return new SimpleVersion(version);
 	}
 
 	private static final class EntrypointEntry<T> {

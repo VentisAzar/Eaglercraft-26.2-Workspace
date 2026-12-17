@@ -55,7 +55,11 @@ public sealed interface Holder<T> permits Holder.Direct, Holder.Reference {
       return new Holder.Direct<>(value, components);
    }
 
-   record Direct<T>(T value, DataComponentMap components) implements Holder<T> {
+   record Direct<T>(T value, DataComponentMap components) implements Holder<T>, cc.cassian.mru.util.Identifiable {
+      @Override
+      public Identifier mru$identifier() {
+         return this.unwrapKey().orElseThrow().identifier();
+      }
       @Override
       public boolean isBound() {
          return true;
@@ -127,7 +131,11 @@ public sealed interface Holder<T> permits Holder.Direct, Holder.Reference {
       DIRECT;
    }
 
-   non-sealed class Reference<T> implements Holder<T> {
+   non-sealed class Reference<T> implements Holder<T>, cc.cassian.mru.util.Identifiable {
+      @Override
+      public Identifier mru$identifier() {
+         return this.unwrapKey().orElseThrow().identifier();
+      }
       private final HolderOwner<T> owner;
       private @Nullable Set<TagKey<T>> tags;
       private @Nullable DataComponentMap components;

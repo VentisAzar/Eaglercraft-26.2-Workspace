@@ -96,7 +96,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-public class Item implements ItemLike, FeatureElement {
+public class Item implements ItemLike, FeatureElement, cc.cassian.mru.util.Identifiable {
    public static final Codec<Holder<Item>> CODEC = BuiltInRegistries.ITEM
       .holderByNameCodec()
       .validate(item -> item.is(Items.AIR.builtInRegistryHolder()) ? DataResult.error(() -> "Item must not be minecraft:air") : DataResult.success(item));
@@ -115,6 +115,11 @@ public class Item implements ItemLike, FeatureElement {
    public static final int MAX_BAR_WIDTH = 13;
    protected static final int APPROXIMATELY_INFINITE_USE_DURATION = 72000;
    private final Holder.Reference<Item> builtInRegistryHolder = BuiltInRegistries.ITEM.createIntrusiveHolder(this);
+
+   @Override
+   public Identifier mru$identifier() {
+      return this.builtInRegistryHolder.key().identifier();
+   }
    private final @Nullable ItemStackTemplate craftingRemainingItem;
    protected final String descriptionId;
    private final FeatureFlagSet requiredFeatures;

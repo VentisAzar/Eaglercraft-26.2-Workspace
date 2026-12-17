@@ -49,7 +49,7 @@ import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.ApiStatus.Internal;
 
 public class GlobalizedClothConfigScreen extends AbstractConfigScreen implements ReferenceBuildingConfigScreen, Expandable {
-   public ClothConfigScreen.ListWidget<AbstractConfigEntry<?>> listWidget;
+   public ClothConfigScreen.ListWidget listWidget;
    private AbstractWidget cancelButton;
    private AbstractWidget exitButton;
    private final LinkedHashMap<Component, List<AbstractConfigEntry<?>>> categorizedEntries = Maps.newLinkedHashMap();
@@ -144,7 +144,7 @@ public class GlobalizedClothConfigScreen extends AbstractConfigScreen implements
       this.references.clear();
       this.buildReferences();
       this.addWidget(
-         this.listWidget = new ClothConfigScreen.ListWidget<>(
+         this.listWidget = new ClothConfigScreen.ListWidget(
             this, this.minecraft, this.width - 14, this.height, 30, this.height - 32, this.getBackgroundLocation()
          )
       );
@@ -252,7 +252,8 @@ public class GlobalizedClothConfigScreen extends AbstractConfigScreen implements
       this.listWidget.extractRenderState(graphics, mouseX, mouseY, delta);
       graphics.enableScissor(this.listWidget.left, this.listWidget.top, this.listWidget.left + this.listWidget.width, this.listWidget.bottom);
 
-      for (AbstractConfigEntry<?> child : this.listWidget.children()) {
+      for (Object childObj : this.listWidget.children()) {
+         AbstractConfigEntry<?> child = (AbstractConfigEntry<?>)childObj;
          child.lateRender(graphics, mouseX, mouseY, delta);
       }
 
@@ -451,7 +452,8 @@ public class GlobalizedClothConfigScreen extends AbstractConfigScreen implements
       public void go() {
          int i = 0;
 
-         for (AbstractConfigEntry<?> child : GlobalizedClothConfigScreen.this.listWidget.children()) {
+         for (Object childObj : GlobalizedClothConfigScreen.this.listWidget.children()) {
+            AbstractConfigEntry<?> child = (AbstractConfigEntry<?>)childObj;
             if (child instanceof GlobalizedClothConfigScreen.CategoryTextEntry
                && ((GlobalizedClothConfigScreen.CategoryTextEntry)child).category == this.category) {
                GlobalizedClothConfigScreen.this.listWidget.scrollTo(i, true);
@@ -551,7 +553,8 @@ public class GlobalizedClothConfigScreen extends AbstractConfigScreen implements
       public void go() {
          int[] i = new int[]{0};
 
-         for (AbstractConfigEntry<?> child : GlobalizedClothConfigScreen.this.listWidget.children()) {
+         for (Object childObj : GlobalizedClothConfigScreen.this.listWidget.children()) {
+            AbstractConfigEntry<?> child = (AbstractConfigEntry<?>)childObj;
             int i1 = i[0];
             if (this.goChild(i, null, child)) {
                return;

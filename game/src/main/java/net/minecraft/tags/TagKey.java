@@ -11,8 +11,13 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 
-public record TagKey<T>(ResourceKey<? extends Registry<T>> registry, Identifier location) {
+public record TagKey<T>(ResourceKey<? extends Registry<T>> registry, Identifier location) implements cc.cassian.mru.util.Identifiable {
    private static final Interner<TagKey<?>> VALUES = Interners.newWeakInterner();
+
+   @Override
+   public Identifier mru$identifier() {
+      return this.location;
+   }
 
    @Deprecated
    public TagKey {

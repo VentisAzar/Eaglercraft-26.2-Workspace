@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.FormattedCharSequence;
 
 public class ClientTextTooltip implements ClientTooltipComponent {
-   private final FormattedCharSequence text;
+   public final FormattedCharSequence text;
 
    public ClientTextTooltip(final FormattedCharSequence text) {
       this.text = text;

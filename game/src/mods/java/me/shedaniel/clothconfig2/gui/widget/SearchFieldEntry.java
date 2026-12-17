@@ -23,10 +23,10 @@ public class SearchFieldEntry extends AbstractConfigListEntry<Object> {
    private final EditBox editBox = new EditBox(Minecraft.getInstance().font, 0, 0, 100, 18, Component.empty());
    private String[] lowerCases = this.editBox.getValue().isEmpty() ? new String[0] : this.editBox.getValue().toLowerCase(Locale.ROOT).split(" ");
 
-   public SearchFieldEntry(ConfigScreen screen, ClothConfigScreen.ListWidget<AbstractConfigEntry<AbstractConfigEntry<?>>> listWidget) {
+   public SearchFieldEntry(ConfigScreen screen, ClothConfigScreen.ListWidget listWidget) {
       super(Component.empty(), false);
       this.editBox.setResponder(s -> this.lowerCases = s.isEmpty() ? new String[0] : s.toLowerCase(Locale.ROOT).split(" "));
-      listWidget.entriesTransformer = entries -> new AbstractList<AbstractConfigEntry<AbstractConfigEntry<?>>>() {
+      listWidget.entriesTransformer = (java.util.function.UnaryOperator<List<AbstractConfigEntry<AbstractConfigEntry<?>>>>)(List<AbstractConfigEntry<AbstractConfigEntry<?>>> entries) -> new AbstractList<AbstractConfigEntry<AbstractConfigEntry<?>>>() {
          @Override
          public Iterator<AbstractConfigEntry<AbstractConfigEntry<?>>> iterator() {
             return (Iterator<AbstractConfigEntry<AbstractConfigEntry<?>>>)(SearchFieldEntry.this.editBox.getValue().isEmpty()
