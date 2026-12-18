@@ -26,5 +26,8 @@ public final class ClientPlayNetworking {
 	public interface Context {
 		Minecraft client();
 		ClientPacketListener responseSender();
+		default net.minecraft.client.player.LocalPlayer player() {
+			return client().player;
+		}
 	}
 }

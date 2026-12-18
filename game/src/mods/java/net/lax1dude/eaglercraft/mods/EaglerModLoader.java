@@ -73,6 +73,10 @@ public final class EaglerModLoader implements FabricLoader {
 		registerMod("iceberg", "Iceberg", "1.4.2.2");
 		registerEntrypoint("iceberg", "client", com.anthonyhilyard.iceberg.fabric.client.IcebergFabricClient::new);
 		registerEntrypoint("iceberg", "server", com.anthonyhilyard.iceberg.fabric.server.IcebergFabricServer::new);
+
+		registerMod("glitchcore", "GlitchCore", "26.2.0.0.0");
+		registerEntrypoint("glitchcore", "main", glitchcore.fabric.core.GlitchCoreFabric::new);
+		registerEntrypoint("glitchcore", "client", glitchcore.fabric.core.GlitchCoreFabricClient::new);
 	}
 
 	public static EaglerModLoader getInstance() {

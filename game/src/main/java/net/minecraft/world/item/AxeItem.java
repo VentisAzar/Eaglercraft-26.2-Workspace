@@ -26,7 +26,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import org.jspecify.annotations.Nullable;
 
 public class AxeItem extends Item {
-   public static final Map<Block, Block> STRIPPABLES = new Builder()
+   public static Map<Block, Block> STRIPPABLES = new Builder()
       .put(Blocks.OAK_WOOD, Blocks.STRIPPED_OAK_WOOD)
       .put(Blocks.OAK_LOG, Blocks.STRIPPED_OAK_LOG)
       .put(Blocks.DARK_OAK_WOOD, Blocks.STRIPPED_DARK_OAK_WOOD)

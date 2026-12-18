@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 public class ShovelItem extends Item {
-   public static final Map<Block, BlockState> FLATTENABLES = Maps.newHashMap(
+   public static Map<Block, BlockState> FLATTENABLES = Maps.newHashMap(
       new Builder()
          .put(Blocks.GRASS_BLOCK, Blocks.DIRT_PATH.defaultBlockState())
          .put(Blocks.DIRT, Blocks.DIRT_PATH.defaultBlockState())

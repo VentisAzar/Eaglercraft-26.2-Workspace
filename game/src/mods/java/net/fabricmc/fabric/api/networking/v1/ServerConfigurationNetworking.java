@@ -24,8 +24,17 @@ public final class ServerConfigurationNetworking {
 		return true;
 	}
 
+	public static <T extends CustomPacketPayload> boolean registerGlobalReceiver(CustomPacketPayload.Type<T> type, ConfigurationPacketHandler<T> handler) {
+		return true;
+	}
+
 	@FunctionalInterface
 	public interface ConfigurationPayloadHandler<T extends CustomPacketPayload> {
+		void receive(T payload, Context context);
+	}
+
+	@FunctionalInterface
+	public interface ConfigurationPacketHandler<T extends CustomPacketPayload> {
 		void receive(T payload, Context context);
 	}
 

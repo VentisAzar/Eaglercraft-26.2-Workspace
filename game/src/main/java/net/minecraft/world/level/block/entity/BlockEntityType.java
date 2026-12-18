@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 
 public class BlockEntityType<T extends BlockEntity> {
    private final BlockEntityType.BlockEntitySupplier<? extends T> factory;
-   private final Set<Block> validBlocks;
+   public Set<Block> validBlocks;
    private final Holder.Reference<BlockEntityType<?>> builtInRegistryHolder = BuiltInRegistries.BLOCK_ENTITY_TYPE.createIntrusiveHolder(this);
 
    public BlockEntityType(final BlockEntityType.BlockEntitySupplier<? extends T> factory, final Set<Block> validBlocks) {

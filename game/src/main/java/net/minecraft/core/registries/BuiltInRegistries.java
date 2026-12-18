@@ -172,7 +172,7 @@ import org.slf4j.Logger;
 
 public class BuiltInRegistries {
    private static final Logger LOGGER = LogUtils.getLogger();
-   private static final Map<Identifier, Supplier<?>> LOADERS = Maps.newLinkedHashMap();
+   public static final Map<Identifier, Supplier<?>> LOADERS = Maps.newLinkedHashMap();
    private static final WritableRegistry<WritableRegistry<?>> WRITABLE_REGISTRY = new MappedRegistry<>(
       ResourceKey.createRegistryKey(Registries.ROOT_REGISTRY_NAME), Lifecycle.stable()
    );
