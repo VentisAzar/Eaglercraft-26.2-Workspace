@@ -2,4 +2,4 @@ read -rsp "Paste your Gemini API key: " GEMINI_API_KEY
 echo
 export GEMINI_API_KEY
 
-all you need to do it supdate the porting progress log in porting-order.md
+all you need to do is to update the porting progress log in porting-order.md

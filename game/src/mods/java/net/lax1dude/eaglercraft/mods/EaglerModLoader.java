@@ -77,6 +77,9 @@ public final class EaglerModLoader implements FabricLoader {
 		registerMod("glitchcore", "GlitchCore", "26.2.0.0.0");
 		registerEntrypoint("glitchcore", "main", glitchcore.fabric.core.GlitchCoreFabric::new);
 		registerEntrypoint("glitchcore", "client", glitchcore.fabric.core.GlitchCoreFabricClient::new);
+
+		registerMod("terrablender", "TerraBlender", "26.2.0.0.2");
+		registerEntrypoint("terrablender", "main", terrablender.core.TerraBlenderFabric::new);
 	}
 
 	public static EaglerModLoader getInstance() {
