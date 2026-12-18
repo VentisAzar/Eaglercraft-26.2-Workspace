@@ -3,7 +3,6 @@ package com.anthonyhilyard.iceberg.util;
 import com.anthonyhilyard.iceberg.Iceberg;
 import com.anthonyhilyard.iceberg.events.client.RegisterTooltipComponentFactoryEvent;
 import com.anthonyhilyard.iceberg.events.client.RenderTooltipEvents;
-import com.anthonyhilyard.iceberg.mixin.GameRendererAccessor;
 import com.mojang.datafixers.util.Either;
 import java.util.ArrayList;
 import java.util.List;
@@ -338,8 +337,8 @@ public class Tooltips {
       return needsWrap
          ? eventResult.tooltipElements()
             .stream()
-            .flatMap(
-               either -> (Stream<? extends ClientTooltipComponent>)either.map(
+            .<ClientTooltipComponent>flatMap(
+               either -> either.map(
                   text -> font.split(text, tooltipTextWidthFinal).stream().map(ClientTooltipComponent::create),
                   component -> Stream.of(getClientComponent(component))
                )
@@ -380,7 +379,7 @@ public class Tooltips {
    ) {
       Minecraft minecraft = Minecraft.getInstance();
       GuiGraphicsExtractor graphics = new GuiGraphicsExtractor(
-         minecraft, ((GameRendererAccessor)minecraft.gameRenderer).getGameRenderState().guiRenderState, mouseX, mouseY
+         minecraft, minecraft.gameRenderer.gameRenderState().guiRenderState, mouseX, mouseY
       );
       return calculateRect(
          stack, graphics, DefaultTooltipPositioner.INSTANCE, components, mouseX, mouseY, screenWidth, screenHeight, maxTextWidth, font, minWidth, centeredTitle

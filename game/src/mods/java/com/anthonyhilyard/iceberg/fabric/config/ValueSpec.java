@@ -18,7 +18,7 @@ class ValueSpec<T> {
       Objects.requireNonNull(validator, "Validator can not be null!");
       this.comment = context.hasComment() ? context.buildComment(path) : null;
       this.langKey = context.getTranslationKey();
-      this.range = context.getRange();
+      this.range = (Range<T>)context.getRange();
       this.clazz = context.getClazz();
       this.supplier = supplier;
       this.validator = validator;

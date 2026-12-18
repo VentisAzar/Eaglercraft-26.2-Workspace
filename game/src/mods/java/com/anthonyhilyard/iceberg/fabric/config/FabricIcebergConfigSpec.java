@@ -448,7 +448,7 @@ public class FabricIcebergConfigSpec extends UnmodifiableConfigWrapper<Unmodifia
          Supplier<List<? extends T>> defaultSupplier = () -> defaultValue;
          final List<String> splitPath = StringUtils.split(path, '.');
          this.context.setClazz(List.class);
-         return this.add(
+         return this.<List<? extends T>>add(
             splitPath,
             new ValueSpec<List<? extends T>>(defaultSupplier, x -> x instanceof List && ((List)x).stream().allMatch(elementValidator), this.context, splitPath) {
                public List<? extends T> correct(List<? extends T> value) {
@@ -469,7 +469,7 @@ public class FabricIcebergConfigSpec extends UnmodifiableConfigWrapper<Unmodifia
                }
             },
             defaultSupplier,
-            List.class
+            (Class<List<? extends T>>)(Class<?>)List.class
          );
       }
 
@@ -478,7 +478,7 @@ public class FabricIcebergConfigSpec extends UnmodifiableConfigWrapper<Unmodifia
          Supplier<List<? extends T>> defaultSupplier = () -> defaultValue;
          final List<String> splitPath = StringUtils.split(path, '.');
          this.context.setClazz(List.class);
-         return this.add(
+         return this.<List<? extends T>>add(
             splitPath,
             new ValueSpec<List<? extends T>>(defaultSupplier, x -> x instanceof List && ((List)x).stream().allMatch(elementValidator), this.context, splitPath) {
                public List<? extends T> correct(List<? extends T> value) {
@@ -498,7 +498,7 @@ public class FabricIcebergConfigSpec extends UnmodifiableConfigWrapper<Unmodifia
                }
             },
             defaultSupplier,
-            List.class
+            (Class<List<? extends T>>)(Class<?>)List.class
          );
       }
 
@@ -702,25 +702,25 @@ public class FabricIcebergConfigSpec extends UnmodifiableConfigWrapper<Unmodifia
 
       protected T getRaw(Config config, List<String> path, Supplier<T> defaultSupplier) {
          if (this.clazz.isEnum()) {
-            return this.getRawEnum(config, path, this.clazz, defaultSupplier);
+            return (T)this.getRawEnum(config, path, (Class)this.clazz, (Supplier)defaultSupplier);
          }
 
          Object value = config.getOrElse(path, defaultSupplier);
          if (value instanceof Number number) {
             if (this.clazz == Integer.class) {
-               return (T)number.intValue();
+               return (T)Integer.valueOf(number.intValue());
             }
 
             if (this.clazz == Long.class) {
-               return (T)number.longValue();
+               return (T)Long.valueOf(number.longValue());
             }
 
             if (this.clazz == Float.class) {
-               return (T)number.floatValue();
+               return (T)Float.valueOf(number.floatValue());
             }
 
             if (this.clazz == Double.class) {
-               return (T)number.doubleValue();
+               return (T)Double.valueOf(number.doubleValue());
             }
          }
 

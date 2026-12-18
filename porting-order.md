@@ -303,8 +303,12 @@ flowchart TD
     - Added required Fabric API event & resource stubs (`ItemTooltipCallback`, `ClientTooltipComponentCallback`, `IdentifiableResourceReloadListener`, `ResourceManagerHelper`, `PreLaunchEntrypoint`, `VersionPredicate`).
     - Widened access on `ClientTextTooltip.text` and `UseOnContext` constructor.
     - Fixed generic array creation in `Event.java` and `ToggleableEvent.java`.
+    - Resolved `ConfigTracker` exception handling and `Tooltips` / `UnsafeUtil` / `CustomItemRenderer` / `FabricIcebergConfigSpec` generic compilation errors.
     - Registered `iceberg` entrypoints in `EaglerModLoader`.
 
 ### In Progress
 - **Phase 2 World Generation Engines:**
-  - `Lithostitched` (`lithostitched-1.8.0-fabric-26.2`), `TerraBlender` (`TerraBlender-fabric-26.2-26.2.0.0.2`), `GlitchCore`, `MoogsStructureLib`.
+  - Porting **GlitchCore** (`GlitchCore-fabric-26.2-26.2.0.0.0`):
+    - Added `typetools-0.6.3.jar` to `game/libs/` and imported `glitchcore` sources to `game/src/mods/java`.
+    - Widened field accessibilities (`ShovelItem.FLATTENABLES`, `FireBlock.setFlammable`).
+  - `TerraBlender` (`TerraBlender-fabric-26.2-26.2.0.0.2`), `Lithostitched` (`lithostitched-1.8.0-fabric-26.2`), `MoogsStructureLib`.

@@ -301,7 +301,7 @@ public class FireBlock extends BaseFireBlock {
       builder.add(AGE, NORTH, EAST, SOUTH, WEST, UP);
    }
 
-   private void setFlammable(final Block block, final int igniteOdds, final int burnOdds) {
+   public void setFlammable(final Block block, final int igniteOdds, final int burnOdds) {
       this.igniteOdds.put(block, igniteOdds);
       this.burnOdds.put(block, burnOdds);
    }

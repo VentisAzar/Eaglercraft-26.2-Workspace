@@ -356,7 +356,7 @@ public class CustomItemRenderer {
 
    private <T extends Entity, S extends EntityRenderState> void renderEntityModel(T entity, PoseStack poseStack, int packedLight) {
       EntityRenderDispatcher dispatcher = this.minecraft.getEntityRenderDispatcher();
-      EntityRenderer<T, S> renderer = dispatcher.getRenderer(entity);
+      EntityRenderer<T, S> renderer = (EntityRenderer<T, S>)(EntityRenderer<?, ?>)dispatcher.getRenderer(entity);
       if (renderer != null) {
          S state = (S)renderer.createRenderState(entity, 1.0F);
          state.lightCoords = packedLight;
@@ -379,11 +379,11 @@ public class CustomItemRenderer {
          BlockEntity blockEntity = entityBlock.newBlockEntity(BlockPos.ZERO, blockState);
          if (blockEntity != null) {
             blockEntity.applyComponentsFromItemStack(itemStack);
-            BlockEntityRenderer<T, S> renderer = this.minecraft.getBlockEntityRenderDispatcher().getRenderer(blockEntity);
+            BlockEntityRenderer<T, S> renderer = (BlockEntityRenderer<T, S>)(BlockEntityRenderer<?, ?>)this.minecraft.getBlockEntityRenderDispatcher().getRenderer(blockEntity);
             if (renderer != null) {
                S state = (S)renderer.createRenderState();
                float partialTicks = this.minecraft.getDeltaTracker().getGameTimeDeltaTicks();
-               renderer.extractRenderState(blockEntity, state, partialTicks, Vec3.ZERO, null);
+               renderer.extractRenderState((T)blockEntity, state, partialTicks, Vec3.ZERO, null);
                renderer.submit(state, poseStack, this.submitNodeStorage, null);
                return true;
             }

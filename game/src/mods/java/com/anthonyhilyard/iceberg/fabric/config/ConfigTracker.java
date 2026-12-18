@@ -96,7 +96,7 @@ public class ConfigTracker {
             .addWatch(configPath, new ConfigTracker.ConfigWatcher(config, configData, Thread.currentThread().getContextClassLoader()));
          Iceberg.LOGGER.debug("Watching TOML config file {} for changes", configPath);
          return configData;
-      } catch (IOException e) {
+      } catch (Exception e) {
          throw new RuntimeException("Couldn't watch config file", e);
       }
    }
