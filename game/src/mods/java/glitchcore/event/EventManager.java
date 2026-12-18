@@ -28,10 +28,10 @@ public class EventManager {
    }
 
    public static <T extends Event> void fire(T event) {
-      Class<? extends Event> eventClass = (Class<? extends Event>)event.getClass();
+      Class<? extends Event> eventClass = event.getClass();
       Consumer<? extends Event>[] currentListeners = listeners.get(eventClass);
       if (currentListeners != null) {
-         for (Consumer<? extends Event> listener : currentListeners) {
+         for (Consumer listener : currentListeners) {
             listener.accept(event);
             if (event.isCancellable() && event.isCancelled()) {
                break;
@@ -45,11 +45,11 @@ public class EventManager {
    }
 
    private static <T extends Event> Class<T> getEventClass(Consumer<T> consumer) {
-      Class<T> eventClass = TypeResolver.resolveRawArgument(Consumer.class, consumer.getClass());
-      if (eventClass == Unknown.class) {
+      Object resolved = TypeResolver.resolveRawArgument(Consumer.class, consumer.getClass());
+      if (resolved == Unknown.class) {
          throw new IllegalStateException("Failed to resolve consumer event type: " + consumer.toString());
       } else {
-         return eventClass;
+         return (Class<T>) resolved;
       }
    }
 }

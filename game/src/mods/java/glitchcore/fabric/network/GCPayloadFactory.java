@@ -5,7 +5,7 @@ import java.util.Optional;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking.ConfigurationPacketHandler;
+import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking.ConfigurationPayloadHandler;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.Context;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.PlayPayloadHandler;
 import net.minecraft.network.FriendlyByteBuf;
@@ -45,7 +45,7 @@ public class GCPayloadFactory<T extends CustomPacket<T>> {
       } else if (packet.getPhase() == CustomPacket.Phase.CONFIGURATION) {
          PayloadTypeRegistry.serverboundConfiguration().register(this.type, this.codec);
          PayloadTypeRegistry.clientboundConfiguration().register(this.type, this.codec);
-         ServerConfigurationNetworking.registerGlobalReceiver(this.type, new ConfigurationPacketHandler<GCPayloadFactory<T>.Impl>() {
+         ServerConfigurationNetworking.registerGlobalReceiver(this.type, new ConfigurationPayloadHandler<GCPayloadFactory<T>.Impl>() {
             public void receive(GCPayloadFactory<T>.Impl payload, net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking.Context context) {
                GCPayloadFactory.this.packet.handle(payload.data, new CustomPacket.Context() {
                   @Override

@@ -308,7 +308,13 @@ flowchart TD
 
 ### In Progress
 - **Phase 2 World Generation Engines:**
-  - Porting **GlitchCore** (`GlitchCore-fabric-26.2-26.2.0.0.0`):
-    - Added `typetools-0.6.3.jar` to `game/libs/` and imported `glitchcore` sources to `game/src/mods/java`.
-    - Widened field accessibilities (`ShovelItem.FLATTENABLES`, `FireBlock.setFlammable`).
+  - Ported **GlitchCore** (`GlitchCore-fabric-26.2-26.2.0.0.0`):
+    - Added bundled `typetools-0.6.3.jar` into `game/libs/` dependency tree and imported `glitchcore` sources into `game/src/mods/java`.
+    - Added Fabric API stubs & helpers (`CommonLifecycleEvents`, `FabricRegistry`, `UseBlockCallback`, `BlockColorRegistry`, `ParticleProviderRegistry`).
+    - Widened map accessibilities in `BuiltInRegistries.LOADERS`, `ShovelItem.FLATTENABLES`, `AxeItem.STRIPPABLES`, `BlockEntityType.validBlocks`, and `FireBlock.setFlammable`.
+    - Resolved generic bounds in `EventManager` and nightconfig `CommentedConfig.Entry` return types in `Config.java`.
+    - Registered `glitchcore` entrypoints in `EaglerModLoader`.
+
+### In Progress
+- **Phase 2 World Generation Engines:**
   - `TerraBlender` (`TerraBlender-fabric-26.2-26.2.0.0.2`), `Lithostitched` (`lithostitched-1.8.0-fabric-26.2`), `MoogsStructureLib`.

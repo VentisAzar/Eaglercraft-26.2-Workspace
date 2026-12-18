@@ -155,8 +155,8 @@ public abstract class Config implements UnmodifiableConfig, CommentedConfig {
    }
 
    @SuppressWarnings("unchecked")
-   public Set<? extends com.electronwill.nightconfig.core.Config.Entry> entrySet() {
-      return (Set<? extends com.electronwill.nightconfig.core.Config.Entry>) (Set<?>) this.config.entrySet();
+   public Set<? extends com.electronwill.nightconfig.core.CommentedConfig.Entry> entrySet() {
+      return (Set<? extends com.electronwill.nightconfig.core.CommentedConfig.Entry>) (Set<?>) this.config.entrySet();
    }
 
    public void clearComments() {
